@@ -9,22 +9,38 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.os.VibratorManager;
+import android.speech.tts.TextToSpeech;
 import android.view.View;
 import android.view.WindowInsets;
+import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 
-public class MainActivity extends Activity {
+import java.util.Locale;
+
+public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
 
     private WebView webView;
+    private TextToSpeech tts;
+    private boolean ttsReady = false;
+    private OnBackInvokedCallback backCallback;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Keep screen awake while kids are solving questions or taking timed exams
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+
+        // Initialize native offline Text-to-Speech (supports EN, AR, FR)
+        tts = new TextToSpeech(this, this);
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.parseColor("#E0F2FE"));
@@ -52,7 +68,6 @@ public class MainActivity extends Activity {
                 FrameLayout.LayoutParams.MATCH_PARENT
         ));
 
-        // Respect status bar, camera cutout, and navigation bar insets (including Android 15 edge-to-edge)
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 Insets bars = insets.getInsets(
@@ -60,38 +75,80 @@ public class MainActivity extends Activity {
                 );
                 v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             } else {
-                v.setPadding(
-                        insets.getSystemWindowInsetLeft(),
-                        insets.getSystemWindowInsetTop(),
-                        insets.getSystemWindowInsetRight(),
-                        insets.getSystemWindowInsetBottom()
-                );
+                @SuppressWarnings("deprecation")
+                int l = insets.getSystemWindowInsetLeft();
+                @SuppressWarnings("deprecation")
+                int t = insets.getSystemWindowInsetTop();
+                @SuppressWarnings("deprecation")
+                int r = insets.getSystemWindowInsetRight();
+                @SuppressWarnings("deprecation")
+                int b = insets.getSystemWindowInsetBottom();
+                v.setPadding(l, t, r, b);
             }
             return insets;
         });
 
         setContentView(root);
         webView.loadUrl("file:///android_asset/index.html");
+
+        // Modern predictive back handling for Android 13+ (API 33+)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            backCallback = this::dispatchBackToWeb;
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback
+            );
+        }
     }
 
     @Override
-    public void onBackPressed() {
+    public void onInit(int status) {
+        if (status == TextToSpeech.SUCCESS) {
+            ttsReady = true;
+            if (tts != null) {
+                tts.setSpeechRate(0.92f);
+            }
+        }
+    }
+
+    private void dispatchBackToWeb() {
         if (webView != null) {
             webView.evaluateJavascript(
                     "window.handleAndroidBack ? window.handleAndroidBack() : false",
                     result -> {
                         if (!"true".equals(result)) {
-                            MainActivity.super.onBackPressed();
+                            finish();
                         }
                     }
             );
         } else {
-            super.onBackPressed();
+            finish();
         }
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void onBackPressed() {
+        dispatchBackToWeb();
+    }
+
+    @Override
+    protected void onPause() {
+        if (tts != null) {
+            tts.stop();
+        }
+        super.onPause();
     }
 
     @Override
     protected void onDestroy() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && backCallback != null) {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
+        }
+        if (tts != null) {
+            tts.stop();
+            tts.shutdown();
+            tts = null;
+        }
         if (webView != null) {
             webView.destroy();
             webView = null;
@@ -99,7 +156,7 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    private static class AndroidBridge {
+    private class AndroidBridge {
         private final Context context;
 
         AndroidBridge(Context context) {
@@ -109,16 +166,51 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void vibrate(int durationMs) {
             int clamped = Math.max(5, Math.min(durationMs, 80));
-            Vibrator vibrator = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
-            if (vibrator == null || !vibrator.hasVibrator()) return;
             try {
+                Vibrator vibrator;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    VibratorManager vm = (VibratorManager) context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+                    vibrator = vm != null ? vm.getDefaultVibrator() : null;
+                } else {
+                    @SuppressWarnings("deprecation")
+                    Vibrator v = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
+                    vibrator = v;
+                }
+                if (vibrator == null || !vibrator.hasVibrator()) return;
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     vibrator.vibrate(VibrationEffect.createOneShot(clamped, VibrationEffect.DEFAULT_AMPLITUDE));
                 } else {
-                    vibrator.vibrate(clamped);
+                    @SuppressWarnings("deprecation")
+                    int d = clamped;
+                    vibrator.vibrate(d);
                 }
             } catch (SecurityException ignored) {
                 // Ignore if device restricts vibration
+            }
+        }
+
+        @JavascriptInterface
+        public void speak(String text, String langCode) {
+            if (!ttsReady || tts == null || text == null || text.trim().isEmpty()) return;
+            runOnUiThread(() -> {
+                if (tts == null) return;
+                Locale loc = Locale.US;
+                if ("ar".equalsIgnoreCase(langCode)) {
+                    loc = new Locale("ar");
+                } else if ("fr".equalsIgnoreCase(langCode)) {
+                    loc = Locale.FRENCH;
+                }
+                tts.setLanguage(loc);
+                tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "kbq_" + System.currentTimeMillis());
+            });
+        }
+
+        @JavascriptInterface
+        public void stopSpeak() {
+            if (tts != null) {
+                runOnUiThread(() -> {
+                    if (tts != null) tts.stop();
+                });
             }
         }
     }
