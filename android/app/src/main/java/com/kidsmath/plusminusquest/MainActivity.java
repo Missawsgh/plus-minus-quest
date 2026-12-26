@@ -3,6 +3,7 @@ package com.kidsmath.plusminusquest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.os.Build;
@@ -212,6 +213,23 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                     if (tts != null) tts.stop();
                 });
             }
+        }
+
+        @JavascriptInterface
+        public void shareText(String title, String text) {
+            if (text == null || text.trim().isEmpty()) return;
+            runOnUiThread(() -> {
+                try {
+                    Intent sendIntent = new Intent(Intent.ACTION_SEND);
+                    sendIntent.setType("text/plain");
+                    sendIntent.putExtra(Intent.EXTRA_SUBJECT, title != null ? title : "Kids Brain Quest");
+                    sendIntent.putExtra(Intent.EXTRA_TEXT, text);
+                    Intent chooser = Intent.createChooser(sendIntent, title != null ? title : "Share");
+                    MainActivity.this.startActivity(chooser);
+                } catch (Exception ignored) {
+                    // Ignore if no share handler available
+                }
+            });
         }
     }
 }

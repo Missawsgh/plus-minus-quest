@@ -1,21 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.kidsmath.plusminusquest"
-    android:versionCode="5"
-    android:versionName="4.0.0">
+    android:versionCode="6"
+    android:versionName="5.0.0">
 
     <uses-sdk
         android:minSdkVersion="24"
         android:targetSdkVersion="35" />
 
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Optional: only used when parent configures their own Gemini API key in Parent Hub -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
         android:label="Kids Brain Quest"
-        android:roundIcon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
