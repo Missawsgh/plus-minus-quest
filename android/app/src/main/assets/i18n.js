@@ -214,6 +214,31 @@ window.QUEST_I18N = {
       tndConvertTitle: '🇹🇳 Dinars & Millimes',
       tndToMilQ: label => `How many millimes equal ${label}?`,
       tndToDtQ: m => `How do you write ${m} millimes in Dinars?`
+    },
+    pro: {
+      badge: '👑 Full Family Pack',
+      bannerTitle: 'Unlock All Grades (3–6), Exam Certificates & 2P Duel',
+      bannerBtn: price => `👑 Unlock (${price})`,
+      unlockedBadge: '✅ Full Family Unlocked — Thank You!',
+      dialogTitle: '👑 Full Family Unlock (One-Time)',
+      dialogSub: '100% ad-free · Pay once forever for all kids on this device · Ask a parent to unlock!',
+      perks: [
+        '🎓 Grades 3, 4, 5 & 6 across all 9 official school curricula',
+        '📝 Multi-Field Exam Mode & Printable Achievement Certificates',
+        '⚔️ 2-Player Split-Screen Sibling Duel',
+        '🔬 Science, 🌍 World, 🤖 Robot Coding & 🎲 All-Subjects Mix',
+        '👨‍👩‍👧‍👦 Unlimited Kid Profiles, Custom Parent Bank & Optional Gemini AI'
+      ],
+      unlockBtn: price => `🔒 Parent Unlock — ${price} (One-Time)`,
+      restoreBtn: '🔄 Restore Previous Purchase',
+      laterBtn: 'Continue Free (KG – Grade 2)',
+      privacyBtn: '🔒 Privacy Policy (Kid-Safe, Zero Ads)',
+      statusPurchased: '🎉 Full Family Pack Unlocked! Enjoy every grade and mode!',
+      statusRestored: '✅ Purchase restored! Full Family Pack is active.',
+      statusNone: 'No previous purchase found on this Google account.',
+      statusPending: '⏳ Payment pending — unlocks automatically once confirmed.',
+      statusCanceled: 'Purchase canceled.',
+      statusUnavailable: 'Google Play Billing is available when installed from Google Play Store.'
     }
   },
 
@@ -431,6 +456,31 @@ window.QUEST_I18N = {
       tndConvertTitle: '🇹🇳 الدينار والمليم التونسي',
       tndToMilQ: label => `كم مليماً يساوي ${label}؟`,
       tndToDtQ: m => `كيف نكتب ${m} مليم بالدينار والمليم؟`
+    },
+    pro: {
+      badge: '👑 باقة العائلة الكاملة',
+      bannerTitle: 'افتح السنوات 3–6، الاختبارات بالشهادات ومنافسة الإخوة',
+      bannerBtn: price => `👑 فتح الكل (${price})`,
+      unlockedBadge: '✅ باقة العائلة الكاملة مُفعّلة — شكراً لدعمكم!',
+      dialogTitle: '👑 باقة العائلة الكاملة (دفعة واحدة)',
+      dialogSub: 'بدون إعلانات 100% · تُدفع مرة واحدة للأبد لكل أطفال العائلة · يُرجى استشارة ولي الأمر!',
+      perks: [
+        '🎓 فتح السنوات 3، 4، 5 و6 (السيزيام) لجميع المناهج الـ 9 الرسمية',
+        '📝 وضع الاختبار الشامل مع شهادات تفوّق قابلة للحفظ والطباعة',
+        '⚔️ تحدي الإخوة (لاعبان على نفس الشاشة)',
+        '🔬 العلوم، 🌍 العالم، 🤖 برمجة الروبوت و🎲 التحدي الشامل',
+        '👨‍👩‍👧‍👦 حسابات أطفال غير محدودة، بنك أسئلة الأهل ومساعد Gemini الاختياري'
+      ],
+      unlockBtn: price => `🔒 فتح عبر ولي الأمر — ${price} (مرة واحدة)`,
+      restoreBtn: '🔄 استعادة شراء سابق',
+      laterBtn: 'متابعة المجاني (التحضيري – السنة 2)',
+      privacyBtn: '🔒 سياسة الخصوصية (آمن للأطفال، بدون إعلانات)',
+      statusPurchased: '🎉 تم فتح باقة العائلة الكاملة بنجاح! استمتعوا بكل الأقسام!',
+      statusRestored: '✅ تمت استعادة الشراء بنجاح! كل المزايا مفتوحة.',
+      statusNone: 'لم يُعثر على شراء سابق على حساب Google هذا.',
+      statusPending: '⏳ الدفع قيد التأكيد — سيتم التفعيل تلقائياً فور التأكيد.',
+      statusCanceled: 'تم إلغاء عملية الشراء.',
+      statusUnavailable: 'الدفع عبر Google Play متاح عند تثبيت التطبيق من متجر Google Play.'
     }
   },
 
@@ -648,6 +698,31 @@ window.QUEST_I18N = {
       tndConvertTitle: '🇹🇳 Dinars & Millimes',
       tndToMilQ: label => `Combien de millimes font ${label} ?`,
       tndToDtQ: m => `Comment écrit-on ${m} millimes en Dinars ?`
+    },
+    pro: {
+      badge: '👑 Pack Famille Complet',
+      bannerTitle: 'Débloque CE2–6ème, Examens + Diplômes & Duel 2J',
+      bannerBtn: price => `👑 Tout débloquer (${price})`,
+      unlockedBadge: '✅ Pack Famille Complet activé — Merci !',
+      dialogTitle: '👑 Pack Famille Complet (Achat unique)',
+      dialogSub: '100% sans publicité · Paiement unique à vie pour toute la famille · Demande à un parent !',
+      perks: [
+        '🎓 Classes CE2, CM1, CM2 et 6ème sur les 9 programmes officiels',
+        '📝 Mode Examen multi-matières & Diplômes PNG téléchargeables',
+        '⚔️ Duel 2 Joueurs en écran partagé',
+        '🔬 Sciences, 🌍 Monde, 🤖 Code Robot & 🎲 Méga Mix',
+        '👨‍👩‍👧‍👦 Profils illimités, Banque Parents & Tuteur Gemini optionnel'
+      ],
+      unlockBtn: price => `🔒 Débloquer (Parent) — ${price} (à vie)`,
+      restoreBtn: '🔄 Restaurer un achat',
+      laterBtn: 'Continuer gratuit (Mat. – CE1)',
+      privacyBtn: '🔒 Politique de confidentialité (Sans pub)',
+      statusPurchased: '🎉 Pack Famille débloqué ! Profitez de toutes les classes !',
+      statusRestored: '✅ Achat restauré ! Le Pack Famille est actif.',
+      statusNone: 'Aucun achat précédent trouvé sur ce compte Google.',
+      statusPending: '⏳ Paiement en attente — déblocage automatique dès confirmation.',
+      statusCanceled: 'Achat annulé.',
+      statusUnavailable: 'Google Play Billing est actif lorsque l’app est installée via le Play Store.'
     }
   }
 };

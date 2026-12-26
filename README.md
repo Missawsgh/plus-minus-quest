@@ -1,26 +1,21 @@
-# Kids Brain Quest (Plus-Minus Quest) — v6.0.0
+# Kids Brain Quest (Plus-Minus Quest) — v6.1.0 (Google Play Store Release Ready)
 
-Offline-first, ad-free, trilingual (**English, Arabic RTL, French**) Android educational app for kids across **7 individual grades (KG – Grade 6)** and **9 official pedagogical school curricula**.
+Offline-first, 100% ad-free, trilingual (**English, Arabic RTL, French**) Android educational app for kids across **7 individual grades (KG – Grade 6)** and **9 official pedagogical school curricula** — now ready for **Google Play Store** publication with **Google Play Billing 9.2.1** and **Designed for Families** compliance!
 
-## 📥 Direct Android APK Download (v6.0.0)
-- **Download APK:** https://github.com/Missawsgh/plus-minus-quest/raw/main/PlusMinusQuest.apk
-- **Package:** `com.kidsmath.plusminusquest` · `versionCode 9` · `versionName 6.0.0`
-- Upgrades smoothly over v1–v5 while keeping all kids' profiles, stars, stickers, and exam history intact (auto-migrates legacy 4 age buckets to the 7 individual grades).
+## 📥 Downloads (v6.1.0)
+- **Google Play Console Upload Bundle (`.aab`):** https://github.com/Missawsgh/plus-minus-quest/raw/main/PlusMinusQuest.aab (`675 KB`)
+- **Direct Android Install (`.apk`):** https://github.com/Missawsgh/plus-minus-quest/raw/main/PlusMinusQuest.apk (`627 KB`)
+- **Privacy Policy (GitHub Pages):** https://missawsgh.github.io/plus-minus-quest/privacy.html
+- **Play Store Launch Guide & EN/AR/FR Copy:** [`store_assets/PLAY_STORE_LISTING.md`](store_assets/PLAY_STORE_LISTING.md)
+- **Store Graphics:** [`store_assets/play_icon_512.png`](store_assets/play_icon_512.png) (`512×512`) & [`store_assets/feature_graphic_1024x500.png`](store_assets/feature_graphic_1024x500.png) (`1024×500`)
+- **Package:** `com.kidsmath.plusminusquest` · `versionCode 10` · `versionName 6.1.0` · `targetSdk 36` (Android 16)
 
-## ✨ What's New in v6.0.0
-### 🏫 9 Official Pedagogical School Curricula × 7 Individual Grade Levels
-- **7 Separate Grade Cards** instead of 4 grouped age buckets: **KG (4–5y)**, **Grade 1 (6y)**, **Grade 2 (7y)**, **Grade 3 (8y)**, **Grade 4 (9y)**, **Grade 5 (10y)**, and **Grade 6 (11–12y)** — labeled in each school's authentic grade terminology (`السنة 1 أساسي`, `الصف 1`, `CP`, `Year 1`, `الأول ابتدائي`...).
-- **9 Official School Systems** (with matching default currencies & local heritage packs):
-  - 🇹🇳 **Tunisian (`TND`)** · 🇶🇦 **Qatari (`QAR`)** · 🇸🇦 **Saudi (`SAR`)** · 🇪🇬 **Egyptian (`EGP`)** · 🇲🇦 **Moroccan (`MAD`)** · 🇩🇿 **Algerian (`DZD`)** · 🇫🇷 **French (`EUR`)** · 🇬🇧 **British (`GBP`)** · 🇺🇸 **American (`USD`)**
-- **Strict Syllabus-Rule Engine per `(School, Grade)`**:
-  - Live **Syllabus Summary Pill** (`📘`) below the grade cards showing exact rules for the selected class.
-  - Dynamically hides unavailable Math sub-topics (`× & ÷` hidden whenever not yet taught in that school/grade!).
-  - **Tunisian Official Progression**: `التحضيري` (`+/− ≤ 10`, coins `≤ 10 مليم`), `السنة 1 أساسي` (`+/− ≤ 20`, no `×`/`÷`, millimes `≤ 50 مليم`, ZERO `1 DT`), `السنة 2 أساسي` (`+/− ≤ 50`, gentle `×2/×3/×5`, millimes `< 500 مليم`, ZERO `1 DT`), `السنة 3 أساسي` (introduces `1 د.ت = 1000 مليم`, `×2–9`, intro `÷`), `السنة 4–6` (Dinars/millimes shopping, fractions, order of operations, percentages).
-  - **Qatari, Saudi, Egyptian, US Grade 2**: zero `×`/`÷` (introduced in Grade 3 per official syllabi).
-  - **British Year 4**: full `12×12` multiplication tables (UK Year 4 MTC standard).
-- **Zero-Repeat Session Engine**: Full-session deduplication across all 9 subjects × 7 grades with distinct grade-sliced question pools.
-
-## ☪️ Islamic Studies & Core Features (from v5.0+)
-- **8 Selectable Islamic Sections** (`Quran`, `Hadith`, `Daily Duas`, `Aqidah`, `How to Pray & Wudu`, `How to Umrah`, `How to Hajj`, `Ramadan, Seerah & Manners`) + **📖 Interactive Step-by-Step Illustrated Guide** with 1-tap `🔊` Arabic voice read-aloud.
-- **9 Subjects**: Math, Islamic Studies, English, Arabic, French, Science, World, Logic & Code (Robot Grid), and Time & Money — plus **Practice, Challenge, Multi-Field Exam (with PNG Certificate), and 2-Player Split-Screen Sibling Duel**.
-- **Interactive Extras**: Letter-Tile Spelling, Mini-Stories, Worked Math Steps, Audio Dictation, Star Shop (Themes & Avatars), Bedtime Dark Mode, Custom Parent Question Bank, and optional **BYOK Gemini AI Tutor** (100% offline-capable without any key).
+## ✨ What's New in v6.1.0 (Google Play Store Launch Pack)
+- **Signed Android App Bundle (`.aab`) + Gradle Pipeline**: Built with Android 16 (`compileSdk 36`, `targetSdk 36`) and **Google Play Billing Library `9.2.1`** (compliant through August 2028).
+- **Fair Ad-Free Freemium ("Full Family Unlock" — SKU `full_family_unlock`)**:
+  - **Free Forever:** KG, Grade 1 & Grade 2 across all 9 official school curricula, Math, Islamic Studies (all 8 sections + Step-by-Step Illustrated Guide), English, Arabic, French, Time & Money, Practice & Challenge modes, up to 2 kid profiles.
+  - **One-Time Full Family Unlock** (behind the Parent Math Gate — zero subscriptions, zero ads): unlocks Grades 3–6, Exam Mode + Printable Certificates, 2-Player Sibling Duel, Science, World, Robot Coding, All-Subjects Mix, unlimited kid profiles, Custom Parent Bank & optional BYOK Gemini AI Tutor.
+- **Google Play Designed for Families Compliance**:
+  - Parent Math Gate enforced on **Parent Hub**, **Full Family Unlock purchase/restore**, and **Share Certificate**.
+  - Explicitly strips `AD_ID` permission; zero ads, zero analytics, zero tracking.
+  - Trilingual Privacy Policy (`docs/privacy.html`) ready for GitHub Pages.

@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.kidsmath.plusminusquest'
+    compileSdk 36
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId "com.kidsmath.plusminusquest"
+        minSdk 24
+        targetSdk 36
+        versionCode 10
+        versionName "6.1.0"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../../kidsmath-release.keystore")
+            storePassword System.getenv("KBQ_KEY_PASS") ?: "plusminus123"
+            keyAlias System.getenv("KBQ_KEY_ALIAS") ?: "plusminusquest"
+            keyPassword System.getenv("KBQ_KEY_PASS") ?: "plusminus123"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+}
+
+dependencies {
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+    implementation 'com.android.billingclient:billing:9.2.1'
+}

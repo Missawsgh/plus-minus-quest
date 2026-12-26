@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#38BDF8" />
-  <title>Kids Brain Quest v6.0.0</title>
+  <title>Kids Brain Quest v6.1.0</title>
   <style>
     :root {
       --bg-top: #E0F2FE;
@@ -196,6 +196,11 @@
     .age-name { font-weight: 900; font-size: 0.78rem; display: block; line-height: 1.18; }
     .age-years { font-size: 0.67rem; font-weight: 800; opacity: 0.78; display: block; margin-top: 0.04rem; }
     .syllabus-pill { margin-top: 0.54rem; padding: 0.44rem 0.64rem; border-radius: 12px; background: #EFF6FF; border: 1.5px solid #BFDBFE; color: #1E40AF; font-size: 0.74rem; font-weight: 800; line-height: 1.38; }
+    .review-banner-btn.pro-banner { background: linear-gradient(135deg, #FEF3C7, #FDE68A); border-color: #F59E0B; color: #92400E; }
+    .is-pro-locked { position: relative; opacity: 0.86; }
+    .is-pro-locked::after { content: "👑"; position: absolute; top: 4px; inset-inline-end: 6px; font-size: 0.72rem; line-height: 1; }
+    .pro-perks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; text-align: start; }
+    .pro-perks li { padding: 0.48rem 0.66rem; border-radius: 12px; background: var(--surface-soft); border: 1.5px solid var(--border); font-size: 0.82rem; font-weight: 800; line-height: 1.35; }
 
     /* 4-Mode Grid (Practice / Challenge / Exam / 2P Duel) */
     .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.44rem; }
@@ -607,10 +612,11 @@
               <div class="daily-track" aria-hidden="true"><div id="dailyFill" class="daily-fill"></div></div>
             </div>
 
-            <!-- Smart Mistake Review & Custom Bank Quick Banners -->
+            <!-- Smart Mistake Review, Custom Bank & Full Family Unlock Quick Banners -->
             <div class="banner-row">
               <button id="reviewMistakesBtn" type="button" class="review-banner-btn" hidden>🔁 Practice My Mistakes (0)</button>
               <button id="playCustomHomeBtn" type="button" class="review-banner-btn custom-btn" hidden>✍️ Custom Bank (0)</button>
+              <button id="proHomeBanner" type="button" class="review-banner-btn pro-banner">👑 Unlock All Grades &amp; Modes</button>
             </div>
           </div>
 
@@ -1138,6 +1144,16 @@
 
       <!-- Parent Hub Panel -->
       <div id="parentPanel" style="display: none; flex-direction: column; gap: 0.68rem;">
+        <div id="proParentCard" class="parent-box" style="border-color: #F59E0B;">
+          <p id="proParentTitle" class="report-heading" style="color: #B45309;">👑 Full Family Pack</p>
+          <p id="proParentStatus" class="hero-sub" style="font-weight: 800;"></p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+            <button id="proParentUnlockBtn" type="button" class="primary-cta" style="flex: 1; padding: 0.56rem; font-size: 0.86rem;">👑 Unlock Full Family</button>
+            <button id="proParentRestoreBtn" type="button" class="secondary-cta" style="flex: 1; padding: 0.52rem; font-size: 0.82rem;">🔄 Restore Purchase</button>
+          </div>
+          <button id="privacyPolicyBtn" type="button" class="secondary-cta" style="padding: 0.48rem; font-size: 0.8rem;">🔒 Privacy Policy (Kid-Safe, Zero Ads)</button>
+        </div>
+
         <div class="parent-box">
           <p id="parentSettingsLbl" class="report-heading">Family Settings</p>
           <div class="setting-row">
@@ -1255,6 +1271,24 @@
         </div>
 
         <button id="resetProgressBtn" type="button" class="danger-link">Reset Progress</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- FULL FAMILY UNLOCK (GOOGLE PLAY BILLING, PARENT-GATED) DIALOG -->
+  <dialog id="unlockDialog" aria-labelledby="unlockDialogTitle" closedby="any">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <h1 id="unlockDialogTitle" class="dialog-title">👑 Full Family Unlock (One-Time)</h1>
+        <form method="dialog"><button type="submit" value="close" class="icon-btn" aria-label="Close" autofocus>✕</button></form>
+      </div>
+      <p id="unlockDialogSub" class="hero-sub">100% ad-free · Pay once forever for all kids on this device · Ask a parent to unlock!</p>
+      <ul id="unlockPerksList" class="pro-perks"></ul>
+      <p id="unlockStatusMsg" class="hero-sub" style="font-weight: 800; color: #B45309;"></p>
+      <div class="dialog-actions">
+        <button id="unlockBuyBtn" type="button" class="primary-cta">🔒 Parent Unlock — $2.99 (One-Time)</button>
+        <button id="unlockRestoreBtn" type="button" class="secondary-cta">🔄 Restore Previous Purchase</button>
+        <form method="dialog"><button id="unlockLaterBtn" type="submit" value="close" class="secondary-cta" style="background: var(--surface-soft); border-color: var(--border); color: var(--ink-muted);">Continue Free (KG – Grade 2)</button></form>
       </div>
     </div>
   </dialog>
@@ -1414,6 +1448,7 @@
                 autoRead: parsed.autoRead !== false,
                 adaptive: Boolean(parsed.adaptive),
                 darkMode: Boolean(parsed.darkMode),
+                fullUnlocked: Boolean(parsed.fullUnlocked),
                 customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions.slice(0, 60) : [],
                 geminiKey: typeof parsed.geminiKey === 'string' ? parsed.geminiKey : '',
                 geminiModel: typeof parsed.geminiModel === 'string' ? parsed.geminiModel : 'gemini-4-hydrogen',
@@ -1426,13 +1461,27 @@
         const first = createPlayer('Player 1', '🦁', 'g1', 'p_default');
         return {
           lang: 'en', soundOn: true, schoolSystem: 'qa', currency: 'QAR', dailyGoal: 15, autoRead: true,
-          adaptive: false, darkMode: false, customQuestions: [],
+          adaptive: false, darkMode: false, fullUnlocked: false, customQuestions: [],
           geminiKey: '', geminiModel: 'gemini-4-hydrogen',
           activePlayerId: first.id, players: [first]
         };
       }
 
+      const PRO_GRADES = ['g3', 'g4', 'g5', 'g6'];
+      const PRO_MODES = ['exam', 'duel'];
+      const PRO_SUBJECTS = ['science', 'world', 'logic', 'all'];
+      const FREE_MAX_PLAYERS = 2;
+
       let store = loadStore();
+      function isFullUnlocked() {
+        try {
+          if (window.AndroidBridge && typeof window.AndroidBridge.isFullUnlocked === 'function' && window.AndroidBridge.isFullUnlocked()) {
+            if (!store.fullUnlocked) { store.fullUnlocked = true; persistStore(); }
+            return true;
+          }
+        } catch {}
+        return Boolean(store.fullUnlocked);
+      }
       function persistStore() { try { localStorage.setItem(STORAGE_KEY_V3, JSON.stringify(store)); } catch {} }
       function activePlayer() { return store.players.find(p => p.id === store.activePlayerId) || store.players[0]; }
       function T() { return window.QUEST_I18N[store.lang] || window.QUEST_I18N.en; }
@@ -1577,6 +1626,8 @@
         editingPlayerId: null,
         lbFilterAge: 'g1',
         trophyTab: 'leaderboard',
+        parentUnlockedInDialog: false,
+        unlockPrice: (window.AndroidBridge && typeof window.AndroidBridge.getUnlockPrice === 'function' && window.AndroidBridge.getUnlockPrice()) || '$2.99',
         gateExpected: 0,
         gateOnPass: null,
         duel: { p1Score: 0, p2Score: 0, p1Q: null, p2Q: null, p1Lock: false, p2Lock: false, winner: '' }
@@ -1701,7 +1752,12 @@
         homeScreen: $('homeScreen'), gameScreen: $('gameScreen'), duelScreen: $('duelScreen'),
         homeMascot: $('homeMascot'), gameMascot: $('gameMascot'), heroGreeting: $('heroGreeting'), heroSub: $('heroSub'),
         dailyGoalText: $('dailyGoalText'), dayStreakBadge: $('dayStreakBadge'), dailyFill: $('dailyFill'),
-        reviewMistakesBtn: $('reviewMistakesBtn'), playCustomHomeBtn: $('playCustomHomeBtn'),
+        reviewMistakesBtn: $('reviewMistakesBtn'), playCustomHomeBtn: $('playCustomHomeBtn'), proHomeBanner: $('proHomeBanner'),
+        proParentTitle: $('proParentTitle'), proParentStatus: $('proParentStatus'), proParentUnlockBtn: $('proParentUnlockBtn'),
+        proParentRestoreBtn: $('proParentRestoreBtn'), privacyPolicyBtn: $('privacyPolicyBtn'),
+        unlockDialog: $('unlockDialog'), unlockDialogTitle: $('unlockDialogTitle'), unlockDialogSub: $('unlockDialogSub'),
+        unlockPerksList: $('unlockPerksList'), unlockStatusMsg: $('unlockStatusMsg'),
+        unlockBuyBtn: $('unlockBuyBtn'), unlockRestoreBtn: $('unlockRestoreBtn'), unlockLaterBtn: $('unlockLaterBtn'),
         schoolHomeLbl: $('schoolHomeLbl'), schoolParentLbl: $('schoolParentLbl'), schoolParentSelect: $('schoolParentSelect'),
         syllabusPill: $('syllabusPill'),
         secAgeLbl: $('secAgeLbl'), secModeLbl: $('secModeLbl'), secSubjectLbl: $('secSubjectLbl'),
@@ -2631,8 +2687,19 @@
         els.reviewMistakesBtn.hidden = p.wrongBank.length === 0;
         if (p.wrongBank.length > 0) els.reviewMistakesBtn.textContent = t.reviewMistakesBtn(p.wrongBank.length);
 
-        els.playCustomHomeBtn.hidden = store.customQuestions.length === 0;
+        els.playCustomHomeBtn.hidden = store.customQuestions.length === 0 || !isFullUnlocked();
         if (store.customQuestions.length > 0) els.playCustomHomeBtn.textContent = t.extraToggles.playCustom(store.customQuestions.length);
+
+        const unlocked = isFullUnlocked();
+        if (!unlocked) {
+          if (PRO_GRADES.includes(state.ageLevel)) state.ageLevel = 'g1';
+          if (PRO_MODES.includes(state.gameMode)) state.gameMode = 'quest';
+          if (PRO_SUBJECTS.includes(state.subject)) state.subject = 'math';
+        }
+        if (els.proHomeBanner && t.pro) {
+          els.proHomeBanner.hidden = unlocked;
+          els.proHomeBanner.textContent = t.pro.bannerBtn(state.unlockPrice);
+        }
 
         const sch = activeSchool();
         els.schoolHomeLbl.textContent = t.schoolLbl;
@@ -2671,7 +2738,10 @@
           if (nEl) nEl.textContent = gradeLabel(k);
           if (sEl) sEl.textContent = gradeAgeTag(k);
         }
-        document.querySelectorAll('[data-age]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.age === state.ageLevel)));
+        document.querySelectorAll('[data-age]').forEach(b => {
+          b.setAttribute('aria-pressed', String(b.dataset.age === state.ageLevel));
+          b.classList.toggle('is-pro-locked', !unlocked && PRO_GRADES.includes(b.dataset.age));
+        });
         if (els.syllabusPill && typeof window.describeGradeRule === 'function') {
           els.syllabusPill.textContent = window.describeGradeRule(store.schoolSystem, state.ageLevel, store.lang);
         }
@@ -2694,7 +2764,10 @@
         els.modeDuelDesc.textContent = t.modes.duel.desc;
         els.homeBestScoreTag.textContent = t.bestTag(p.bestChallenge[state.ageLevel] || 0);
 
-        document.querySelectorAll('[data-gamemode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gamemode === state.gameMode)));
+        document.querySelectorAll('[data-gamemode]').forEach(b => {
+          b.setAttribute('aria-pressed', String(b.dataset.gamemode === state.gameMode));
+          b.classList.toggle('is-pro-locked', !unlocked && PRO_MODES.includes(b.dataset.gamemode));
+        });
         document.querySelectorAll('[data-qcount]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.qcount) === state.questionCount)));
         document.querySelectorAll('[data-ctime]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.ctime) === state.challengeSeconds)));
         document.querySelectorAll('[data-etime]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.etime) === state.examSeconds)));
@@ -2728,6 +2801,7 @@
 
         document.querySelectorAll('[data-subject]').forEach(btn => {
           const s = btn.dataset.subject;
+          btn.classList.toggle('is-pro-locked', !unlocked && PRO_SUBJECTS.includes(s));
           if (isExam) {
             const checked = state.examFields.includes(s);
             btn.classList.toggle('exam-checked', checked);
@@ -3787,6 +3861,82 @@
         });
       }
 
+      function renderUnlockDialogCopy() {
+        const p = T().pro;
+        if (!p) return;
+        els.unlockDialogTitle.textContent = p.dialogTitle;
+        els.unlockDialogSub.textContent = p.dialogSub;
+        els.unlockPerksList.innerHTML = p.perks.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+        els.unlockBuyBtn.textContent = p.unlockBtn(state.unlockPrice);
+        els.unlockRestoreBtn.textContent = p.restoreBtn;
+        els.unlockLaterBtn.textContent = p.laterBtn;
+      }
+
+      function openUnlockModal() {
+        SFX.tap();
+        renderUnlockDialogCopy();
+        els.unlockStatusMsg.textContent = '';
+        els.unlockDialog.showModal();
+      }
+
+      function showBillingStatus(status) {
+        const p = T().pro;
+        if (!p) return;
+        const map = {
+          PURCHASED: p.statusPurchased,
+          OWNED: p.statusPurchased,
+          RESTORED: p.statusRestored,
+          NO_PURCHASE: p.statusNone,
+          PENDING: p.statusPending,
+          CANCELED: p.statusCanceled,
+          UNAVAILABLE: p.statusUnavailable,
+          NOT_CONFIGURED: p.statusUnavailable,
+          ERROR: p.statusUnavailable
+        };
+        const msg = map[status] || '';
+        if (msg) {
+          if (els.unlockStatusMsg) els.unlockStatusMsg.textContent = msg;
+          if (els.proParentStatus) els.proParentStatus.textContent = msg;
+        }
+      }
+
+      window.onBillingUpdate = (unlocked, status, price) => {
+        if (price && typeof price === 'string') state.unlockPrice = price;
+        if (unlocked && !store.fullUnlocked) {
+          store.fullUnlocked = true;
+          persistStore();
+          SFX.fanfare();
+          spawnConfetti(32);
+        }
+        applyLanguageAndUI();
+        renderUnlockDialogCopy();
+        showBillingStatus(status);
+        if (unlocked && els.unlockDialog && els.unlockDialog.open) {
+          setTimeout(() => { if (els.unlockDialog.open) els.unlockDialog.close(); }, 1100);
+        }
+        if (els.stickersDialog && els.stickersDialog.open) renderTrophiesContent();
+      };
+
+      function triggerParentPurchase() {
+        openParentGate(() => {
+          if (window.AndroidBridge && typeof window.AndroidBridge.purchaseFullUnlock === 'function') {
+            window.AndroidBridge.purchaseFullUnlock();
+          } else {
+            showBillingStatus('UNAVAILABLE');
+          }
+        });
+      }
+
+      function triggerParentRestore() {
+        openParentGate(() => {
+          if (window.AndroidBridge && typeof window.AndroidBridge.restorePurchases === 'function') {
+            window.AndroidBridge.restorePurchases();
+          } else {
+            showBillingStatus('UNAVAILABLE');
+          }
+        });
+      }
+
       function renderTrophiesContent() {
         const p = activePlayer(), t = T();
         const tab = state.trophyTab;
@@ -3817,6 +3967,15 @@
         } else if (tab === 'shop') {
           renderShopPanel();
         } else {
+          const unlocked = isFullUnlocked();
+          if (t.pro) {
+            els.proParentTitle.textContent = t.pro.badge;
+            els.proParentStatus.textContent = unlocked ? t.pro.unlockedBadge : t.pro.bannerTitle;
+            els.proParentUnlockBtn.hidden = unlocked;
+            els.proParentUnlockBtn.textContent = t.pro.unlockBtn(state.unlockPrice);
+            els.proParentRestoreBtn.textContent = t.pro.restoreBtn;
+            els.privacyPolicyBtn.textContent = t.pro.privacyBtn;
+          }
           document.querySelectorAll('[data-curr]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.curr === store.currency)));
           document.querySelectorAll('[data-dgoal]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.dgoal) === store.dailyGoal)));
           els.autoReadToggleBtn.setAttribute('aria-pressed', String(store.autoRead));
@@ -3912,9 +4071,28 @@
       }));
       els.cancelEditBtn.addEventListener('click', () => { SFX.tap(); resetPlayerForm(); });
 
+      els.proHomeBanner.addEventListener('click', openUnlockModal);
+      els.unlockBuyBtn.addEventListener('click', triggerParentPurchase);
+      els.unlockRestoreBtn.addEventListener('click', triggerParentRestore);
+      els.proParentUnlockBtn.addEventListener('click', triggerParentPurchase);
+      els.proParentRestoreBtn.addEventListener('click', triggerParentRestore);
+      els.privacyPolicyBtn.addEventListener('click', () => {
+        SFX.tap();
+        if (window.AndroidBridge && typeof window.AndroidBridge.openPrivacyPolicy === 'function') {
+          window.AndroidBridge.openPrivacyPolicy();
+        } else {
+          window.open('https://missawsgh.github.io/plus-minus-quest/privacy.html', '_blank', 'noopener');
+        }
+      });
+
       els.addPlayerForm.addEventListener('submit', e => {
         e.preventDefault();
         const rawName = els.newPlayerName.value.trim(); if (!rawName) return;
+        if (!state.editingPlayerId && !isFullUnlocked() && store.players.length >= FREE_MAX_PLAYERS) {
+          els.playersDialog.close();
+          openUnlockModal();
+          return;
+        }
         SFX.correct();
         if (state.editingPlayerId) {
           const target = store.players.find(x => x.id === state.editingPlayerId);
@@ -3952,10 +4130,14 @@
       }
 
       document.querySelectorAll('[data-age]').forEach(btn => btn.addEventListener('click', () => {
-        SFX.tap(); state.ageLevel = btn.dataset.age; activePlayer().ageLevel = state.ageLevel; persistStore(); applyLanguageAndUI();
+        const g = btn.dataset.age;
+        if (!isFullUnlocked() && PRO_GRADES.includes(g)) { openUnlockModal(); return; }
+        SFX.tap(); state.ageLevel = g; activePlayer().ageLevel = state.ageLevel; persistStore(); applyLanguageAndUI();
       }));
       document.querySelectorAll('[data-gamemode]').forEach(btn => btn.addEventListener('click', () => {
-        SFX.tap(); state.gameMode = btn.dataset.gamemode; applyLanguageAndUI();
+        const m = btn.dataset.gamemode;
+        if (!isFullUnlocked() && PRO_MODES.includes(m)) { openUnlockModal(); return; }
+        SFX.tap(); state.gameMode = m; applyLanguageAndUI();
       }));
 
       document.querySelectorAll('[data-qcount]').forEach(btn => btn.addEventListener('click', () => { SFX.tap(); state.questionCount = Number(btn.dataset.qcount); applyLanguageAndUI(); }));
@@ -3971,8 +4153,9 @@
       els.eTimeUp.addEventListener('click', () => { SFX.tap(); state.examSeconds = Math.min(1800, state.examSeconds + 60); applyLanguageAndUI(); });
 
       document.querySelectorAll('[data-subject]').forEach(btn => btn.addEventListener('click', () => {
-        SFX.tap();
         const s = btn.dataset.subject;
+        if (!isFullUnlocked() && PRO_SUBJECTS.includes(s)) { openUnlockModal(); return; }
+        SFX.tap();
         if (state.gameMode === 'exam') {
           if (s === 'all') return;
           if (state.examFields.includes(s)) state.examFields = state.examFields.filter(x => x !== s);
@@ -4047,19 +4230,33 @@
         SFX.tap();
         const c = state.lastCertData;
         if (!c) return;
-        const msg = `🎓 Kids Brain Quest Certificate!\n${c.avatar} ${c.name} earned Grade ${c.grade} (${c.correct}/${c.total} · ${c.pct}%) on ${c.date} in ${c.subjectsLabel}! 🌟`;
-        if (window.AndroidBridge && typeof window.AndroidBridge.shareText === 'function') {
-          window.AndroidBridge.shareText('Kids Brain Quest Certificate', msg);
-        } else if (navigator.clipboard) {
-          navigator.clipboard.writeText(msg).catch(() => {});
-        }
+        openParentGate(() => {
+          const msg = `🎓 Kids Brain Quest Certificate!\n${c.avatar} ${c.name} earned Grade ${c.grade} (${c.correct}/${c.total} · ${c.pct}%) on ${c.date} in ${c.subjectsLabel}! 🌟`;
+          if (window.AndroidBridge && typeof window.AndroidBridge.shareText === 'function') {
+            window.AndroidBridge.shareText('Kids Brain Quest Certificate', msg);
+          } else if (navigator.clipboard) {
+            navigator.clipboard.writeText(msg).catch(() => {});
+          }
+        });
       });
 
-      // Hub Tabs
+      // Hub Tabs (Parent Hub strictly protected by Parent Math Gate per Google Play Families Policy)
       els.tabLeaderboardBtn.addEventListener('click', () => { SFX.tap(); state.trophyTab = 'leaderboard'; renderTrophiesContent(); });
       els.tabStickersBtn.addEventListener('click', () => { SFX.tap(); state.trophyTab = 'stickers'; renderTrophiesContent(); });
       els.tabShopBtn.addEventListener('click', () => { SFX.tap(); state.trophyTab = 'shop'; renderTrophiesContent(); });
-      els.tabParentBtn.addEventListener('click', () => { SFX.tap(); state.trophyTab = 'parent'; renderTrophiesContent(); });
+      els.tabParentBtn.addEventListener('click', () => {
+        SFX.tap();
+        if (state.parentUnlockedInDialog) {
+          state.trophyTab = 'parent';
+          renderTrophiesContent();
+        } else {
+          openParentGate(() => {
+            state.parentUnlockedInDialog = true;
+            state.trophyTab = 'parent';
+            renderTrophiesContent();
+          });
+        }
+      });
 
       document.querySelectorAll('[data-lbage]').forEach(btn => btn.addEventListener('click', () => { SFX.tap(); state.lbFilterAge = btn.dataset.lbage; renderTrophiesContent(); }));
       document.querySelectorAll('[data-curr]').forEach(btn => btn.addEventListener('click', () => { SFX.tap(); store.currency = btn.dataset.curr; persistStore(); renderTrophiesContent(); }));
@@ -4236,7 +4433,12 @@
         else if (v === 'again' && !['review', 'ai_quiz'].includes(state.gameMode)) startSession();
         else goHome();
       });
-      els.stickersDialog.addEventListener('close', () => { els.stickersDialog.returnValue = ''; });
+      els.stickersDialog.addEventListener('close', () => {
+        els.stickersDialog.returnValue = '';
+        state.parentUnlockedInDialog = false;
+        if (state.trophyTab === 'parent') state.trophyTab = 'leaderboard';
+      });
+      els.unlockDialog.addEventListener('close', () => { els.unlockDialog.returnValue = ''; });
       els.playersDialog.addEventListener('close', () => { els.playersDialog.returnValue = ''; state.editingPlayerId = null; });
       els.parentGateDialog.addEventListener('close', () => { els.parentGateDialog.returnValue = ''; state.gateOnPass = null; });
       els.islamicGuideDialog.addEventListener('close', () => { els.islamicGuideDialog.returnValue = ''; stopSpeak(); });
@@ -4253,6 +4455,7 @@
 
       window.handleAndroidBack = () => {
         if (els.parentGateDialog.open) { els.parentGateDialog.close(); return true; }
+        if (els.unlockDialog.open) { els.unlockDialog.close(); return true; }
         if (els.certDialog.open) { els.certDialog.close(); return true; }
         if (els.islamicGuideDialog.open) { els.islamicGuideDialog.close(); return true; }
         if (els.pauseDialog.open) { els.pauseDialog.close('resume'); return true; }

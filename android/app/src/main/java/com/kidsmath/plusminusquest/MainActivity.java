@@ -4,8 +4,10 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Insets;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
@@ -23,14 +25,43 @@ import android.widget.FrameLayout;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.android.billingclient.api.AcknowledgePurchaseParams;
+import com.android.billingclient.api.BillingClient;
+import com.android.billingclient.api.BillingClientStateListener;
+import com.android.billingclient.api.BillingFlowParams;
+import com.android.billingclient.api.BillingResult;
+import com.android.billingclient.api.PendingPurchasesParams;
+import com.android.billingclient.api.ProductDetails;
+import com.android.billingclient.api.Purchase;
+import com.android.billingclient.api.PurchasesUpdatedListener;
+import com.android.billingclient.api.QueryProductDetailsParams;
+import com.android.billingclient.api.QueryPurchasesParams;
+
+import org.json.JSONObject;
+
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 
-public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
+public class MainActivity extends Activity implements TextToSpeech.OnInitListener, PurchasesUpdatedListener {
+
+    public static final String PRODUCT_ID_FULL_UNLOCK = "full_family_unlock";
+    private static final String BILLING_PREFS = "kbq_billing_prefs";
+    private static final String KEY_FULL_UNLOCKED = "full_family_unlocked";
+    private static final String PRIVACY_POLICY_URL = "https://missawsgh.github.io/plus-minus-quest/privacy.html";
 
     private WebView webView;
     private TextToSpeech tts;
     private boolean ttsReady = false;
     private OnBackInvokedCallback backCallback;
+
+    private BillingClient billingClient;
+    private volatile boolean billingReady = false;
+    private volatile ProductDetails unlockProductDetails = null;
+    private volatile String formattedPrice = "$2.99";
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -42,6 +73,9 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
         // Initialize native offline Text-to-Speech (supports EN, AR, FR)
         tts = new TextToSpeech(this, this);
+
+        // Initialize Google Play Billing Library (v9.2.1) for one-time Full Family Unlock
+        initBillingClient();
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.parseColor("#E0F2FE"));
@@ -61,7 +95,13 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
 
-        webView.setWebViewClient(new WebViewClient());
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                notifyWebBilling(isUnlockedCached(), billingReady ? "READY" : "INIT", formattedPrice);
+            }
+        });
         webView.addJavascriptInterface(new AndroidBridge(this), "AndroidBridge");
 
         root.addView(webView, new FrameLayout.LayoutParams(
@@ -101,6 +141,174 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         }
     }
 
+    private SharedPreferences getBillingPrefs() {
+        return getSharedPreferences(BILLING_PREFS, Context.MODE_PRIVATE);
+    }
+
+    private boolean isUnlockedCached() {
+        return getBillingPrefs().getBoolean(KEY_FULL_UNLOCKED, false);
+    }
+
+    private void setUnlockedCached(boolean unlocked) {
+        getBillingPrefs().edit().putBoolean(KEY_FULL_UNLOCKED, unlocked).apply();
+    }
+
+    private void initBillingClient() {
+        try {
+            billingClient = BillingClient.newBuilder(this)
+                    .setListener(this)
+                    .enablePendingPurchases(
+                            PendingPurchasesParams.newBuilder()
+                                    .enableOneTimeProducts()
+                                    .build()
+                    )
+                    .build();
+            connectBilling(null);
+        } catch (Exception ignored) {
+            billingReady = false;
+        }
+    }
+
+    private void connectBilling(@Nullable Runnable onConnected) {
+        if (billingClient == null) return;
+        if (billingClient.isReady()) {
+            billingReady = true;
+            if (onConnected != null) onConnected.run();
+            return;
+        }
+        try {
+            billingClient.startConnection(new BillingClientStateListener() {
+                @Override
+                public void onBillingSetupFinished(@NonNull BillingResult billingResult) {
+                    if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
+                        billingReady = true;
+                        queryUnlockProduct();
+                        queryExistingPurchases(false);
+                        if (onConnected != null) onConnected.run();
+                    } else {
+                        billingReady = false;
+                        notifyWebBilling(isUnlockedCached(), "UNAVAILABLE", formattedPrice);
+                    }
+                }
+
+                @Override
+                public void onBillingServiceDisconnected() {
+                    billingReady = false;
+                }
+            });
+        } catch (Exception ignored) {
+            billingReady = false;
+        }
+    }
+
+    private void queryUnlockProduct() {
+        if (billingClient == null || !billingClient.isReady()) return;
+        QueryProductDetailsParams.Product product = QueryProductDetailsParams.Product.newBuilder()
+                .setProductId(PRODUCT_ID_FULL_UNLOCK)
+                .setProductType(BillingClient.ProductType.INAPP)
+                .build();
+        QueryProductDetailsParams params = QueryProductDetailsParams.newBuilder()
+                .setProductList(Collections.singletonList(product))
+                .build();
+        billingClient.queryProductDetailsAsync(params, (billingResult, queryResult) -> {
+            if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK && queryResult != null) {
+                List<ProductDetails> detailsList = queryResult.getProductDetailsList();
+                if (detailsList != null && !detailsList.isEmpty()) {
+                    unlockProductDetails = detailsList.get(0);
+                    ProductDetails.OneTimePurchaseOfferDetails offer = unlockProductDetails.getOneTimePurchaseOfferDetails();
+                    if (offer != null && offer.getFormattedPrice() != null) {
+                        formattedPrice = offer.getFormattedPrice();
+                    }
+                    notifyWebBilling(isUnlockedCached(), "READY", formattedPrice);
+                }
+            }
+        });
+    }
+
+    private void queryExistingPurchases(boolean userRequestedRestore) {
+        if (billingClient == null || !billingClient.isReady()) {
+            if (userRequestedRestore) {
+                notifyWebBilling(isUnlockedCached(), "UNAVAILABLE", formattedPrice);
+            }
+            return;
+        }
+        QueryPurchasesParams params = QueryPurchasesParams.newBuilder()
+                .setProductType(BillingClient.ProductType.INAPP)
+                .build();
+        billingClient.queryPurchasesAsync(params, (billingResult, purchases) -> {
+            if (billingResult.getResponseCode() != BillingClient.BillingResponseCode.OK) {
+                if (userRequestedRestore) {
+                    notifyWebBilling(isUnlockedCached(), "ERROR", formattedPrice);
+                }
+                return;
+            }
+            boolean owned = false;
+            if (purchases != null) {
+                for (Purchase purchase : purchases) {
+                    if (purchase.getProducts().contains(PRODUCT_ID_FULL_UNLOCK)
+                            && purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
+                        owned = true;
+                        acknowledgeIfNeeded(purchase);
+                    }
+                }
+            }
+            if (owned) {
+                setUnlockedCached(true);
+                notifyWebBilling(true, userRequestedRestore ? "RESTORED" : "OWNED", formattedPrice);
+            } else if (userRequestedRestore) {
+                notifyWebBilling(isUnlockedCached(), "NO_PURCHASE", formattedPrice);
+            }
+        });
+    }
+
+    private void acknowledgeIfNeeded(Purchase purchase) {
+        if (billingClient == null || purchase.isAcknowledged()) return;
+        AcknowledgePurchaseParams ackParams = AcknowledgePurchaseParams.newBuilder()
+                .setPurchaseToken(purchase.getPurchaseToken())
+                .build();
+        billingClient.acknowledgePurchase(ackParams, billingResult -> {
+            // Purchase acknowledged with Google Play so it is never auto-refunded
+        });
+    }
+
+    @Override
+    public void onPurchasesUpdated(@NonNull BillingResult billingResult, @Nullable List<Purchase> purchases) {
+        int code = billingResult.getResponseCode();
+        if (code == BillingClient.BillingResponseCode.OK && purchases != null) {
+            for (Purchase purchase : purchases) {
+                if (purchase.getProducts().contains(PRODUCT_ID_FULL_UNLOCK)) {
+                    if (purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
+                        setUnlockedCached(true);
+                        acknowledgeIfNeeded(purchase);
+                        notifyWebBilling(true, "PURCHASED", formattedPrice);
+                    } else if (purchase.getPurchaseState() == Purchase.PurchaseState.PENDING) {
+                        notifyWebBilling(isUnlockedCached(), "PENDING", formattedPrice);
+                    }
+                }
+            }
+        } else if (code == BillingClient.BillingResponseCode.USER_CANCELED) {
+            notifyWebBilling(isUnlockedCached(), "CANCELED", formattedPrice);
+        } else if (code == BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED) {
+            setUnlockedCached(true);
+            queryExistingPurchases(true);
+        } else {
+            notifyWebBilling(isUnlockedCached(), "ERROR", formattedPrice);
+        }
+    }
+
+    private void notifyWebBilling(boolean unlocked, String status, String price) {
+        if (webView == null) return;
+        runOnUiThread(() -> {
+            if (webView == null) return;
+            String js = "if(window.onBillingUpdate){window.onBillingUpdate("
+                    + unlocked + ","
+                    + JSONObject.quote(status != null ? status : "") + ","
+                    + JSONObject.quote(price != null ? price : "$2.99")
+                    + ");}";
+            webView.evaluateJavascript(js, null);
+        });
+    }
+
     @Override
     public void onInit(int status) {
         if (status == TextToSpeech.SUCCESS) {
@@ -133,6 +341,14 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        if (billingClient != null && billingClient.isReady()) {
+            queryExistingPurchases(false);
+        }
+    }
+
+    @Override
     protected void onPause() {
         if (tts != null) {
             tts.stop();
@@ -144,6 +360,10 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     protected void onDestroy() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && backCallback != null) {
             getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
+        }
+        if (billingClient != null) {
+            billingClient.endConnection();
+            billingClient = null;
         }
         if (tts != null) {
             tts.stop();
@@ -162,6 +382,73 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
         AndroidBridge(Context context) {
             this.context = context.getApplicationContext();
+        }
+
+        @JavascriptInterface
+        public boolean isFullUnlocked() {
+            return isUnlockedCached();
+        }
+
+        @JavascriptInterface
+        public String getUnlockPrice() {
+            return formattedPrice;
+        }
+
+        @JavascriptInterface
+        public void purchaseFullUnlock() {
+            runOnUiThread(() -> {
+                if (isUnlockedCached()) {
+                    notifyWebBilling(true, "OWNED", formattedPrice);
+                    return;
+                }
+                Runnable launch = () -> {
+                    if (billingClient == null || !billingClient.isReady()) {
+                        notifyWebBilling(false, "UNAVAILABLE", formattedPrice);
+                        return;
+                    }
+                    if (unlockProductDetails == null) {
+                        queryUnlockProduct();
+                        notifyWebBilling(false, "NOT_CONFIGURED", formattedPrice);
+                        return;
+                    }
+                    BillingFlowParams.ProductDetailsParams pdParams =
+                            BillingFlowParams.ProductDetailsParams.newBuilder()
+                                    .setProductDetails(unlockProductDetails)
+                                    .build();
+                    BillingFlowParams flowParams = BillingFlowParams.newBuilder()
+                            .setProductDetailsParamsList(Collections.singletonList(pdParams))
+                            .build();
+                    billingClient.launchBillingFlow(MainActivity.this, flowParams);
+                };
+                if (billingClient != null && billingClient.isReady()) {
+                    launch.run();
+                } else {
+                    connectBilling(launch);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void restorePurchases() {
+            runOnUiThread(() -> {
+                if (billingClient != null && billingClient.isReady()) {
+                    queryExistingPurchases(true);
+                } else {
+                    connectBilling(() -> queryExistingPurchases(true));
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void openPrivacyPolicy() {
+            runOnUiThread(() -> {
+                try {
+                    Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_POLICY_URL));
+                    MainActivity.this.startActivity(browserIntent);
+                } catch (Exception ignored) {
+                    // Ignore if no browser available
+                }
+            });
         }
 
         @JavascriptInterface
