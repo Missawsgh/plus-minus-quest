@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#38BDF8" />
-  <title>Kids Brain Quest v5.1.0</title>
+  <title>Kids Brain Quest v5.1.1</title>
   <style>
     :root {
       --bg-top: #E0F2FE;
@@ -1827,8 +1827,8 @@
         if (pickSub === 'muldiv') {
           const isDiv = age !== 'age6_7' && Math.random() < 0.45;
           if (!isDiv) {
-            const a = age === 'age6_7' ? pick([2, 3, 5, 10]) : age === 'age8_9' ? randInt(2, 10) : randInt(3, 12);
-            const b = age === 'age6_7' ? randInt(1, 7) : age === 'age8_9' ? randInt(2, 10) : randInt(3, 12);
+            const a = age === 'age6_7' ? pick([2, 3, 5]) : age === 'age8_9' ? randInt(2, 10) : randInt(3, 12);
+            const b = age === 'age6_7' ? randInt(1, 5) : age === 'age8_9' ? randInt(2, 10) : randInt(3, 12);
             const ans = a * b;
             return {
               subject: 'math', kind: 'number', key: `m:mul:${a}x${b}`, answer: ans, plainPrompt: `${a} × ${b} = ?`,
@@ -1836,7 +1836,7 @@
               stageHtml: `<span class="ltr-math"><span>${a}</span><span class="eq-op times">×</span><span>${b}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
               hint: ans <= 30 ? { type: 'groups', groups: Math.min(a, b), perGroup: Math.max(a, b) } : { type: 'text', text: `${a} × ${b}` },
               workedSteps: buildWorkedMathSteps('×', a, b, ans),
-              options: numChoices(ans, 150)
+              options: numChoices(ans, age === 'age6_7' ? 30 : 150)
             };
           } else {
             const divisor = age === 'age8_9' ? randInt(2, 9) : randInt(3, 12);
@@ -1855,8 +1855,8 @@
 
         if (pickSub === 'patterns') {
           let step, start, dir = 1;
-          if (age === 'age4_5') { step = pick([1, 2]); start = randInt(1, 5); }
-          else if (age === 'age6_7') { step = pick([2, 5, 10]); start = step * randInt(1, 4); }
+          if (age === 'age4_5') { step = pick([1, 2]); start = randInt(1, 4); }
+          else if (age === 'age6_7') { step = pick([2, 5, 10]); start = step * randInt(1, 3); }
           else if (age === 'age8_9') { step = pick([3, 4, 6, 7, 10]); dir = Math.random() < 0.3 ? -1 : 1; start = dir > 0 ? randInt(2, 30) : randInt(step * 4 + 4, 70); }
           else { step = pick([6, 7, 8, 9, 12, 15]); dir = Math.random() < 0.35 ? -1 : 1; start = dir > 0 ? randInt(5, 50) : randInt(step * 4 + 10, 120); }
           const n1 = start, n2 = start + step * dir, n3 = start + step * 2 * dir, ans = start + step * 3 * dir;
@@ -1870,8 +1870,8 @@
           };
         }
 
-        if (Math.random() < 0.48) {
-          const fracs = age === 'age6_7' ? [[1, 2], [1, 3], [1, 4], [2, 3], [3, 4]]
+        if (Math.random() < 0.45) {
+          const fracs = age === 'age6_7' ? [[1, 2], [1, 4], [3, 4]]
             : age === 'age8_9' ? [[1, 3], [2, 3], [3, 4], [2, 5], [3, 5], [5, 6]]
             : [[3, 5], [4, 5], [5, 6], [3, 8], [5, 8], [7, 8]];
           const [num, den] = pick(fracs);
@@ -1933,11 +1933,11 @@
 
       function tndMilChoices(ansMil, step = 100, minM = 100, maxM = 20000) {
         const set = new Set([ansMil]);
-        const deltas = [-step * 5, -step * 2, -step, step, step * 2, step * 5, -500, 500, -1000, 1000];
+        const deltas = [-step * 4, -step * 2, -step, step, step * 2, step * 3, step * 4];
         let guard = 0;
         while (set.size < 4 && guard < 80) {
           const c = ansMil + pick(deltas);
-          if (c >= minM && c <= Math.max(maxM, ansMil + step * 4)) set.add(c);
+          if (c >= minM && c <= maxM) set.add(c);
           guard++;
         }
         let fb = minM;
@@ -1947,53 +1947,99 @@
 
       function genTunisianMoneyQuestion(age) {
         const ml = T().mathLabels;
+
+        // التحضيري (4–5 سنوات): أعداد صغيرة فقط من 2 إلى 10 مليم (بدون مئات أو دينار!)
         if (age === 'age4_5') {
-          if (Math.random() < 0.55) {
-            const count = randInt(2, 8), total = count * 100;
-            const coinsHtml = Array.from({ length: count }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(100))}</span>`).join('');
+          if (Math.random() < 0.65) {
+            const count = randInt(2, 9), total = count;
+            const coinsHtml = Array.from({ length: count }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(1))}</span>`).join('');
             return {
-              subject: 'timemoney', kind: 'text', key: `tm:tnd4m:${count}`, answer: fmtTndMil(total), plainPrompt: ml.countCoinsQ,
-              subtitle: ml.tndConvertTitle, stageClass: 'quiz-text',
+              subject: 'timemoney', kind: 'text', key: `tm:tnd4_1:${count}`, answer: fmtTndMil(total), plainPrompt: ml.countCoinsQ,
+              subtitle: ml.countCoins, stageClass: 'quiz-text',
               stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countCoinsQ)}</div><div class="coin-tray">${coinsHtml}</div></div>`,
-              hint: { type: 'text', text: `${count} × 100 = ${total}` },
-              options: tndMilChoices(total, 100, 100, 900).map(fmtTndMil)
+              hint: { type: 'text', text: `${count} × 1 = ${total}` },
+              options: tndMilChoices(total, 1, 1, 10).map(fmtTndMil)
             };
           }
-          const count = randInt(2, 7);
-          const coinsHtml = Array.from({ length: count }, () => `<span class="coin-chip">${escapeHtml(fmtCurrency(1))}</span>`).join('');
-          return {
-            subject: 'timemoney', kind: 'text', key: `tm:tnd4d:${count}`, answer: fmtCurrency(count), plainPrompt: ml.countCoinsQ,
-            subtitle: ml.countCoins, stageClass: 'quiz-text',
-            stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countCoinsQ)}</div><div class="coin-tray">${coinsHtml}</div></div>`,
-            hint: { type: 'text', text: `${count} × ${fmtCurrency(1)}` },
-            options: shuffle(numChoices(count, 10).map(n => fmtCurrency(n)))
-          };
-        }
-
-        if (age === 'age6_7') {
-          const n500 = randInt(1, 2), n200 = randInt(0, 2), n100 = randInt(1, 3);
-          const total = n500 * 500 + n200 * 200 + n100 * 100;
+          const n2 = randInt(1, 4), n1 = randInt(1, 2), total = n2 * 2 + n1;
           const tray = [
-            ...Array.from({ length: n500 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(500))}</span>`),
-            ...Array.from({ length: n200 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(200))}</span>`),
-            ...Array.from({ length: n100 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(100))}</span>`)
+            ...Array.from({ length: n2 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(2))}</span>`),
+            ...Array.from({ length: n1 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(1))}</span>`)
           ].join('');
           return {
-            subject: 'timemoney', kind: 'text', key: `tm:tnd6:${n500}:${n200}:${n100}`, answer: fmtTndMil(total), plainPrompt: ml.countMoneyQ,
-            subtitle: ml.tndConvertTitle, stageClass: 'quiz-text',
-            stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countMoneyQ)}</div><div class="coin-tray">${tray}</div></div>`,
-            hint: { type: 'text', text: `${n500 * 500} + ${n200 * 200} + ${n100 * 100} = ${total}` },
-            options: tndMilChoices(total, 100, 200, 2500).map(fmtTndMil)
+            subject: 'timemoney', kind: 'text', key: `tm:tnd4_2:${n2}:${n1}`, answer: fmtTndMil(total), plainPrompt: ml.countCoinsQ,
+            subtitle: ml.countCoins, stageClass: 'quiz-text',
+            stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countCoinsQ)}</div><div class="coin-tray">${tray}</div></div>`,
+            hint: { type: 'text', text: `${n2 * 2} + ${n1} = ${total}` },
+            options: tndMilChoices(total, 1, 2, 10).map(fmtTndMil)
           };
         }
 
+        // السنة الأولى والثانية أساسي (6–7 سنوات): قطع صغيرة فقط (5، 10، 20، 50 مليم) ومجموع أقل من 100 مليم — لا دينار ولا آلاف!
+        if (age === 'age6_7') {
+          if (Math.random() < 0.62) {
+            const n50 = Math.random() < 0.45 ? 1 : 0;
+            const max20 = n50 ? 1 : 3;
+            const n20 = randInt(0, max20);
+            const remAfter20 = 95 - (n50 * 50 + n20 * 20);
+            const n10 = randInt(n50 === 0 && n20 === 0 ? 1 : 0, Math.min(3, Math.floor(remAfter20 / 10)));
+            const remAfter10 = 95 - (n50 * 50 + n20 * 20 + n10 * 10);
+            const n5 = randInt(n50 + n20 + n10 <= 1 ? 1 : 0, Math.min(3, Math.floor(remAfter10 / 5)));
+            const total = n50 * 50 + n20 * 20 + n10 * 10 + n5 * 5;
+            const tray = [
+              ...Array.from({ length: n50 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(50))}</span>`),
+              ...Array.from({ length: n20 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(20))}</span>`),
+              ...Array.from({ length: n10 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(10))}</span>`),
+              ...Array.from({ length: n5 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(5))}</span>`)
+            ].join('');
+            const parts = [n50 ? n50 * 50 : 0, n20 ? n20 * 20 : 0, n10 ? n10 * 10 : 0, n5 ? n5 * 5 : 0].filter(Boolean);
+            return {
+              subject: 'timemoney', kind: 'text', key: `tm:tnd6c:${n50}:${n20}:${n10}:${n5}`, answer: fmtTndMil(total), plainPrompt: ml.countMoneyQ,
+              subtitle: ml.countCoins, stageClass: 'quiz-text',
+              stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countMoneyQ)}</div><div class="coin-tray">${tray}</div></div>`,
+              hint: { type: 'text', text: `${parts.join(' + ')} = ${total}` },
+              options: tndMilChoices(total, 5, 5, 95).map(fmtTndMil)
+            };
+          }
+          // حساب الباقي البسيط بأقل من 100 مليم (مثال: 50 مليم - 20 مليم = 30 مليم)
+          const paidMil = pick([20, 50, 70, 80, 90]);
+          const possibleCosts = [5, 10, 15, 20, 25, 30, 40, 50, 60].filter(c => c < paidMil);
+          const costMil = pick(possibleCosts);
+          const changeMil = paidMil - costMil;
+          const prompt = ml.changeQ(costMil, paidMil, fmtTndMil);
+          return {
+            subject: 'timemoney', kind: 'text', key: `tm:tnd6ch:${paidMil}:${costMil}`, answer: fmtTndMil(changeMil), plainPrompt: prompt,
+            subtitle: ml.changeTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
+            hint: { type: 'text', text: `${paidMil} − ${costMil} = ${changeMil}` },
+            options: tndMilChoices(changeMil, 5, 5, 95).map(fmtTndMil)
+          };
+        }
+
+        // السنة الثالثة والرابعة أساسي (8–9 سنوات): المئات (100، 200، 500 مليم) وبداية الدينار (1 د.ت = 1000 مليم)
         if (age === 'age8_9') {
-          if (Math.random() < 0.45) {
-            const d = randInt(1, 4), r = pick([0, 200, 500, 750]), totalMil = d * 1000 + r;
+          const rType = Math.random();
+          if (rType < 0.35) {
+            const n500 = randInt(1, 2), n200 = randInt(0, 2), n100 = randInt(1, 3);
+            const total = n500 * 500 + n200 * 200 + n100 * 100;
+            const tray = [
+              ...Array.from({ length: n500 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(500))}</span>`),
+              ...Array.from({ length: n200 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(200))}</span>`),
+              ...Array.from({ length: n100 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(100))}</span>`)
+            ].join('');
+            return {
+              subject: 'timemoney', kind: 'text', key: `tm:tnd8tray:${n500}:${n200}:${n100}`, answer: fmtTndMil(total), plainPrompt: ml.countMoneyQ,
+              subtitle: ml.tndConvertTitle, stageClass: 'quiz-text',
+              stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countMoneyQ)}</div><div class="coin-tray">${tray}</div></div>`,
+              hint: { type: 'text', text: `${n500 * 500} + ${n200 * 200} + ${n100 * 100} = ${total}` },
+              options: tndMilChoices(total, 100, 200, 2500).map(fmtTndMil)
+            };
+          }
+          if (rType < 0.68) {
+            const d = randInt(1, 3), r = pick([0, 200, 500, 750]), totalMil = d * 1000 + r;
             if (Math.random() < 0.5) {
               const prompt = ml.tndToMilQ(fmtTndMil(totalMil));
               const ans = store.lang === 'ar' ? `${totalMil} مليم` : `${totalMil} mil`;
-              const opts = tndMilChoices(totalMil, 250, 500, 6000).map(v => store.lang === 'ar' ? `${v} مليم` : `${v} mil`);
+              const opts = tndMilChoices(totalMil, 250, 500, 5000).map(v => store.lang === 'ar' ? `${v} مليم` : `${v} mil`);
               return {
                 subject: 'timemoney', kind: 'text', key: `tm:tndc1:${totalMil}`, answer: ans, plainPrompt: prompt,
                 subtitle: ml.tndConvertTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
@@ -2005,11 +2051,11 @@
               subject: 'timemoney', kind: 'text', key: `tm:tndc2:${totalMil}`, answer: fmtTndMil(totalMil), plainPrompt: prompt,
               subtitle: ml.tndConvertTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
               hint: { type: 'text', text: `${totalMil} = ${d} × 1000 + ${r}` },
-              options: tndMilChoices(totalMil, 250, 500, 6000).map(fmtTndMil)
+              options: tndMilChoices(totalMil, 250, 500, 5000).map(fmtTndMil)
             };
           }
-          const paidMil = pick([2000, 5000, 10000]);
-          const costMil = pick([500, 700, 800, 1200, 1500, 2500, 3500, 4200, 6500].filter(c => c < paidMil));
+          const paidMil = pick([1000, 2000, 5000]);
+          const costMil = pick([300, 500, 700, 800, 1200, 1500, 2500, 3500].filter(c => c < paidMil));
           const changeMil = paidMil - costMil;
           const prompt = ml.changeQ(costMil, paidMil, fmtTndMil);
           return {
@@ -2020,7 +2066,7 @@
           };
         }
 
-        // Ages 10–12 Tunisian Shopping with Dinars + Millimes
+        // السنة الخامسة والسادسة (10–12 سنة · السيزيام): مسائل التسوّق والباقي بالدينار والمليم
         const qty = randInt(2, 4), priceMil = pick([1200, 1500, 2250, 2500, 3500, 4500]);
         const totalCost = qty * priceMil;
         const paidMil = totalCost < 10000 ? 10000 : 20000;
@@ -2156,10 +2202,14 @@
         else if (store.lang === 'fr' && extra[`${subject}_fr`] && extra[`${subject}_fr`][age]) arr = extra[`${subject}_fr`][age];
         else arr = (base[subject] && base[subject][age]) || [];
 
-        // Inject Pedagogical School System curriculum questions into World!
+        // Inject Pedagogical School System curriculum questions into World (respecting minAge!)
         if (subject === 'world' && window.CURRICULUM_BANKS) {
           const cBank = window.CURRICULUM_BANKS[store.schoolSystem];
-          const localQs = (cBank && (cBank[store.lang] || cBank.en)) || [];
+          const ageIdx = AGE_ORDER.indexOf(age);
+          const localQs = ((cBank && (cBank[store.lang] || cBank.en)) || []).filter(item => {
+            const minIdx = AGE_ORDER.indexOf(item.minAge || 'age4_5');
+            return ageIdx >= minIdx;
+          });
           return [...localQs, ...arr];
         }
         return arr;
@@ -2195,6 +2245,13 @@
         return genBankQuestion(subject, age, allowSpecial);
       }
 
+      function sameOrEasierAges(age) {
+        const idx = Math.max(0, AGE_ORDER.indexOf(age));
+        const res = [];
+        for (let i = idx; i >= 0; i--) res.push(AGE_ORDER[i]);
+        return res;
+      }
+
       function generateQuestion() {
         if (state.gameMode === 'review') {
           const m = state.reviewQueue[state.qIndex];
@@ -2223,7 +2280,7 @@
 
         let q = null;
         let attempts = 0;
-        const agesFallback = adjacentAges(age);
+        const safeAges = sameOrEasierAges(age);
 
         while (attempts < 60) {
           let chosenSubj;
@@ -2232,19 +2289,20 @@
           } else {
             chosenSubj = state.subject === 'all' ? pick(ALL_SUBJECTS) : state.subject;
           }
-          // After 25 retries on a very narrow procedural range (e.g. age4_5 small sums), gently widen age or math sub-topic to guarantee 0 repeats!
-          const tryAge = attempts < 25 ? age : agesFallback[Math.min(agesFallback.length - 1, Math.floor((attempts - 20) / 10))];
+          // Never jump UP to a harder grade in Math or Time & Money!
+          const tryAge = (chosenSubj === 'math' || chosenSubj === 'timemoney')
+            ? (attempts < 30 ? age : safeAges[Math.min(safeAges.length - 1, Math.floor((attempts - 25) / 10))])
+            : age;
           const forceMix = attempts >= 20;
           q = generateQuestionFor(chosenSubj, tryAge, !state.dictationMode, forceMix);
           if (q && !state.sessionUsedKeys.has(q.key)) break;
           attempts++;
         }
 
-        // Last-resort guarantee if an entire single non-procedural bank was completely exhausted in a huge 50Q run
+        // Last-resort guarantee while strictly respecting child's max grade level!
         if (q && state.sessionUsedKeys.has(q.key)) {
-          const fallbackSubj = state.gameMode === 'exam' ? pick(state.examFields) : 'math';
           for (let i = 0; i < 30; i++) {
-            const alt = generateQuestionFor(fallbackSubj === 'math' ? 'math' : pick(ALL_SUBJECTS), pick(AGE_ORDER), !state.dictationMode, true);
+            const alt = generateQuestionFor('math', age, !state.dictationMode, true);
             if (alt && !state.sessionUsedKeys.has(alt.key)) { q = alt; break; }
           }
         }

@@ -73,7 +73,7 @@ window.CURRICULUM_BANKS = {
   tn: {
     en: [
       { sub: '🇹🇳 Tunisia', q: '🇹🇳 What is the capital city of Tunisia?', ans: 'Tunis', opts: ['Tunis', 'Sfax', 'Sousse', 'Kairouan'], hint: 'It shares its name with the country!' },
-      { sub: '🇹🇳 Tunisia', q: '💰 How many millimes make 1 Tunisian Dinar (1 DT)?', ans: '1000 millimes', opts: ['1000 millimes', '100 millimes', '500 millimes', '10 millimes'], hint: '1 DT = 1000 millimes (half a dinar is 500 millimes)!' },
+      { sub: '🇹🇳 Tunisia', minAge: 'age8_9', q: '💰 How many millimes make 1 Tunisian Dinar (1 DT)?', ans: '1000 millimes', opts: ['1000 millimes', '100 millimes', '500 millimes', '10 millimes'], hint: '1 DT = 1000 millimes (half a dinar is 500 millimes)!' },
       { sub: '🇹🇳 Tunisia', q: '🕌 Which historic Tunisian city is home to the Great Mosque of Uqba ibn Nafi?', ans: 'Kairouan', opts: ['Kairouan', 'Djerba', 'Bizerte', 'Gabès'], hint: 'The fourth holiest historic city of learning in North Africa!' },
       { sub: '🇹🇳 Tunisia', q: '🏝️ Which famous sunny island belongs to southern Tunisia?', ans: 'Djerba', opts: ['Djerba', 'Cyprus', 'Malta', 'Crete'], hint: 'Known as the Island of Dreams!' },
       { sub: '🇹🇳 Tunisia', q: '🏛️ Which ancient civilization built Carthage near Tunis?', ans: 'The Phoenicians (Carthaginians)', opts: ['The Phoenicians (Carthaginians)', 'The Vikings', 'The Aztecs', 'The Samurai'], hint: 'Home of the famous general Hannibal!' },
@@ -81,7 +81,7 @@ window.CURRICULUM_BANKS = {
     ],
     ar: [
       { sub: '🇹🇳 تونس', q: '🇹🇳 ما هي عاصمة الجمهورية التونسية؟', ans: 'تونس', opts: ['تونس', 'صفاقس', 'سوسة', 'القيروان'], hint: 'تحمل نفس اسم البلد!' },
-      { sub: '🇹🇳 تونس', q: '💰 كم مليماً يساوي الدينار التونسي الواحد (1 د.ت)؟', ans: '1000 مليم', opts: ['1000 مليم', '100 مليم', '500 مليم', '10 مليمات'], hint: 'نصف الدينار = 500 مليم، والدينار = 1000 مليم!' },
+      { sub: '🇹🇳 تونس', minAge: 'age8_9', q: '💰 كم مليماً يساوي الدينار التونسي الواحد (1 د.ت)؟', ans: '1000 مليم', opts: ['1000 مليم', '100 مليم', '500 مليم', '10 مليمات'], hint: 'نصف الدينار = 500 مليم، والدينار = 1000 مليم!' },
       { sub: '🇹🇳 تونس', q: '🕌 في أي مدينة تونسية يقع جامع عقبة بن نافع التاريخي؟', ans: 'القيروان', opts: ['القيروان', 'جربة', 'بنزرت', 'قابس'], hint: 'عاصمة الأغالبة ومدينة العلم التاريخية!' },
       { sub: '🇹🇳 تونس', q: '🏝️ ما اسم الجزيرة التونسية الجميلة في الجنوب؟', ans: 'جزيرة جربة', opts: ['جزيرة جربة', 'قبرص', 'مالطا', 'سقطرى'], hint: 'تُعرف بجزيرة الأحلام!' },
       { sub: '🇹🇳 تونس', q: '🏛️ ما اسم المدينة الأثرية التاريخية الشهيرة قرب تونس العاصمة؟', ans: 'قرطاج', opts: ['قرطاج', 'بابل', 'تدمر', 'البتراء'], hint: 'موطن القائد الشهير حنبعل!' },
@@ -89,7 +89,7 @@ window.CURRICULUM_BANKS = {
     ],
     fr: [
       { sub: '🇹🇳 Tunisie', q: '🇹🇳 Quelle est la capitale de la Tunisie ?', ans: 'Tunis', opts: ['Tunis', 'Sfax', 'Sousse', 'Kairouan'], hint: 'Elle porte le nom du pays !' },
-      { sub: '🇹🇳 Tunisie', q: '💰 Combien de millimes font 1 Dinar tunisien (1 DT) ?', ans: '1000 millimes', opts: ['1000 millimes', '100 millimes', '500 millimes', '10 millimes'], hint: 'Un demi-dinar vaut 500 millimes !' },
+      { sub: '🇹🇳 Tunisie', minAge: 'age8_9', q: '💰 Combien de millimes font 1 Dinar tunisien (1 DT) ?', ans: '1000 millimes', opts: ['1000 millimes', '100 millimes', '500 millimes', '10 millimes'], hint: 'Un demi-dinar vaut 500 millimes !' },
       { sub: '🇹🇳 Tunisie', q: '🕌 Quelle ville tunisienne abrite la Grande Mosquée de Kairouan ?', ans: 'Kairouan', opts: ['Kairouan', 'Djerba', 'Bizerte', 'Tozeur'], hint: 'Une célèbre ville historique fondée par Oqba Ibn Nafi !' },
       { sub: '🇹🇳 Tunisie', q: '🏝️ Quelle célèbre île ensoleillée se trouve au sud de la Tunisie ?', ans: 'Djerba', opts: ['Djerba', 'Corse', 'Malte', 'Sicile'], hint: 'Surnommée l’île des rêves !' },
       { sub: '🇹🇳 Tunisie', q: '🏛️ Quelle célèbre cité antique se trouve près de Tunis ?', ans: 'Carthage', opts: ['Carthage', 'Athènes', 'Pompéi', 'Babylone'], hint: 'La patrie du grand général Hannibal !' },
