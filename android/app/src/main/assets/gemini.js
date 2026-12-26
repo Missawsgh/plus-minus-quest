@@ -65,10 +65,20 @@ window.GeminiClient = (() => {
   }
 
   function ageDesc(ageKey) {
-    return ageKey === 'age4_5' ? '4-5 year old kindergarten child'
-      : ageKey === 'age6_7' ? '6-7 year old child'
-      : ageKey === 'age8_9' ? '8-9 year old child'
-      : '10-12 year old child';
+    const map = {
+      kg: '4-5 year old preschool/kindergarten child',
+      g1: '6 year old Grade 1 (1st Primary) student',
+      g2: '7 year old Grade 2 (2nd Primary) student',
+      g3: '8 year old Grade 3 (3rd Primary) student',
+      g4: '9 year old Grade 4 (4th Primary) student',
+      g5: '10 year old Grade 5 (5th Primary) student',
+      g6: '11-12 year old Grade 6 (6th Primary) student',
+      age4_5: '4-5 year old kindergarten child',
+      age6_7: '6-7 year old child',
+      age8_9: '8-9 year old child',
+      age10_12: '10-12 year old child'
+    };
+    return map[ageKey] || '7 year old primary school child';
   }
 
   async function testConnection(apiKey, model) {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#38BDF8" />
-  <title>Kids Brain Quest v5.1.1</title>
+  <title>Kids Brain Quest v6.0.0</title>
   <style>
     :root {
       --bg-top: #E0F2FE;
@@ -74,6 +74,7 @@
     html[data-theme="dark"] .dialog-tabs, html[data-theme="space"] .dialog-tabs,
     html[data-theme="dark"] .guide-step, html[data-theme="space"] .guide-step,
     html[data-theme="dark"] .story-box, html[data-theme="space"] .story-box { background: #0F172A; border-color: #334155; color: var(--ink); }
+    html[data-theme="dark"] .syllabus-pill, html[data-theme="space"] .syllabus-pill { background: #0F172A; border-color: #3B82F6; color: #93C5FD; }
     html[data-theme="dark"] .tab-btn[aria-selected="true"], html[data-theme="space"] .tab-btn[aria-selected="true"] { background: #1E293B; color: #7DD3FC; }
     html[data-theme="dark"] .topic-btn[aria-pressed="true"], html[data-theme="space"] .topic-btn[aria-pressed="true"],
     html[data-theme="dark"] .age-btn[aria-pressed="true"], html[data-theme="space"] .age-btn[aria-pressed="true"],
@@ -181,16 +182,20 @@
 
     .section-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); margin-bottom: 0.42rem; }
 
-    /* Age Grid */
-    .age-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.44rem; }
-    .age-btn { display: flex; align-items: center; gap: 0.48rem; padding: 0.54rem 0.62rem; border-radius: 15px; border: 2.5px solid var(--border); background: var(--surface-soft); text-align: start; }
-    .age-btn[data-age="age4_5"][aria-pressed="true"]   { background: #FEF9C3; border-color: #EAB308; color: #1E293B; }
-    .age-btn[data-age="age6_7"][aria-pressed="true"]   { background: #F0FDF4; border-color: #16A34A; color: #1E293B; }
-    .age-btn[data-age="age8_9"][aria-pressed="true"]   { background: #EFF6FF; border-color: #2563EB; color: #1E293B; }
-    .age-btn[data-age="age10_12"][aria-pressed="true"] { background: #FAF5FF; border-color: #7C3AED; color: #1E293B; }
-    .age-ico { font-size: 1.26rem; flex-shrink: 0; }
-    .age-name { font-weight: 900; font-size: 0.86rem; display: block; line-height: 1.15; }
-    .age-years { font-size: 0.71rem; font-weight: 800; opacity: 0.78; display: block; margin-top: 0.05rem; }
+    /* 7-Grade Grid & Official Syllabus Pill */
+    .age-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 0.4rem; }
+    .age-btn { display: flex; align-items: center; gap: 0.4rem; padding: 0.46rem 0.5rem; border-radius: 14px; border: 2.5px solid var(--border); background: var(--surface-soft); text-align: start; min-block-size: 48px; }
+    .age-btn[data-age="kg"][aria-pressed="true"] { background: #FEF9C3; border-color: #EAB308; color: #1E293B; }
+    .age-btn[data-age="g1"][aria-pressed="true"] { background: #F0FDF4; border-color: #16A34A; color: #1E293B; }
+    .age-btn[data-age="g2"][aria-pressed="true"] { background: #ECFDF5; border-color: #059669; color: #1E293B; }
+    .age-btn[data-age="g3"][aria-pressed="true"] { background: #EFF6FF; border-color: #2563EB; color: #1E293B; }
+    .age-btn[data-age="g4"][aria-pressed="true"] { background: #E0F2FE; border-color: #0284C7; color: #1E293B; }
+    .age-btn[data-age="g5"][aria-pressed="true"] { background: #FAF5FF; border-color: #7C3AED; color: #1E293B; }
+    .age-btn[data-age="g6"][aria-pressed="true"] { background: #FFF7ED; border-color: #EA580C; color: #1E293B; }
+    .age-ico { font-size: 1.16rem; flex-shrink: 0; }
+    .age-name { font-weight: 900; font-size: 0.78rem; display: block; line-height: 1.18; }
+    .age-years { font-size: 0.67rem; font-weight: 800; opacity: 0.78; display: block; margin-top: 0.04rem; }
+    .syllabus-pill { margin-top: 0.54rem; padding: 0.44rem 0.64rem; border-radius: 12px; background: #EFF6FF; border: 1.5px solid #BFDBFE; color: #1E40AF; font-size: 0.74rem; font-weight: 800; line-height: 1.38; }
 
     /* 4-Mode Grid (Practice / Challenge / Exam / 2P Duel) */
     .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.44rem; }
@@ -504,8 +509,8 @@
     .lb-row.me { border-color: #38BDF8; }
     .lb-rank { width: 24px; text-align: center; font-weight: 900; font-size: 0.94rem; flex-shrink: 0; }
     .lb-score { font-weight: 900; font-size: 0.94rem; color: #EA580C; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .lb-filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3rem; }
-    .lb-filter-btn { padding: 0.28rem 0.18rem; min-block-size: 36px; border-radius: 10px; border: 2px solid var(--border); background: var(--surface-soft); font-weight: 800; font-size: 0.72rem; color: var(--ink-muted); }
+    .lb-filter-row { display: flex; flex-wrap: wrap; gap: 0.28rem; }
+    .lb-filter-btn { flex: 1 1 22%; min-width: 74px; padding: 0.28rem 0.34rem; min-block-size: 36px; border-radius: 10px; border: 2px solid var(--border); background: var(--surface-soft); font-weight: 800; font-size: 0.71rem; color: var(--ink-muted); }
     .lb-filter-btn[aria-pressed="true"] { background: #EFF6FF; border-color: var(--primary); color: var(--primary-dark); }
 
     .stickers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.48rem; text-align: start; }
@@ -609,37 +614,53 @@
             </div>
           </div>
 
-          <!-- 1. Pedagogical School System & Age / Year Level -->
+          <!-- 1. Official Pedagogical School System (9) & Individual Grade Level (KG – Grade 6) -->
           <div class="card">
             <p id="schoolHomeLbl" class="section-label">🏫 Pedagogical School System</p>
             <div class="sub-chips" role="group" aria-label="Pedagogical school system" style="margin-bottom: 0.62rem;">
               <button type="button" class="mini-chip" data-school="tn" aria-pressed="false">🇹🇳 Tunisian</button>
               <button type="button" class="mini-chip" data-school="qa" aria-pressed="true">🇶🇦 Qatari</button>
+              <button type="button" class="mini-chip" data-school="sa" aria-pressed="false">🇸🇦 Saudi</button>
               <button type="button" class="mini-chip" data-school="eg" aria-pressed="false">🇪🇬 Egyptian</button>
+              <button type="button" class="mini-chip" data-school="ma" aria-pressed="false">🇲🇦 Moroccan</button>
+              <button type="button" class="mini-chip" data-school="dz" aria-pressed="false">🇩🇿 Algerian</button>
               <button type="button" class="mini-chip" data-school="fr" aria-pressed="false">🇫🇷 French</button>
               <button type="button" class="mini-chip" data-school="uk" aria-pressed="false">🇬🇧 British</button>
               <button type="button" class="mini-chip" data-school="us" aria-pressed="false">🇺🇸 US</button>
             </div>
 
-            <p id="secAgeLbl" class="section-label">1. Select Age / Year Level</p>
-            <div class="age-grid" role="group" aria-label="Age level">
-              <button type="button" class="age-btn" data-age="age4_5" aria-pressed="false">
+            <p id="secAgeLbl" class="section-label">1. Select Grade / Class (KG – Grade 6)</p>
+            <div class="age-grid" role="group" aria-label="Grade level">
+              <button type="button" class="age-btn" data-age="kg" aria-pressed="false">
                 <span class="age-ico" aria-hidden="true">🐣</span>
-                <span><span class="age-name" data-i18n-age="age4_5">Little Kids</span><span class="age-years" data-i18n-agesub="age4_5">4–5y · KG</span></span>
+                <span><span class="age-name" data-i18n-age="kg">KG</span><span class="age-years" data-i18n-agesub="kg">4–5y</span></span>
               </button>
-              <button type="button" class="age-btn" data-age="age6_7" aria-pressed="true">
+              <button type="button" class="age-btn" data-age="g1" aria-pressed="true">
                 <span class="age-ico" aria-hidden="true">🌱</span>
-                <span><span class="age-name" data-i18n-age="age6_7">Junior</span><span class="age-years" data-i18n-agesub="age6_7">6–7y · Y1–2</span></span>
+                <span><span class="age-name" data-i18n-age="g1">Grade 1</span><span class="age-years" data-i18n-agesub="g1">6y</span></span>
               </button>
-              <button type="button" class="age-btn" data-age="age8_9" aria-pressed="false">
+              <button type="button" class="age-btn" data-age="g2" aria-pressed="false">
+                <span class="age-ico" aria-hidden="true">🌿</span>
+                <span><span class="age-name" data-i18n-age="g2">Grade 2</span><span class="age-years" data-i18n-agesub="g2">7y</span></span>
+              </button>
+              <button type="button" class="age-btn" data-age="g3" aria-pressed="false">
+                <span class="age-ico" aria-hidden="true">🧭</span>
+                <span><span class="age-name" data-i18n-age="g3">Grade 3</span><span class="age-years" data-i18n-agesub="g3">8y</span></span>
+              </button>
+              <button type="button" class="age-btn" data-age="g4" aria-pressed="false">
                 <span class="age-ico" aria-hidden="true">🚀</span>
-                <span><span class="age-name" data-i18n-age="age8_9">Explorer</span><span class="age-years" data-i18n-agesub="age8_9">8–9y · Y3–4</span></span>
+                <span><span class="age-name" data-i18n-age="g4">Grade 4</span><span class="age-years" data-i18n-agesub="g4">9y</span></span>
               </button>
-              <button type="button" class="age-btn" data-age="age10_12" aria-pressed="false">
+              <button type="button" class="age-btn" data-age="g5" aria-pressed="false">
+                <span class="age-ico" aria-hidden="true">⭐</span>
+                <span><span class="age-name" data-i18n-age="g5">Grade 5</span><span class="age-years" data-i18n-agesub="g5">10y</span></span>
+              </button>
+              <button type="button" class="age-btn" data-age="g6" aria-pressed="false">
                 <span class="age-ico" aria-hidden="true">🏆</span>
-                <span><span class="age-name" data-i18n-age="age10_12">Champion</span><span class="age-years" data-i18n-agesub="age10_12">10–12y · Y5–6</span></span>
+                <span><span class="age-name" data-i18n-age="g6">Grade 6</span><span class="age-years" data-i18n-agesub="g6">11–12y</span></span>
               </button>
             </div>
+            <div id="syllabusPill" class="syllabus-pill" aria-live="polite">📘 Grade 1 Syllabus</div>
           </div>
 
           <!-- 2. Mode & Editable Question Count / Timer + Steppers + Dictation/Spelling Toggles -->
@@ -990,12 +1011,15 @@
           <input id="newPlayerName" class="name-input" type="text" maxlength="16" placeholder="e.g. Sara, Omar, Leo..." autocomplete="off" required />
         </div>
         <div>
-          <span id="childAgeLabel" class="field-label">Child's Age Level</span>
-          <div class="lb-filter-row" role="group" aria-label="Select age level">
-            <button type="button" class="lb-filter-btn" data-newage="age4_5" aria-pressed="false">🐣 4–5</button>
-            <button type="button" class="lb-filter-btn" data-newage="age6_7" aria-pressed="true">🌱 6–7</button>
-            <button type="button" class="lb-filter-btn" data-newage="age8_9" aria-pressed="false">🚀 8–9</button>
-            <button type="button" class="lb-filter-btn" data-newage="age10_12" aria-pressed="false">🏆 10–12</button>
+          <span id="childAgeLabel" class="field-label">Child's Grade / Class</span>
+          <div class="lb-filter-row" role="group" aria-label="Select grade level">
+            <button type="button" class="lb-filter-btn" data-newage="kg" aria-pressed="false">🐣 KG</button>
+            <button type="button" class="lb-filter-btn" data-newage="g1" aria-pressed="true">🌱 G1</button>
+            <button type="button" class="lb-filter-btn" data-newage="g2" aria-pressed="false">🌿 G2</button>
+            <button type="button" class="lb-filter-btn" data-newage="g3" aria-pressed="false">🧭 G3</button>
+            <button type="button" class="lb-filter-btn" data-newage="g4" aria-pressed="false">🚀 G4</button>
+            <button type="button" class="lb-filter-btn" data-newage="g5" aria-pressed="false">⭐ G5</button>
+            <button type="button" class="lb-filter-btn" data-newage="g6" aria-pressed="false">🏆 G6</button>
           </div>
         </div>
         <div>
@@ -1076,11 +1100,14 @@
 
       <!-- Scores Panel -->
       <div id="leaderboardPanel" style="display: flex; flex-direction: column; gap: 0.62rem;">
-        <div class="lb-filter-row" role="group" aria-label="Leaderboard age filter">
-          <button type="button" class="lb-filter-btn" data-lbage="age4_5" aria-pressed="false">🐣 4–5</button>
-          <button type="button" class="lb-filter-btn" data-lbage="age6_7" aria-pressed="true">🌱 6–7</button>
-          <button type="button" class="lb-filter-btn" data-lbage="age8_9" aria-pressed="false">🚀 8–9</button>
-          <button type="button" class="lb-filter-btn" data-lbage="age10_12" aria-pressed="false">🏆 10–12</button>
+        <div class="lb-filter-row" role="group" aria-label="Leaderboard grade filter">
+          <button type="button" class="lb-filter-btn" data-lbage="kg" aria-pressed="false">🐣 KG</button>
+          <button type="button" class="lb-filter-btn" data-lbage="g1" aria-pressed="true">🌱 G1</button>
+          <button type="button" class="lb-filter-btn" data-lbage="g2" aria-pressed="false">🌿 G2</button>
+          <button type="button" class="lb-filter-btn" data-lbage="g3" aria-pressed="false">🧭 G3</button>
+          <button type="button" class="lb-filter-btn" data-lbage="g4" aria-pressed="false">🚀 G4</button>
+          <button type="button" class="lb-filter-btn" data-lbage="g5" aria-pressed="false">⭐ G5</button>
+          <button type="button" class="lb-filter-btn" data-lbage="g6" aria-pressed="false">🏆 G6</button>
         </div>
         <div id="leaderboardList" class="leaderboard-list"></div>
       </div>
@@ -1118,7 +1145,10 @@
             <select id="schoolParentSelect" class="select-input" style="width: auto; min-width: 170px; padding: 0.34rem 0.54rem; font-size: 0.8rem;" aria-label="School System">
               <option value="tn">🇹🇳 Tunisian</option>
               <option value="qa">🇶🇦 Qatari</option>
+              <option value="sa">🇸🇦 Saudi</option>
               <option value="eg">🇪🇬 Egyptian</option>
+              <option value="ma">🇲🇦 Moroccan</option>
+              <option value="dz">🇩🇿 Algerian</option>
               <option value="fr">🇫🇷 French</option>
               <option value="uk">🇬🇧 British (UK)</option>
               <option value="us">🇺🇸 American (US)</option>
@@ -1129,7 +1159,10 @@
             <div class="pill-group">
               <button type="button" class="opt-pill" data-curr="TND" aria-pressed="false">🇹🇳 DT / مليم</button>
               <button type="button" class="opt-pill" data-curr="QAR" aria-pressed="false">🇶🇦 QR / ر.ق</button>
+              <button type="button" class="opt-pill" data-curr="SAR" aria-pressed="false">🇸🇦 SAR / ر.س</button>
               <button type="button" class="opt-pill" data-curr="EGP" aria-pressed="false">🇪🇬 EGP / ج.م</button>
+              <button type="button" class="opt-pill" data-curr="MAD" aria-pressed="false">🇲🇦 DH / د.م</button>
+              <button type="button" class="opt-pill" data-curr="DZD" aria-pressed="false">🇩🇿 DA / د.ج</button>
               <button type="button" class="opt-pill" data-curr="USD" aria-pressed="true">$</button>
               <button type="button" class="opt-pill" data-curr="EUR" aria-pressed="false">€</button>
               <button type="button" class="opt-pill" data-curr="GBP" aria-pressed="false">£</button>
@@ -1255,14 +1288,24 @@
       const STORAGE_KEY_V3 = 'kids_brain_quest_v3';
       const STORAGE_KEY_V2 = 'plus_minus_quest_v2';
       const BASE_AVATARS = ['🦁', '🦄', '🦖', '🐼', '🚀', '🦋', '🐱', '🦊'];
-      const AGE_ORDER = ['age4_5', 'age6_7', 'age8_9', 'age10_12'];
-
-      const AGE_META = {
-        age4_5:   { emoji: '🐣', basePts: 10 },
-        age6_7:   { emoji: '🌱', basePts: 15 },
-        age8_9:   { emoji: '🚀', basePts: 20 },
-        age10_12: { emoji: '🏆', basePts: 25 }
+      const GRADE_ORDER = window.GRADE_ORDER || ['kg', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6'];
+      const GRADE_META = window.GRADE_META || {
+        kg: { emoji: '🐣', age: '4–5', basePts: 10, bankTier: 'age4_5', slice: 'all' },
+        g1: { emoji: '🌱', age: '6',   basePts: 12, bankTier: 'age6_7', slice: 'first' },
+        g2: { emoji: '🌿', age: '7',   basePts: 15, bankTier: 'age6_7', slice: 'second' },
+        g3: { emoji: '🧭', age: '8',   basePts: 18, bankTier: 'age8_9', slice: 'first' },
+        g4: { emoji: '🚀', age: '9',   basePts: 20, bankTier: 'age8_9', slice: 'second' },
+        g5: { emoji: '⭐', age: '10',  basePts: 22, bankTier: 'age10_12', slice: 'first' },
+        g6: { emoji: '🏆', age: '11–12', basePts: 25, bankTier: 'age10_12', slice: 'second' }
       };
+      const LEGACY_GRADE_MAP = window.LEGACY_GRADE_MAP || { age4_5: 'kg', age6_7: 'g1', age8_9: 'g3', age10_12: 'g5' };
+      const BANK_TIER_ORDER = ['age4_5', 'age6_7', 'age8_9', 'age10_12'];
+
+      function normalizeGrade(g) {
+        if (GRADE_META[g]) return g;
+        if (LEGACY_GRADE_MAP[g]) return LEGACY_GRADE_MAP[g];
+        return 'g1';
+      }
 
       const SUBJ_ICONS = {
         math: '🔢', islamic: '☪️', english: '📚', arabic: '🕌', french: '🥖',
@@ -1302,19 +1345,19 @@
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
 
-      function createPlayer(name, avatar = '🦁', ageLevel = 'age6_7', id = null) {
+      function createPlayer(name, avatar = '🦁', ageLevel = 'g1', id = null) {
         return {
           id: id || ('p_' + Date.now() + '_' + Math.floor(Math.random() * 10000)),
           name: name.trim().slice(0, 16) || 'Player 1',
           avatar,
-          ageLevel: AGE_META[ageLevel] ? ageLevel : 'age6_7',
+          ageLevel: normalizeGrade(ageLevel),
           totalStars: 0, starCoins: 0, totalSolved: 0, totalAttempts: 0, bestStreak: 0,
           perfectRounds: 0, bestExamPct: 0, dailyCompletedCount: 0,
           lastActiveDate: '', todaySolved: 0, dayStreak: 0,
           subjectSolved: {}, subjectAttempts: {},
           wrongBank: [],
           examHistory: [],
-          bestChallenge: { age4_5: 0, age6_7: 0, age8_9: 0, age10_12: 0 },
+          bestChallenge: { kg: 0, g1: 0, g2: 0, g3: 0, g4: 0, g5: 0, g6: 0 },
           unlockedStickers: [],
           unlockedThemes: ['sky', 'dark'],
           unlockedAvatars: [],
@@ -1323,21 +1366,25 @@
       }
 
       function normalizePlayer(p) {
-        const base = createPlayer(p.name || 'Player 1', p.avatar || '🦁', p.ageLevel || 'age6_7', p.id);
+        const grade = normalizeGrade(p.ageLevel);
+        const base = createPlayer(p.name || 'Player 1', p.avatar || '🦁', grade, p.id);
         const bc = p.bestChallenge || {};
         return {
           ...base, ...p,
-          ageLevel: AGE_META[p.ageLevel] ? p.ageLevel : 'age6_7',
+          ageLevel: grade,
           starCoins: typeof p.starCoins === 'number' ? p.starCoins : (Number(p.totalStars) || 0),
           subjectSolved: (p.subjectSolved && typeof p.subjectSolved === 'object') ? { ...p.subjectSolved } : {},
           subjectAttempts: (p.subjectAttempts && typeof p.subjectAttempts === 'object') ? { ...p.subjectAttempts } : {},
           wrongBank: Array.isArray(p.wrongBank) ? p.wrongBank.slice(0, 30) : [],
           examHistory: Array.isArray(p.examHistory) ? p.examHistory.slice(0, 10) : [],
           bestChallenge: {
-            age4_5: Number(bc.age4_5) || 0,
-            age6_7: Number(bc.age6_7 ?? bc.easy) || 0,
-            age8_9: Number(bc.age8_9 ?? bc.medium) || 0,
-            age10_12: Number(bc.age10_12 ?? bc.hard) || 0
+            kg: Number(bc.kg ?? bc.age4_5) || 0,
+            g1: Number(bc.g1 ?? bc.age6_7 ?? bc.easy) || 0,
+            g2: Number(bc.g2) || 0,
+            g3: Number(bc.g3 ?? bc.age8_9 ?? bc.medium) || 0,
+            g4: Number(bc.g4) || 0,
+            g5: Number(bc.g5 ?? bc.age10_12 ?? bc.hard) || 0,
+            g6: Number(bc.g6) || 0
           },
           unlockedStickers: Array.isArray(p.unlockedStickers) ? p.unlockedStickers : [],
           unlockedThemes: Array.isArray(p.unlockedThemes) ? Array.from(new Set(['sky', 'dark', ...p.unlockedThemes])) : ['sky', 'dark'],
@@ -1346,8 +1393,8 @@
         };
       }
 
-      const VALID_CURRENCIES = ['TND', 'QAR', 'EGP', 'USD', 'EUR', 'GBP'];
-      const VALID_SCHOOLS = ['tn', 'qa', 'eg', 'fr', 'uk', 'us'];
+      const VALID_CURRENCIES = ['TND', 'QAR', 'SAR', 'EGP', 'MAD', 'DZD', 'USD', 'EUR', 'GBP'];
+      const VALID_SCHOOLS = ['tn', 'qa', 'sa', 'eg', 'ma', 'dz', 'fr', 'uk', 'us'];
 
       function loadStore() {
         try {
@@ -1376,7 +1423,7 @@
             }
           }
         } catch {}
-        const first = createPlayer('Player 1', '🦁', 'age6_7', 'p_default');
+        const first = createPlayer('Player 1', '🦁', 'g1', 'p_default');
         return {
           lang: 'en', soundOn: true, schoolSystem: 'qa', currency: 'QAR', dailyGoal: 15, autoRead: true,
           adaptive: false, darkMode: false, customQuestions: [],
@@ -1390,6 +1437,23 @@
       function activePlayer() { return store.players.find(p => p.id === store.activePlayerId) || store.players[0]; }
       function T() { return window.QUEST_I18N[store.lang] || window.QUEST_I18N.en; }
       function activeSchool() { return (window.SCHOOL_SYSTEMS && window.SCHOOL_SYSTEMS[store.schoolSystem]) || window.SCHOOL_SYSTEMS.qa; }
+      function activeRule(gradeKey) {
+        const g = normalizeGrade(gradeKey);
+        const sch = activeSchool();
+        return (sch && sch.rules && sch.rules[g]) || sch.rules.g1;
+      }
+      function gradeLabel(gradeKey, lang = store.lang) {
+        const g = normalizeGrade(gradeKey);
+        const sch = activeSchool();
+        return (sch && sch.grades && sch.grades[g] && (sch.grades[g][lang] || sch.grades[g].en)) || g.toUpperCase();
+      }
+      function gradeAgeTag(gradeKey) {
+        const g = normalizeGrade(gradeKey);
+        return `${GRADE_META[g].age}${T().ageUnit || 'y'}`;
+      }
+      function gradeBankTier(gradeKey) {
+        return GRADE_META[normalizeGrade(gradeKey)].bankTier || 'age6_7';
+      }
       function escapeHtml(str) { return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
 
       function availableAvatars() {
@@ -1421,7 +1485,10 @@
       function fmtCurrency(amount) {
         if (store.currency === 'TND') return store.lang === 'ar' ? `${amount} د.ت` : `${amount} DT`;
         if (store.currency === 'QAR') return store.lang === 'ar' ? `${amount} ر.ق` : `QR ${amount}`;
+        if (store.currency === 'SAR') return store.lang === 'ar' ? `${amount} ر.س` : `SAR ${amount}`;
         if (store.currency === 'EGP') return store.lang === 'ar' ? `${amount} ج.م` : `${amount} EGP`;
+        if (store.currency === 'MAD') return store.lang === 'ar' ? `${amount} د.م` : `${amount} DH`;
+        if (store.currency === 'DZD') return store.lang === 'ar' ? `${amount} د.ج` : `${amount} DA`;
         if (store.currency === 'EUR') return `€${amount}`;
         if (store.currency === 'GBP') return `£${amount}`;
         return `$${amount}`;
@@ -1463,7 +1530,7 @@
       const state = {
         screen: 'home',         // 'home' | 'game' | 'duel'
         gameMode: 'quest',      // 'quest' | 'challenge' | 'exam' | 'duel' | 'review' | 'custom' | 'ai_quiz'
-        ageLevel: activePlayer().ageLevel || 'age6_7',
+        ageLevel: normalizeGrade(activePlayer().ageLevel),
         adaptiveOffset: 0,      // -1, 0, +1 when Adaptive Difficulty enabled
         adaptiveFastStreak: 0,
         adaptiveMissStreak: 0,
@@ -1506,9 +1573,9 @@
         currentQ: null,
         sessionUsedKeys: new Set(),
         selectedAvatar: '🦄',
-        newPlayerAge: 'age6_7',
+        newPlayerAge: 'g1',
         editingPlayerId: null,
-        lbFilterAge: 'age6_7',
+        lbFilterAge: 'g1',
         trophyTab: 'leaderboard',
         gateExpected: 0,
         gateOnPass: null,
@@ -1636,6 +1703,7 @@
         dailyGoalText: $('dailyGoalText'), dayStreakBadge: $('dayStreakBadge'), dailyFill: $('dailyFill'),
         reviewMistakesBtn: $('reviewMistakesBtn'), playCustomHomeBtn: $('playCustomHomeBtn'),
         schoolHomeLbl: $('schoolHomeLbl'), schoolParentLbl: $('schoolParentLbl'), schoolParentSelect: $('schoolParentSelect'),
+        syllabusPill: $('syllabusPill'),
         secAgeLbl: $('secAgeLbl'), secModeLbl: $('secModeLbl'), secSubjectLbl: $('secSubjectLbl'),
         mathFocusLbl: $('mathFocusLbl'), islamicFocusLbl: $('islamicFocusLbl'), openIslamicGuideBtn: $('openIslamicGuideBtn'),
         modeQuestTitle: $('modeQuestTitle'), modeQuestDesc: $('modeQuestDesc'),
@@ -1719,7 +1787,7 @@
         let guard = 0;
         while (set.size < 4 && guard < 60) {
           const c = answer + pick(deltas);
-          if (c >= 0 && c <= Math.max(maxBound + 10, answer + 12)) set.add(c);
+          if (c >= 0 && c <= Math.max(maxBound, answer + 4)) set.add(c);
           guard++;
         }
         let fb = 0; while (set.size < 4) { if (!set.has(fb)) set.add(fb); fb++; }
@@ -1732,10 +1800,11 @@
       }
 
       function effectiveAge() {
-        if (!store.adaptive || state.gameMode === 'exam') return state.ageLevel;
-        const baseIdx = AGE_ORDER.indexOf(state.ageLevel);
-        const idx = Math.max(0, Math.min(AGE_ORDER.length - 1, baseIdx + state.adaptiveOffset));
-        return AGE_ORDER[idx];
+        const g = normalizeGrade(state.ageLevel);
+        if (!store.adaptive || state.gameMode === 'exam') return g;
+        const baseIdx = GRADE_ORDER.indexOf(g);
+        const idx = Math.max(0, Math.min(GRADE_ORDER.length - 1, baseIdx + state.adaptiveOffset));
+        return GRADE_ORDER[idx];
       }
 
       // ================================================================
@@ -1756,21 +1825,41 @@
         return `${a} ${op} ${b} = ${ans}`;
       }
 
-      function genMathQuestion(age, sub) {
+      function genMathQuestion(gradeKey, sub) {
+        const g = normalizeGrade(gradeKey);
+        const r = activeRule(g);
         const ml = T().mathLabels;
+
+        const hasPlace = r.pv !== 'none' || Boolean(r.frac) || Boolean(r.ooo) || Boolean(r.pct);
+        const allowedSubs = ['plusminus', 'missing', 'compare', 'patterns'];
+        if (r.mul) allowedSubs.push('muldiv');
+        if (hasPlace) allowedSubs.push('place');
+
         let pickSub = sub;
         if (pickSub === 'mix') {
-          pickSub = age === 'age4_5' ? pick(['plusminus', 'plusminus', 'compare', 'patterns', 'missing']) : pick(ALL_MATH_SUBS);
+          const weighted = (g === 'kg' || g === 'g1') ? ['plusminus', ...allowedSubs] : allowedSubs;
+          pickSub = pick(weighted);
         }
-        if (age === 'age4_5' && (pickSub === 'muldiv' || pickSub === 'place')) pickSub = 'plusminus';
+        if (pickSub === 'muldiv' && !r.mul) pickSub = 'plusminus';
+        if (pickSub === 'place' && !hasPlace) pickSub = 'plusminus';
 
         if (pickSub === 'plusminus') {
           const op = Math.random() < 0.55 ? '+' : '-';
-          let a, b, answer, maxB;
-          if (age === 'age4_5') { maxB = 10; if (op === '+') { a = randInt(1, 6); b = randInt(1, 10 - a); answer = a + b; } else { a = randInt(2, 8); b = randInt(1, a - 1); answer = a - b; } }
-          else if (age === 'age6_7') { maxB = 20; if (op === '+') { a = randInt(2, 16); b = randInt(1, 20 - a); answer = a + b; } else { a = randInt(5, 20); b = randInt(1, a); answer = a - b; } }
-          else if (age === 'age8_9') { maxB = 100; if (op === '+') { a = randInt(12, 85); b = randInt(4, 100 - a); answer = a + b; } else { a = randInt(20, 100); b = randInt(5, a - 2); answer = a - b; } }
-          else { maxB = 250; if (op === '+') { a = randInt(35, 160); b = randInt(18, 95); answer = a + b; } else { a = randInt(60, 220); b = randInt(18, a - 10); answer = a - b; } }
+          const maxB = r.pmMax;
+          let a, b, answer;
+          if (op === '+') {
+            if (maxB <= 10) { a = randInt(1, 6); b = randInt(1, Math.max(1, maxB - a)); }
+            else if (maxB <= 20) { a = randInt(2, 16); b = randInt(1, Math.max(1, maxB - a)); }
+            else if (maxB <= 50) { a = randInt(6, 38); b = randInt(3, Math.max(2, maxB - a)); }
+            else if (maxB <= 100) { a = randInt(12, 85); b = randInt(4, Math.max(3, maxB - a)); }
+            else { a = randInt(25, Math.floor(maxB * 0.72)); b = randInt(12, Math.max(10, maxB - a)); }
+            answer = a + b;
+          } else {
+            const minA = maxB <= 10 ? 2 : maxB <= 20 ? 5 : maxB <= 50 ? 12 : 20;
+            a = randInt(minA, maxB);
+            b = randInt(1, Math.max(1, a - 1));
+            answer = a - b;
+          }
           return {
             subject: 'math', kind: 'number', key: `m:pm:${a}${op}${b}`, answer, plainPrompt: `${a} ${op === '+' ? '+' : '−'} ${b} = ?`,
             subtitle: op === '+' ? ml.add : ml.sub, stageClass: '',
@@ -1782,9 +1871,10 @@
         }
 
         if (pickSub === 'missing') {
-          const maxTotal = age === 'age4_5' ? 10 : age === 'age6_7' ? 20 : age === 'age8_9' ? 50 : 100;
+          const maxTotal = Math.min(r.pmMax, 120);
+          const minTotal = maxTotal <= 10 ? 4 : maxTotal <= 20 ? 8 : 14;
           if (Math.random() < 0.6) {
-            const total = randInt(age === 'age4_5' ? 4 : 8, maxTotal), a = randInt(1, total - 1), b = total - a, hideFirst = Math.random() < 0.45, answer = hideFirst ? a : b;
+            const total = randInt(minTotal, maxTotal), a = randInt(1, total - 1), b = total - a, hideFirst = Math.random() < 0.45, answer = hideFirst ? a : b;
             return {
               subject: 'math', kind: 'number', key: `m:miss:${hideFirst ? '?' : a}+${hideFirst ? b : '?'}=${total}`, answer,
               plainPrompt: hideFirst ? `? + ${b} = ${total}` : `${a} + ? = ${total}`,
@@ -1795,7 +1885,7 @@
               options: numChoices(answer, maxTotal)
             };
           } else {
-            const a = randInt(age === 'age4_5' ? 4 : 10, maxTotal), b = randInt(1, a - 1), diff = a - b;
+            const a = randInt(minTotal, maxTotal), b = randInt(1, a - 1), diff = a - b;
             return {
               subject: 'math', kind: 'number', key: `m:miss:${a}-?=${diff}`, answer: b, plainPrompt: `${a} − ? = ${diff}`,
               subtitle: ml.missing, stageClass: '',
@@ -1810,25 +1900,53 @@
         if (pickSub === 'compare') {
           let lVal, rVal, lTxt, rTxt;
           const wantEq = Math.random() < 0.28;
-          if (age === 'age4_5') { lVal = randInt(1, 10); rVal = wantEq ? lVal : randInt(1, 10); lTxt = String(lVal); rTxt = String(rVal); }
-          else if (age === 'age6_7') { const x = randInt(2, 12), y = randInt(2, 8); lVal = x + y; lTxt = `${x} + ${y}`; rVal = wantEq ? lVal : Math.max(1, lVal + pick([-3, -2, -1, 1, 2, 3])); rTxt = String(rVal); }
-          else if (age === 'age8_9') { const x = randInt(2, 9), y = randInt(2, 6); lVal = x * y; lTxt = `${x} × ${y}`; rVal = wantEq ? lVal : Math.max(2, lVal + pick([-5, -3, -2, 2, 3, 5])); rTxt = String(rVal); }
-          else { const x1 = randInt(4, 12), y1 = randInt(3, 9); lVal = x1 * y1; lTxt = `${x1} × ${y1}`; const x2 = randInt(10, 45), y2 = wantEq ? Math.max(1, lVal - x2) : randInt(10, 45); rVal = wantEq && lVal > x2 ? lVal : x2 + y2; rTxt = wantEq && lVal > x2 ? `${x2} + ${lVal - x2}` : `${x2} + ${y2}`; }
+          if (r.pmMax <= 10) {
+            lVal = randInt(1, r.pmMax); rVal = wantEq ? lVal : randInt(1, r.pmMax);
+            lTxt = String(lVal); rTxt = String(rVal);
+          } else if (!r.mul) {
+            const x = randInt(2, Math.max(3, Math.floor(r.pmMax * 0.6)));
+            const y = randInt(1, Math.max(1, r.pmMax - x));
+            lVal = x + y; lTxt = `${x} + ${y}`;
+            rVal = wantEq ? lVal : Math.max(1, Math.min(r.pmMax, lVal + pick([-4, -3, -2, -1, 1, 2, 3, 4])));
+            rTxt = String(rVal);
+          } else if (!r.div) {
+            if (Math.random() < 0.55) {
+              const x = randInt(4, Math.floor(r.pmMax * 0.6)), y = randInt(2, Math.max(2, r.pmMax - x));
+              lVal = x + y; lTxt = `${x} + ${y}`;
+            } else {
+              const x = pick(r.mul), y = randInt(1, r.mulMaxB || 5);
+              lVal = x * y; lTxt = `${x} × ${y}`;
+            }
+            rVal = wantEq ? lVal : Math.max(1, lVal + pick([-4, -3, -2, -1, 1, 2, 3, 4]));
+            rTxt = String(rVal);
+          } else if (r.pmMax <= 200) {
+            const x = pick(r.mul), y = randInt(2, Math.min(8, r.mulMaxB || 9));
+            lVal = x * y; lTxt = `${x} × ${y}`;
+            rVal = wantEq ? lVal : Math.max(2, lVal + pick([-6, -4, -2, 2, 4, 6]));
+            rTxt = String(rVal);
+          } else {
+            const x1 = pick(r.mul), y1 = randInt(3, Math.min(10, r.mulMaxB || 10));
+            lVal = x1 * y1; lTxt = `${x1} × ${y1}`;
+            const x2 = randInt(10, 45), y2 = wantEq ? Math.max(1, lVal - x2) : randInt(10, 45);
+            rVal = wantEq && lVal > x2 ? lVal : x2 + y2;
+            rTxt = wantEq && lVal > x2 ? `${x2} + ${lVal - x2}` : `${x2} + ${y2}`;
+          }
           const ans = lVal < rVal ? '<' : lVal > rVal ? '>' : '=';
           return {
             subject: 'math', kind: 'compare', key: `m:cmp:${lTxt}:${rTxt}`, answer: ans, plainPrompt: `${lTxt} [?] ${rTxt}`,
-            subtitle: ml.compare, stageClass: age === 'age4_5' ? '' : 'compact-text',
+            subtitle: ml.compare, stageClass: r.pmMax <= 10 ? '' : 'compact-text',
             stageHtml: `<span class="ltr-math"><span class="seq-chip">${lTxt}</span><span id="answerBox" class="answer-box">?</span><span class="seq-chip">${rTxt}</span></span>`,
             hint: { type: 'text', text: `${lVal}  vs  ${rVal}` },
             workedSteps: `Left = ${lVal}, Right = ${rVal} → ${lVal} ${ans} ${rVal}`
           };
         }
 
-        if (pickSub === 'muldiv') {
-          const isDiv = age !== 'age6_7' && Math.random() < 0.45;
+        if (pickSub === 'muldiv' && r.mul) {
+          const isDiv = r.div && Math.random() < 0.45;
           if (!isDiv) {
-            const a = age === 'age6_7' ? pick([2, 3, 5]) : age === 'age8_9' ? randInt(2, 10) : randInt(3, 12);
-            const b = age === 'age6_7' ? randInt(1, 5) : age === 'age8_9' ? randInt(2, 10) : randInt(3, 12);
+            const a = pick(r.mul);
+            const maxB = r.mulMaxB || 9;
+            const b = randInt(maxB <= 5 ? 1 : 2, maxB);
             const ans = a * b;
             return {
               subject: 'math', kind: 'number', key: `m:mul:${a}x${b}`, answer: ans, plainPrompt: `${a} × ${b} = ?`,
@@ -1836,11 +1954,12 @@
               stageHtml: `<span class="ltr-math"><span>${a}</span><span class="eq-op times">×</span><span>${b}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
               hint: ans <= 30 ? { type: 'groups', groups: Math.min(a, b), perGroup: Math.max(a, b) } : { type: 'text', text: `${a} × ${b}` },
               workedSteps: buildWorkedMathSteps('×', a, b, ans),
-              options: numChoices(ans, age === 'age6_7' ? 30 : 150)
+              options: numChoices(ans, Math.max(25, Math.max(...r.mul) * maxB))
             };
           } else {
-            const divisor = age === 'age8_9' ? randInt(2, 9) : randInt(3, 12);
-            const quotient = age === 'age8_9' ? randInt(2, 9) : randInt(3, 12);
+            const dMax = r.divMax || 9;
+            const divisor = randInt(2, dMax);
+            const quotient = randInt(2, dMax);
             const dividend = divisor * quotient;
             return {
               subject: 'math', kind: 'number', key: `m:div:${dividend}/${divisor}`, answer: quotient, plainPrompt: `${dividend} ÷ ${divisor} = ?`,
@@ -1848,17 +1967,26 @@
               stageHtml: `<span class="ltr-math"><span>${dividend}</span><span class="eq-op div">÷</span><span>${divisor}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
               hint: { type: 'text', text: `${divisor} × ? = ${dividend}` },
               workedSteps: buildWorkedMathSteps('÷', dividend, divisor, quotient),
-              options: numChoices(quotient, 20)
+              options: numChoices(quotient, Math.max(12, dMax + 4))
             };
           }
         }
 
         if (pickSub === 'patterns') {
           let step, start, dir = 1;
-          if (age === 'age4_5') { step = pick([1, 2]); start = randInt(1, 4); }
-          else if (age === 'age6_7') { step = pick([2, 5, 10]); start = step * randInt(1, 3); }
-          else if (age === 'age8_9') { step = pick([3, 4, 6, 7, 10]); dir = Math.random() < 0.3 ? -1 : 1; start = dir > 0 ? randInt(2, 30) : randInt(step * 4 + 4, 70); }
-          else { step = pick([6, 7, 8, 9, 12, 15]); dir = Math.random() < 0.35 ? -1 : 1; start = dir > 0 ? randInt(5, 50) : randInt(step * 4 + 10, 120); }
+          if (r.pmMax <= 10) {
+            step = pick([1, 2]); start = randInt(1, Math.max(1, 10 - step * 3));
+          } else if (r.pmMax <= 20) {
+            step = pick([1, 2, 3, 5]); start = randInt(1, Math.max(1, 20 - step * 3));
+          } else if (r.pmMax <= 50) {
+            step = pick([2, 3, 5, 10]); start = randInt(2, Math.max(2, 50 - step * 3));
+          } else if (r.pmMax <= 100) {
+            step = pick([3, 4, 5, 6, 10]); dir = Math.random() < 0.3 ? -1 : 1;
+            start = dir > 0 ? randInt(2, Math.max(4, 100 - step * 3)) : randInt(step * 3 + 2, 95);
+          } else {
+            step = pick([6, 7, 8, 9, 12, 15]); dir = Math.random() < 0.35 ? -1 : 1;
+            start = dir > 0 ? randInt(5, 80) : randInt(step * 4 + 10, 140);
+          }
           const n1 = start, n2 = start + step * dir, n3 = start + step * 2 * dir, ans = start + step * 3 * dir;
           return {
             subject: 'math', kind: 'number', key: `m:pat:${n1},${n2},${n3}`, answer: ans, plainPrompt: `${n1}, ${n2}, ${n3}, ?`,
@@ -1866,18 +1994,30 @@
             stageHtml: `<span class="ltr-math"><span class="seq-chip">${n1}</span><span class="seq-arrow">→</span><span class="seq-chip">${n2}</span><span class="seq-arrow">→</span><span class="seq-chip">${n3}</span><span class="seq-arrow">→</span><span id="answerBox" class="answer-box">?</span></span>`,
             hint: { type: 'text', text: `${dir > 0 ? `+${step}` : `−${step}`}` },
             workedSteps: `Rule is ${dir > 0 ? `+${step}` : `−${step}`}: ${n3} ${dir > 0 ? '+' : '−'} ${step} = ${ans}`,
-            options: numChoices(ans, Math.max(20, ans + step * 2))
+            options: numChoices(ans, Math.max(r.pmMax, ans + step))
           };
         }
 
-        if (Math.random() < 0.45) {
-          const fracs = age === 'age6_7' ? [[1, 2], [1, 4], [3, 4]]
-            : age === 'age8_9' ? [[1, 3], [2, 3], [3, 4], [2, 5], [3, 5], [5, 6]]
+        // Rule-driven Place Value / Fractions / Order of Operations / Percentages
+        const placeOpts = [];
+        if (r.frac) placeOpts.push('frac');
+        if (r.pv === 'tens') placeOpts.push('pv2');
+        if (r.pv === 'hundreds') placeOpts.push('pv3');
+        if (r.ooo) placeOpts.push('ooo');
+        if (r.pct) placeOpts.push('pct');
+        const chosenPlace = pick(placeOpts.length > 0 ? placeOpts : ['pv2']);
+
+        if (chosenPlace === 'frac') {
+          const fracs = r.frac === 'halves' ? [[1, 2], [1, 4], [3, 4]]
+            : r.frac === 'basic' ? [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4]]
+            : r.frac === 'mid' ? [[1, 3], [2, 3], [3, 4], [2, 5], [3, 5], [5, 6]]
             : [[3, 5], [4, 5], [5, 6], [3, 8], [5, 8], [7, 8]];
           const [num, den] = pick(fracs);
           const ans = `${num}/${den}`;
           const opts = new Set([ans]);
-          const pool = ['1/2', '1/3', '2/3', '1/4', '3/4', '2/5', '3/5', '4/5', '5/6', '3/8', '5/8', '7/8'];
+          const pool = r.frac === 'halves'
+            ? ['1/2', '1/4', '3/4', '1/3', '2/4']
+            : ['1/2', '1/3', '2/3', '1/4', '3/4', '2/5', '3/5', '4/5', '5/6', '3/8', '5/8', '7/8'];
           while (opts.size < 4) opts.add(pick(pool));
           return {
             subject: 'math', kind: 'text', key: `m:frac:${ans}`, answer: ans, plainPrompt: `${ml.fracQ} (${num} / ${den})`,
@@ -1889,15 +2029,18 @@
           };
         }
 
-        if (age === 'age6_7') {
-          const tens = randInt(1, 8), ones = randInt(1, 9), ans = tens * 10 + ones;
+        if (chosenPlace === 'pv2') {
+          const maxTens = r.pmMax <= 20 ? 1 : Math.min(8, Math.max(1, Math.floor(r.pmMax / 10) - 1));
+          const tens = randInt(1, maxTens), ones = randInt(1, 9), ans = tens * 10 + ones;
           return {
             subject: 'math', kind: 'number', key: `m:pv:${tens}:${ones}`, answer: ans, plainPrompt: `${tens} ${ml.tens} + ${ones} ${ml.ones} = ?`,
             subtitle: ml.pv2, stageClass: 'compact-text',
             stageHtml: `<span class="ltr-math"><span class="pv-pill tens">${tens} ${ml.tens}</span><span>+</span><span class="pv-pill ones">${ones} ${ml.ones}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
-            hint: { type: 'placevalue', tens, ones }, workedSteps: `${tens} × 10 = ${tens * 10}, plus ${ones} = ${ans}`, options: numChoices(ans, 99)
+            hint: { type: 'placevalue', tens, ones }, workedSteps: `${tens} × 10 = ${tens * 10}, plus ${ones} = ${ans}`, options: numChoices(ans, Math.max(20, r.pmMax))
           };
-        } else if (age === 'age8_9') {
+        }
+
+        if (chosenPlace === 'pv3') {
           const h = randInt(1, 4), t = randInt(1, 9), o = randInt(1, 9), ans = h * 100 + t * 10 + o;
           return {
             subject: 'math', kind: 'number', key: `m:pv3:${h}:${t}:${o}`, answer: ans, plainPrompt: `${h * 100} + ${t * 10} + ${o} = ?`,
@@ -1905,29 +2048,29 @@
             stageHtml: `<span class="ltr-math"><span class="pv-pill hundreds">${h * 100}</span><span>+</span><span class="pv-pill tens">${t * 10}</span><span>+</span><span class="pv-pill ones">${o}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
             hint: { type: 'text', text: `${h * 100} + ${t * 10} + ${o}` }, workedSteps: `Combine hundreds (${h}), tens (${t}), ones (${o}) → ${ans}`, options: numChoices(ans, 500)
           };
-        } else {
-          if (Math.random() < 0.5) {
-            const a = randInt(2, 12), b = randInt(2, 8), c = randInt(2, 7), ans = a + b * c;
-            return {
-              subject: 'math', kind: 'number', key: `m:ooo:${a}+${b}x${c}`, answer: ans, plainPrompt: `${a} + ${b} × ${c} = ?`,
-              subtitle: ml.ooo, stageClass: 'compact-text',
-              stageHtml: `<span class="ltr-math"><span>${a}</span><span class="eq-op plus">+</span><span>${b}</span><span class="eq-op times">×</span><span>${c}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
-              hint: { type: 'text', text: `${b} × ${c} = ${b * c}, + ${a}` }, workedSteps: `1) Multiply first: ${b} × ${c} = ${b * c}\n2) Then add: ${a} + ${b * c} = ${ans}`, options: numChoices(ans, 120)
-            };
-          } else {
-            const pct = pick([10, 25, 50]), mult = pct === 25 ? 4 : pct === 50 ? 2 : 10, whole = mult * randInt(2, 12), ans = (whole * pct) / 100;
-            return {
-              subject: 'math', kind: 'number', key: `m:pct:${pct}:${whole}`, answer: ans, plainPrompt: `${pct}% ${ml.ofWord} ${whole} = ?`,
-              subtitle: ml.pct, stageClass: 'compact-text',
-              stageHtml: `<span class="ltr-math"><span class="pv-pill hundreds">${pct}%</span><span>${ml.ofWord}</span><span class="seq-chip">${whole}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
-              hint: { type: 'text', text: `${whole} ÷ ${mult}` }, workedSteps: `${pct}% is 1/${mult} → ${whole} ÷ ${mult} = ${ans}`, options: numChoices(ans, whole)
-            };
-          }
         }
+
+        if (chosenPlace === 'ooo') {
+          const a = randInt(2, 12), b = randInt(2, 8), c = randInt(2, 7), ans = a + b * c;
+          return {
+            subject: 'math', kind: 'number', key: `m:ooo:${a}+${b}x${c}`, answer: ans, plainPrompt: `${a} + ${b} × ${c} = ?`,
+            subtitle: ml.ooo, stageClass: 'compact-text',
+            stageHtml: `<span class="ltr-math"><span>${a}</span><span class="eq-op plus">+</span><span>${b}</span><span class="eq-op times">×</span><span>${c}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
+            hint: { type: 'text', text: `${b} × ${c} = ${b * c}, + ${a}` }, workedSteps: `1) Multiply first: ${b} × ${c} = ${b * c}\n2) Then add: ${a} + ${b * c} = ${ans}`, options: numChoices(ans, 120)
+          };
+        }
+
+        const pct = pick([10, 25, 50]), mult = pct === 25 ? 4 : pct === 50 ? 2 : 10, whole = mult * randInt(2, 12), ans = (whole * pct) / 100;
+        return {
+          subject: 'math', kind: 'number', key: `m:pct:${pct}:${whole}`, answer: ans, plainPrompt: `${pct}% ${ml.ofWord} ${whole} = ?`,
+          subtitle: ml.pct, stageClass: 'compact-text',
+          stageHtml: `<span class="ltr-math"><span class="pv-pill hundreds">${pct}%</span><span>${ml.ofWord}</span><span class="seq-chip">${whole}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
+          hint: { type: 'text', text: `${whole} ÷ ${mult}` }, workedSteps: `${pct}% is 1/${mult} → ${whole} ÷ ${mult} = ${ans}`, options: numChoices(ans, whole)
+        };
       }
 
       // ================================================================
-      // 2. TIME & MONEY ENGINE (Includes Tunisian Dinars & Millimes!)
+      // 2. TIME & MONEY ENGINE (Strictly Grade-Aligned: Tunisian Millimes + 8 Global Currencies)
       // ================================================================
       function fmtTime(h, m) { return `${h}:${m < 10 ? '0' + m : m}`; }
 
@@ -1941,20 +2084,25 @@
           guard++;
         }
         let fb = minM;
-        while (set.size < 4) { if (!set.has(fb)) set.add(fb); fb += step; }
+        while (set.size < 4 && fb <= maxM) { if (!set.has(fb)) set.add(fb); fb += step; }
+        let fb2 = minM;
+        while (set.size < 4) { if (!set.has(fb2)) set.add(fb2); fb2++; }
         return shuffle(Array.from(set));
       }
 
-      function genTunisianMoneyQuestion(age) {
+      function genTunisianMoneyQuestion(gradeKey) {
+        const g = normalizeGrade(gradeKey);
+        const r = activeRule(g);
+        const tier = (r.moneyTier && r.moneyTier.startsWith('tnd_')) ? r.moneyTier : ('tnd_' + g);
         const ml = T().mathLabels;
 
-        // التحضيري (4–5 سنوات): أعداد صغيرة فقط من 2 إلى 10 مليم (بدون مئات أو دينار!)
-        if (age === 'age4_5') {
+        // التحضيري (4–5 سنوات): 1 و 2 مليم فقط، المجموع ≤ 10 مليم (بدون دينار!)
+        if (tier === 'tnd_kg') {
           if (Math.random() < 0.65) {
             const count = randInt(2, 9), total = count;
             const coinsHtml = Array.from({ length: count }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(1))}</span>`).join('');
             return {
-              subject: 'timemoney', kind: 'text', key: `tm:tnd4_1:${count}`, answer: fmtTndMil(total), plainPrompt: ml.countCoinsQ,
+              subject: 'timemoney', kind: 'text', key: `tm:tndkg1:${count}`, answer: fmtTndMil(total), plainPrompt: ml.countCoinsQ,
               subtitle: ml.countCoins, stageClass: 'quiz-text',
               stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countCoinsQ)}</div><div class="coin-tray">${coinsHtml}</div></div>`,
               hint: { type: 'text', text: `${count} × 1 = ${total}` },
@@ -1967,7 +2115,7 @@
             ...Array.from({ length: n1 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(1))}</span>`)
           ].join('');
           return {
-            subject: 'timemoney', kind: 'text', key: `tm:tnd4_2:${n2}:${n1}`, answer: fmtTndMil(total), plainPrompt: ml.countCoinsQ,
+            subject: 'timemoney', kind: 'text', key: `tm:tndkg2:${n2}:${n1}`, answer: fmtTndMil(total), plainPrompt: ml.countCoinsQ,
             subtitle: ml.countCoins, stageClass: 'quiz-text',
             stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countCoinsQ)}</div><div class="coin-tray">${tray}</div></div>`,
             hint: { type: 'text', text: `${n2 * 2} + ${n1} = ${total}` },
@@ -1975,51 +2123,93 @@
           };
         }
 
-        // السنة الأولى والثانية أساسي (6–7 سنوات): قطع صغيرة فقط (5، 10، 20، 50 مليم) ومجموع أقل من 100 مليم — لا دينار ولا آلاف!
-        if (age === 'age6_7') {
-          if (Math.random() < 0.62) {
-            const n50 = Math.random() < 0.45 ? 1 : 0;
-            const max20 = n50 ? 1 : 3;
-            const n20 = randInt(0, max20);
-            const remAfter20 = 95 - (n50 * 50 + n20 * 20);
-            const n10 = randInt(n50 === 0 && n20 === 0 ? 1 : 0, Math.min(3, Math.floor(remAfter20 / 10)));
-            const remAfter10 = 95 - (n50 * 50 + n20 * 20 + n10 * 10);
-            const n5 = randInt(n50 + n20 + n10 <= 1 ? 1 : 0, Math.min(3, Math.floor(remAfter10 / 5)));
-            const total = n50 * 50 + n20 * 20 + n10 * 10 + n5 * 5;
+        // السنة 1 أساسي (6 سنوات): قطع 1، 2، 5، 10، 20 مليم فقط والمجموع ≤ 50 مليم (لا 100 مليم ولا دينار!)
+        if (tier === 'tnd_g1') {
+          if (Math.random() < 0.65) {
+            const n20 = Math.random() < 0.5 ? 1 : 0;
+            const n10 = randInt(0, n20 ? 2 : 3);
+            const rem10 = 50 - (n20 * 20 + n10 * 10);
+            const n5 = randInt(n20 === 0 && n10 === 0 ? 1 : 0, Math.min(3, Math.floor(rem10 / 5)));
+            const rem5 = 50 - (n20 * 20 + n10 * 10 + n5 * 5);
+            const n2 = Math.random() < 0.45 && rem5 >= 2 ? randInt(1, Math.min(2, Math.floor(rem5 / 2))) : 0;
+            const rem2 = rem5 - n2 * 2;
+            const n1 = (n20 + n10 + n5 + n2 <= 1 && rem2 >= 1) ? randInt(1, Math.min(3, rem2)) : 0;
+            const total = n20 * 20 + n10 * 10 + n5 * 5 + n2 * 2 + n1;
             const tray = [
+              ...Array.from({ length: n20 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(20))}</span>`),
+              ...Array.from({ length: n10 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(10))}</span>`),
+              ...Array.from({ length: n5 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(5))}</span>`),
+              ...Array.from({ length: n2 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(2))}</span>`),
+              ...Array.from({ length: n1 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(1))}</span>`)
+            ].join('');
+            const parts = [n20 ? n20 * 20 : 0, n10 ? n10 * 10 : 0, n5 ? n5 * 5 : 0, n2 ? n2 * 2 : 0, n1].filter(Boolean);
+            const step = total % 5 === 0 ? 5 : 1;
+            return {
+              subject: 'timemoney', kind: 'text', key: `tm:tndg1c:${n20}:${n10}:${n5}:${n2}:${n1}`, answer: fmtTndMil(total), plainPrompt: ml.countMoneyQ,
+              subtitle: ml.countCoins, stageClass: 'quiz-text',
+              stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countMoneyQ)}</div><div class="coin-tray">${tray}</div></div>`,
+              hint: { type: 'text', text: `${parts.join(' + ')} = ${total}` },
+              options: tndMilChoices(total, step, 2, 50).map(fmtTndMil)
+            };
+          }
+          const paidMil = pick([10, 20, 30, 40, 50]);
+          const costMil = pick([5, 10, 15, 20, 25, 30, 35, 40].filter(c => c < paidMil));
+          const changeMil = paidMil - costMil;
+          const prompt = ml.changeQ(costMil, paidMil, fmtTndMil);
+          return {
+            subject: 'timemoney', kind: 'text', key: `tm:tndg1ch:${paidMil}:${costMil}`, answer: fmtTndMil(changeMil), plainPrompt: prompt,
+            subtitle: ml.changeTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
+            hint: { type: 'text', text: `${paidMil} − ${costMil} = ${changeMil}` },
+            options: tndMilChoices(changeMil, 5, 5, 50).map(fmtTndMil)
+          };
+        }
+
+        // السنة 2 أساسي (7 سنوات): قطع 5، 10، 20، 50، 100 مليم فقط والمجموع < 500 مليم (صفر دينار!)
+        if (tier === 'tnd_g2') {
+          if (Math.random() < 0.62) {
+            const n100 = randInt(0, 3);
+            const rem100 = 450 - n100 * 100;
+            const n50 = randInt(n100 === 0 ? 1 : 0, Math.min(2, Math.floor(rem100 / 50)));
+            const rem50 = rem100 - n50 * 50;
+            const n20 = randInt(0, Math.min(2, Math.floor(rem50 / 20)));
+            const rem20 = rem50 - n20 * 20;
+            const n10 = randInt(0, Math.min(2, Math.floor(rem20 / 10)));
+            const rem10 = rem20 - n10 * 10;
+            const n5 = (n100 + n50 + n20 + n10 <= 1 && rem10 >= 5) ? randInt(1, 2) : (Math.random() < 0.35 && rem10 >= 5 ? 1 : 0);
+            const total = n100 * 100 + n50 * 50 + n20 * 20 + n10 * 10 + n5 * 5;
+            const tray = [
+              ...Array.from({ length: n100 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(100))}</span>`),
               ...Array.from({ length: n50 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(50))}</span>`),
               ...Array.from({ length: n20 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(20))}</span>`),
               ...Array.from({ length: n10 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(10))}</span>`),
               ...Array.from({ length: n5 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(5))}</span>`)
             ].join('');
-            const parts = [n50 ? n50 * 50 : 0, n20 ? n20 * 20 : 0, n10 ? n10 * 10 : 0, n5 ? n5 * 5 : 0].filter(Boolean);
+            const parts = [n100 ? n100 * 100 : 0, n50 ? n50 * 50 : 0, n20 ? n20 * 20 : 0, n10 ? n10 * 10 : 0, n5 ? n5 * 5 : 0].filter(Boolean);
             return {
-              subject: 'timemoney', kind: 'text', key: `tm:tnd6c:${n50}:${n20}:${n10}:${n5}`, answer: fmtTndMil(total), plainPrompt: ml.countMoneyQ,
+              subject: 'timemoney', kind: 'text', key: `tm:tndg2c:${n100}:${n50}:${n20}:${n10}:${n5}`, answer: fmtTndMil(total), plainPrompt: ml.countMoneyQ,
               subtitle: ml.countCoins, stageClass: 'quiz-text',
               stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countMoneyQ)}</div><div class="coin-tray">${tray}</div></div>`,
               hint: { type: 'text', text: `${parts.join(' + ')} = ${total}` },
-              options: tndMilChoices(total, 5, 5, 95).map(fmtTndMil)
+              options: tndMilChoices(total, total % 10 === 0 ? 10 : 5, 10, 495).map(fmtTndMil)
             };
           }
-          // حساب الباقي البسيط بأقل من 100 مليم (مثال: 50 مليم - 20 مليم = 30 مليم)
-          const paidMil = pick([20, 50, 70, 80, 90]);
-          const possibleCosts = [5, 10, 15, 20, 25, 30, 40, 50, 60].filter(c => c < paidMil);
-          const costMil = pick(possibleCosts);
+          const paidMil = pick([100, 200, 300, 400]);
+          const costMil = pick([20, 30, 50, 60, 80, 100, 120, 150, 200, 250].filter(c => c < paidMil));
           const changeMil = paidMil - costMil;
           const prompt = ml.changeQ(costMil, paidMil, fmtTndMil);
           return {
-            subject: 'timemoney', kind: 'text', key: `tm:tnd6ch:${paidMil}:${costMil}`, answer: fmtTndMil(changeMil), plainPrompt: prompt,
+            subject: 'timemoney', kind: 'text', key: `tm:tndg2ch:${paidMil}:${costMil}`, answer: fmtTndMil(changeMil), plainPrompt: prompt,
             subtitle: ml.changeTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
             hint: { type: 'text', text: `${paidMil} − ${costMil} = ${changeMil}` },
-            options: tndMilChoices(changeMil, 5, 5, 95).map(fmtTndMil)
+            options: tndMilChoices(changeMil, 10, 10, 450).map(fmtTndMil)
           };
         }
 
-        // السنة الثالثة والرابعة أساسي (8–9 سنوات): المئات (100، 200، 500 مليم) وبداية الدينار (1 د.ت = 1000 مليم)
-        if (age === 'age8_9') {
+        // السنة 3 أساسي (8 سنوات): بداية 1 د.ت = 1000 مليم، قطع 100/200/500، وتحويلات حتى 2 د.ت
+        if (tier === 'tnd_g3') {
           const rType = Math.random();
-          if (rType < 0.35) {
-            const n500 = randInt(1, 2), n200 = randInt(0, 2), n100 = randInt(1, 3);
+          if (rType < 0.36) {
+            const n500 = randInt(1, 2), n200 = randInt(0, 2), n100 = randInt(1, 2);
             const total = n500 * 500 + n200 * 200 + n100 * 100;
             const tray = [
               ...Array.from({ length: n500 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(500))}</span>`),
@@ -2027,66 +2217,106 @@
               ...Array.from({ length: n100 }, () => `<span class="coin-chip">${escapeHtml(fmtTndMil(100))}</span>`)
             ].join('');
             return {
-              subject: 'timemoney', kind: 'text', key: `tm:tnd8tray:${n500}:${n200}:${n100}`, answer: fmtTndMil(total), plainPrompt: ml.countMoneyQ,
+              subject: 'timemoney', kind: 'text', key: `tm:tndg3tray:${n500}:${n200}:${n100}`, answer: fmtTndMil(total), plainPrompt: ml.countMoneyQ,
               subtitle: ml.tndConvertTitle, stageClass: 'quiz-text',
               stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countMoneyQ)}</div><div class="coin-tray">${tray}</div></div>`,
               hint: { type: 'text', text: `${n500 * 500} + ${n200 * 200} + ${n100 * 100} = ${total}` },
               options: tndMilChoices(total, 100, 200, 2500).map(fmtTndMil)
             };
           }
-          if (rType < 0.68) {
-            const d = randInt(1, 3), r = pick([0, 200, 500, 750]), totalMil = d * 1000 + r;
+          if (rType < 0.70) {
+            const d = randInt(1, 2), rem = pick([0, 200, 500]), totalMil = d * 1000 + rem;
             if (Math.random() < 0.5) {
               const prompt = ml.tndToMilQ(fmtTndMil(totalMil));
               const ans = store.lang === 'ar' ? `${totalMil} مليم` : `${totalMil} mil`;
-              const opts = tndMilChoices(totalMil, 250, 500, 5000).map(v => store.lang === 'ar' ? `${v} مليم` : `${v} mil`);
+              const opts = tndMilChoices(totalMil, 100, 500, 3000).map(v => store.lang === 'ar' ? `${v} مليم` : `${v} mil`);
               return {
-                subject: 'timemoney', kind: 'text', key: `tm:tndc1:${totalMil}`, answer: ans, plainPrompt: prompt,
+                subject: 'timemoney', kind: 'text', key: `tm:tndg3c1:${totalMil}`, answer: ans, plainPrompt: prompt,
                 subtitle: ml.tndConvertTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
-                hint: { type: 'text', text: `1 DT = 1000 → ${d} × 1000 + ${r} = ${totalMil}` }, options: opts
+                hint: { type: 'text', text: `1 DT = 1000 → ${d} × 1000 + ${rem} = ${totalMil}` }, options: opts
               };
             }
             const prompt = ml.tndToDtQ(totalMil);
             return {
-              subject: 'timemoney', kind: 'text', key: `tm:tndc2:${totalMil}`, answer: fmtTndMil(totalMil), plainPrompt: prompt,
+              subject: 'timemoney', kind: 'text', key: `tm:tndg3c2:${totalMil}`, answer: fmtTndMil(totalMil), plainPrompt: prompt,
               subtitle: ml.tndConvertTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
-              hint: { type: 'text', text: `${totalMil} = ${d} × 1000 + ${r}` },
-              options: tndMilChoices(totalMil, 250, 500, 5000).map(fmtTndMil)
+              hint: { type: 'text', text: `${totalMil} = ${d} × 1000 + ${rem}` },
+              options: tndMilChoices(totalMil, 100, 500, 3000).map(fmtTndMil)
             };
           }
-          const paidMil = pick([1000, 2000, 5000]);
-          const costMil = pick([300, 500, 700, 800, 1200, 1500, 2500, 3500].filter(c => c < paidMil));
+          const paidMil = pick([1000, 2000]);
+          const costMil = pick([200, 300, 500, 700, 800, 1200, 1500].filter(c => c < paidMil));
           const changeMil = paidMil - costMil;
           const prompt = ml.changeQ(costMil, paidMil, fmtTndMil);
           return {
-            subject: 'timemoney', kind: 'text', key: `tm:tnd8:${paidMil}:${costMil}`, answer: fmtTndMil(changeMil), plainPrompt: prompt,
+            subject: 'timemoney', kind: 'text', key: `tm:tndg3ch:${paidMil}:${costMil}`, answer: fmtTndMil(changeMil), plainPrompt: prompt,
             subtitle: ml.changeTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
             hint: { type: 'text', text: `${paidMil} − ${costMil} = ${changeMil}` },
             options: tndMilChoices(changeMil, 100, 100, paidMil).map(fmtTndMil)
           };
         }
 
-        // السنة الخامسة والسادسة (10–12 سنة · السيزيام): مسائل التسوّق والباقي بالدينار والمليم
-        const qty = randInt(2, 4), priceMil = pick([1200, 1500, 2250, 2500, 3500, 4500]);
+        // السنة 4 أساسي (9 سنوات): تحويلات حتى 5 د.ت وباقي حتى 10 د.ت
+        if (tier === 'tnd_g4') {
+          if (Math.random() < 0.5) {
+            const d = randInt(1, 5), rem = pick([0, 200, 250, 500, 750]), totalMil = d * 1000 + rem;
+            if (Math.random() < 0.5) {
+              const prompt = ml.tndToMilQ(fmtTndMil(totalMil));
+              const ans = store.lang === 'ar' ? `${totalMil} مليم` : `${totalMil} mil`;
+              const opts = tndMilChoices(totalMil, 250, 500, 6000).map(v => store.lang === 'ar' ? `${v} مليم` : `${v} mil`);
+              return {
+                subject: 'timemoney', kind: 'text', key: `tm:tndg4c1:${totalMil}`, answer: ans, plainPrompt: prompt,
+                subtitle: ml.tndConvertTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
+                hint: { type: 'text', text: `${d} × 1000 + ${rem} = ${totalMil}` }, options: opts
+              };
+            }
+            const prompt = ml.tndToDtQ(totalMil);
+            return {
+              subject: 'timemoney', kind: 'text', key: `tm:tndg4c2:${totalMil}`, answer: fmtTndMil(totalMil), plainPrompt: prompt,
+              subtitle: ml.tndConvertTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
+              hint: { type: 'text', text: `${totalMil} = ${d} × 1000 + ${rem}` },
+              options: tndMilChoices(totalMil, 250, 500, 6000).map(fmtTndMil)
+            };
+          }
+          const paidMil = pick([2000, 5000, 10000]);
+          const costMil = pick([600, 800, 1250, 1500, 2250, 3500, 4500, 6500].filter(c => c < paidMil));
+          const changeMil = paidMil - costMil;
+          const prompt = ml.changeQ(costMil, paidMil, fmtTndMil);
+          return {
+            subject: 'timemoney', kind: 'text', key: `tm:tndg4ch:${paidMil}:${costMil}`, answer: fmtTndMil(changeMil), plainPrompt: prompt,
+            subtitle: ml.changeTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
+            hint: { type: 'text', text: `${paidMil} − ${costMil} = ${changeMil}` },
+            options: tndMilChoices(changeMil, 250, 250, paidMil).map(fmtTndMil)
+          };
+        }
+
+        // السنة 5 (حتى 20 د.ت) والسنة 6 / السيزيام (حتى 50 د.ت)
+        const isG6 = tier === 'tnd_g6';
+        const qty = isG6 ? randInt(3, 5) : randInt(2, 4);
+        const priceMil = isG6 ? pick([2250, 3500, 4500, 6250, 7500]) : pick([1200, 1500, 2250, 2500, 3500, 4500]);
         const totalCost = qty * priceMil;
-        const paidMil = totalCost < 10000 ? 10000 : 20000;
+        const paidMil = isG6 ? (totalCost < 20000 ? 20000 : 50000) : (totalCost < 10000 ? 10000 : 20000);
         const changeMil = paidMil - totalCost;
         const prompt = ml.shopQ(qty, priceMil, paidMil, fmtTndMil);
         return {
-          subject: 'timemoney', kind: 'text', key: `tm:tnd10:${qty}:${priceMil}:${paidMil}`, answer: fmtTndMil(changeMil), plainPrompt: prompt,
+          subject: 'timemoney', kind: 'text', key: `tm:${tier}:${qty}:${priceMil}:${paidMil}`, answer: fmtTndMil(changeMil), plainPrompt: prompt,
           subtitle: ml.shopTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
           hint: { type: 'text', text: `${qty} × ${priceMil} = ${totalCost}; ${paidMil} − ${totalCost} = ${changeMil}` },
           options: tndMilChoices(changeMil, 250, 250, paidMil).map(fmtTndMil)
         };
       }
 
-      function genTimeMoneyQuestion(age) {
+      function genTimeMoneyQuestion(gradeKey) {
+        const g = normalizeGrade(gradeKey);
+        const r = activeRule(g);
         const ml = T().mathLabels;
+
         if (Math.random() < 0.50) {
           let h = randInt(1, 12), m = 0;
-          if (age === 'age4_5') m = 0;
-          else if (age === 'age6_7') m = pick([0, 30]);
-          else if (age === 'age8_9') m = pick([0, 15, 30, 45, 5, 20, 40]);
+          if (r.clock === 'hour') m = 0;
+          else if (r.clock === 'half') m = pick([0, 30]);
+          else if (r.clock === 'quarter') m = pick([0, 15, 30, 45]);
+          else if (r.clock === 'five') m = randInt(0, 11) * 5;
           else {
             if (Math.random() < 0.5) {
               const h24 = randInt(13, 22), m24 = pick([0, 15, 30, 45]);
@@ -2099,38 +2329,70 @@
             m = randInt(0, 11) * 5;
           }
           const ans = fmtTime(h, m), opts = new Set([ans]);
-          while (opts.size < 4) opts.add(fmtTime(randInt(1, 12), age === 'age4_5' ? 0 : age === 'age6_7' ? pick([0, 30]) : pick([0, 15, 30, 45, m])));
+          const minPool = r.clock === 'hour' ? [0] : r.clock === 'half' ? [0, 30] : r.clock === 'quarter' ? [0, 15, 30, 45] : [0, 15, 30, 45, m];
+          while (opts.size < 4) opts.add(fmtTime(randInt(1, 12), pick(minPool)));
           return { subject: 'timemoney', kind: 'text', key: `tm:clk:${h}:${m}`, answer: ans, plainPrompt: ml.clockQ, subtitle: ml.tellTime, stageClass: 'quiz-text', stageHtml: `<div class="clock-stage">${renderClockSVG(h, m)}<div>${escapeHtml(ml.clockQ)}</div></div>`, hint: { type: 'text', text: `${h} : ${m < 10 ? '0' + m : m}` }, options: shuffle(Array.from(opts)) };
         }
-        if (store.currency === 'TND') return genTunisianMoneyQuestion(age);
 
-        if (age === 'age4_5') {
+        if (store.currency === 'TND') return genTunisianMoneyQuestion(g);
+
+        const stdTier = (r.moneyTier && r.moneyTier.startsWith('std_')) ? r.moneyTier : ('std_' + g);
+        if (stdTier === 'std_kg') {
           const count = randInt(2, 9);
           const coinsHtml = Array.from({ length: count }, () => `<span class="coin-chip">${escapeHtml(fmtCurrency(1))}</span>`).join('');
-          return { subject: 'timemoney', kind: 'text', key: `tm:m4:${count}:${store.currency}`, answer: fmtCurrency(count), plainPrompt: ml.countCoinsQ, subtitle: ml.countCoins, stageClass: 'quiz-text', stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countCoinsQ)}</div><div class="coin-tray">${coinsHtml}</div></div>`, hint: { type: 'text', text: `${count} × ${fmtCurrency(1)}` }, options: shuffle(numChoices(count, 10).map(n => fmtCurrency(n))) };
+          return { subject: 'timemoney', kind: 'text', key: `tm:skg:${count}:${store.currency}`, answer: fmtCurrency(count), plainPrompt: ml.countCoinsQ, subtitle: ml.countCoins, stageClass: 'quiz-text', stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countCoinsQ)}</div><div class="coin-tray">${coinsHtml}</div></div>`, hint: { type: 'text', text: `${count} × ${fmtCurrency(1)}` }, options: shuffle(numChoices(count, 10).map(n => fmtCurrency(n))) };
         }
-        if (age === 'age6_7') {
-          const n5 = randInt(1, 4), n1 = randInt(1, 5), total = n5 * 5 + n1;
+        if (stdTier === 'std_g1') {
+          const n5 = randInt(1, 2), n1 = randInt(1, 5), total = n5 * 5 + n1;
           const tray = [...Array.from({ length: n5 }, () => `<span class="bill-chip">${escapeHtml(fmtCurrency(5))}</span>`), ...Array.from({ length: n1 }, () => `<span class="coin-chip">${escapeHtml(fmtCurrency(1))}</span>`)].join('');
-          return { subject: 'timemoney', kind: 'text', key: `tm:m6:${n5}:${n1}:${store.currency}`, answer: fmtCurrency(total), plainPrompt: ml.countMoneyQ, subtitle: ml.countMoney, stageClass: 'quiz-text', stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countMoneyQ)}</div><div class="coin-tray">${tray}</div></div>`, hint: { type: 'text', text: `${fmtCurrency(n5 * 5)} + ${fmtCurrency(n1)}` }, options: shuffle(numChoices(total, 30).map(n => fmtCurrency(n))) };
+          return { subject: 'timemoney', kind: 'text', key: `tm:sg1:${n5}:${n1}:${store.currency}`, answer: fmtCurrency(total), plainPrompt: ml.countMoneyQ, subtitle: ml.countMoney, stageClass: 'quiz-text', stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countMoneyQ)}</div><div class="coin-tray">${tray}</div></div>`, hint: { type: 'text', text: `${fmtCurrency(n5 * 5)} + ${fmtCurrency(n1)}` }, options: shuffle(numChoices(total, 20).map(n => fmtCurrency(n))) };
         }
-        if (age === 'age8_9') {
-          const paid = pick([20, 50, 100]), cost = randInt(6, paid - 3), change = paid - cost;
+        if (stdTier === 'std_g2') {
+          if (Math.random() < 0.55) {
+            const n10 = randInt(1, 2), n5 = randInt(0, 2), n1 = randInt(1, 5), total = n10 * 10 + n5 * 5 + n1;
+            const tray = [
+              ...Array.from({ length: n10 }, () => `<span class="bill-chip">${escapeHtml(fmtCurrency(10))}</span>`),
+              ...Array.from({ length: n5 }, () => `<span class="bill-chip">${escapeHtml(fmtCurrency(5))}</span>`),
+              ...Array.from({ length: n1 }, () => `<span class="coin-chip">${escapeHtml(fmtCurrency(1))}</span>`)
+            ].join('');
+            return { subject: 'timemoney', kind: 'text', key: `tm:sg2c:${n10}:${n5}:${n1}:${store.currency}`, answer: fmtCurrency(total), plainPrompt: ml.countMoneyQ, subtitle: ml.countMoney, stageClass: 'quiz-text', stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countMoneyQ)}</div><div class="coin-tray">${tray}</div></div>`, hint: { type: 'text', text: `${n10 * 10} + ${n5 * 5} + ${n1} = ${total}` }, options: shuffle(numChoices(total, 40).map(n => fmtCurrency(n))) };
+          }
+          const paid = pick([10, 20]), cost = randInt(2, paid - 2), change = paid - cost;
           const prompt = ml.changeQ(cost, paid, fmtCurrency);
-          return { subject: 'timemoney', kind: 'text', key: `tm:m8:${paid}:${cost}:${store.currency}`, answer: fmtCurrency(change), plainPrompt: prompt, subtitle: ml.changeTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`, hint: { type: 'text', text: `${fmtCurrency(paid)} − ${fmtCurrency(cost)}` }, options: shuffle(numChoices(change, paid).map(n => fmtCurrency(n))) };
+          return { subject: 'timemoney', kind: 'text', key: `tm:sg2ch:${paid}:${cost}:${store.currency}`, answer: fmtCurrency(change), plainPrompt: prompt, subtitle: ml.changeTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`, hint: { type: 'text', text: `${fmtCurrency(paid)} − ${fmtCurrency(cost)}` }, options: shuffle(numChoices(change, paid).map(n => fmtCurrency(n))) };
         }
-        const qty = randInt(2, 5), price = randInt(4, 14), totalCost = qty * price;
-        const paid = totalCost <= 20 ? 20 : totalCost <= 50 ? 50 : 100, change = paid - totalCost;
+        if (stdTier === 'std_g3' || stdTier === 'std_g4') {
+          const paid = stdTier === 'std_g3' ? pick([20, 50]) : pick([50, 100]);
+          const cost = randInt(6, paid - 4), change = paid - cost;
+          const prompt = ml.changeQ(cost, paid, fmtCurrency);
+          return { subject: 'timemoney', kind: 'text', key: `tm:${stdTier}:${paid}:${cost}:${store.currency}`, answer: fmtCurrency(change), plainPrompt: prompt, subtitle: ml.changeTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`, hint: { type: 'text', text: `${fmtCurrency(paid)} − ${fmtCurrency(cost)}` }, options: shuffle(numChoices(change, paid).map(n => fmtCurrency(n))) };
+        }
+        const isG6 = stdTier === 'std_g6';
+        const qty = isG6 ? randInt(3, 6) : randInt(2, 4);
+        const price = isG6 ? randInt(8, 22) : randInt(4, 12);
+        const totalCost = qty * price;
+        const paid = totalCost < 20 ? 20 : totalCost < 50 ? 50 : totalCost < 100 ? 100 : 200;
+        const change = paid - totalCost;
         const prompt = ml.shopQ(qty, price, paid, fmtCurrency);
-        return { subject: 'timemoney', kind: 'text', key: `tm:m10:${qty}:${price}:${paid}:${store.currency}`, answer: fmtCurrency(change), plainPrompt: prompt, subtitle: ml.shopTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`, hint: { type: 'text', text: `${qty} × ${fmtCurrency(price)} = ${fmtCurrency(totalCost)}; ${fmtCurrency(paid)} − ${fmtCurrency(totalCost)}` }, options: shuffle(numChoices(change, paid).map(n => fmtCurrency(n))) };
+        return { subject: 'timemoney', kind: 'text', key: `tm:${stdTier}:${qty}:${price}:${paid}:${store.currency}`, answer: fmtCurrency(change), plainPrompt: prompt, subtitle: ml.shopTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`, hint: { type: 'text', text: `${qty} × ${fmtCurrency(price)} = ${fmtCurrency(totalCost)}; ${fmtCurrency(paid)} − ${fmtCurrency(totalCost)}` }, options: shuffle(numChoices(change, paid).map(n => fmtCurrency(n))) };
       }
 
       // ================================================================
-      // 3. ZERO-REPEAT SESSION ENGINE + CURRICULUM, ISLAMIC, SPELLING, CODING
+      // 3. ZERO-REPEAT SESSION ENGINE + 7-GRADE SLICED BANKS, CURRICULUM, ISLAMIC, CODING
       // ================================================================
-      function adjacentAges(age) {
-        const idx = Math.max(0, AGE_ORDER.indexOf(age));
-        return [...AGE_ORDER].sort((a, b) => Math.abs(AGE_ORDER.indexOf(a) - idx) - Math.abs(AGE_ORDER.indexOf(b) - idx));
+      function adjacentBankTiers(gradeKey) {
+        const tier = gradeBankTier(gradeKey);
+        const idx = Math.max(0, BANK_TIER_ORDER.indexOf(tier));
+        return [...BANK_TIER_ORDER].sort((a, b) => Math.abs(BANK_TIER_ORDER.indexOf(a) - idx) - Math.abs(BANK_TIER_ORDER.indexOf(b) - idx));
+      }
+
+      function sliceBankForGrade(arr, gradeKey) {
+        if (!Array.isArray(arr) || arr.length <= 2) return [arr || []];
+        const sl = GRADE_META[normalizeGrade(gradeKey)].slice;
+        const mid = Math.ceil(arr.length / 2);
+        if (sl === 'first') return [arr.slice(0, mid), arr.slice(mid)];
+        if (sl === 'second') return [arr.slice(mid), arr.slice(0, mid)];
+        return [arr];
       }
 
       function pickUnusedItem(pools, keyFn) {
@@ -2143,15 +2405,23 @@
         return firstNonEmpty ? pick(firstNonEmpty) : null;
       }
 
-      function genIslamicQuestion(age, sec) {
+      function genIslamicQuestion(gradeKey, sec) {
+        const g = normalizeGrade(gradeKey);
         const langBank = (window.ISLAMIC_DATA && window.ISLAMIC_DATA[store.lang]) || window.ISLAMIC_DATA.en;
-        const ageList = adjacentAges(age);
+        const tiers = adjacentBankTiers(g);
         const pools = [];
         if (sec && sec !== 'mix') {
-          ageList.forEach(a => pools.push((langBank[a] || []).filter(x => x.sec === sec)));
+          tiers.forEach((tier, i) => {
+            const filtered = (langBank[tier] || []).filter(x => x.sec === sec);
+            if (i === 0) sliceBankForGrade(filtered, g).forEach(p => pools.push(p));
+            else pools.push(filtered);
+          });
         }
-        // Seamless fallback to unused questions from the rest of Islamic Studies before ever repeating!
-        ageList.forEach(a => pools.push(langBank[a] || []));
+        tiers.forEach((tier, i) => {
+          const allT = langBank[tier] || [];
+          if (i === 0) sliceBankForGrade(allT, g).forEach(p => pools.push(p));
+          else pools.push(allT);
+        });
         const item = pickUnusedItem(pools, it => `islamic:${it.q}`);
         return {
           subject: 'islamic', kind: 'text', key: `islamic:${item.q}`, answer: item.ans, plainPrompt: item.q,
@@ -2160,10 +2430,16 @@
         };
       }
 
-      function genSpellingQuestion(subject, age) {
+      function genSpellingQuestion(subject, gradeKey) {
+        const g = normalizeGrade(gradeKey);
         const langKey = subject === 'arabic' ? 'ar' : subject === 'french' ? 'fr' : 'en';
         const bank = (window.SPELLING_BANKS && window.SPELLING_BANKS[langKey]) || window.SPELLING_BANKS.en;
-        const pools = adjacentAges(age).map(a => bank[a] || []);
+        const pools = [];
+        adjacentBankTiers(g).forEach((tier, i) => {
+          const arr = bank[tier] || [];
+          if (i === 0) sliceBankForGrade(arr, g).forEach(p => pools.push(p));
+          else pools.push(arr);
+        });
         const item = pickUnusedItem(pools, w => `sp:${langKey}:${w.word}`);
         return {
           subject, kind: 'spelling', key: `sp:${langKey}:${item.word}`, answer: item.word,
@@ -2175,10 +2451,11 @@
         };
       }
 
-      function genStoryQuestion(subject, age) {
+      function genStoryQuestion(subject, gradeKey) {
+        const g = normalizeGrade(gradeKey);
         const langKey = subject === 'arabic' ? 'ar' : subject === 'french' ? 'fr' : 'en';
         const bank = (window.STORY_BANKS && window.STORY_BANKS[langKey]) || {};
-        const pools = adjacentAges(age).map(a => bank[a] || []);
+        const pools = adjacentBankTiers(g).map(t => bank[t] || []);
         const fresh = pools.flat().filter(s => !state.sessionUsedKeys.has(`st:${langKey}:${s.q}`));
         if (fresh.length === 0) return null;
         const item = pickUnusedItem(pools, s => `st:${langKey}:${s.q}`);
@@ -2191,45 +2468,56 @@
         };
       }
 
-      function getBankPool(subject, age) {
+      function getRawBankForTier(subject, tier) {
         const base = window.QUEST_BANKS || {};
         const extra = window.QUEST_BANKS_EXTRA || {};
-        let arr;
-        if (subject === 'english') arr = (base.english && base.english[age]) || [];
-        else if (subject === 'arabic') arr = (extra.arabic && extra.arabic[age]) || [];
-        else if (subject === 'french') arr = (extra.french && extra.french[age]) || [];
-        else if (store.lang === 'ar' && extra[`${subject}_ar`] && extra[`${subject}_ar`][age]) arr = extra[`${subject}_ar`][age];
-        else if (store.lang === 'fr' && extra[`${subject}_fr`] && extra[`${subject}_fr`][age]) arr = extra[`${subject}_fr`][age];
-        else arr = (base[subject] && base[subject][age]) || [];
-
-        // Inject Pedagogical School System curriculum questions into World (respecting minAge!)
-        if (subject === 'world' && window.CURRICULUM_BANKS) {
-          const cBank = window.CURRICULUM_BANKS[store.schoolSystem];
-          const ageIdx = AGE_ORDER.indexOf(age);
-          const localQs = ((cBank && (cBank[store.lang] || cBank.en)) || []).filter(item => {
-            const minIdx = AGE_ORDER.indexOf(item.minAge || 'age4_5');
-            return ageIdx >= minIdx;
-          });
-          return [...localQs, ...arr];
-        }
-        return arr;
+        if (subject === 'english') return (base.english && base.english[tier]) || [];
+        if (subject === 'arabic') return (extra.arabic && extra.arabic[tier]) || [];
+        if (subject === 'french') return (extra.french && extra.french[tier]) || [];
+        if (store.lang === 'ar' && extra[`${subject}_ar`] && extra[`${subject}_ar`][tier]) return extra[`${subject}_ar`][tier];
+        if (store.lang === 'fr' && extra[`${subject}_fr`] && extra[`${subject}_fr`][tier]) return extra[`${subject}_fr`][tier];
+        return (base[subject] && base[subject][tier]) || [];
       }
 
-      function genBankQuestion(subject, age, allowSpecial = true) {
+      function getBankPools(subject, gradeKey) {
+        const g = normalizeGrade(gradeKey);
+        const gIdx = GRADE_ORDER.indexOf(g);
+        const pools = [];
+
+        // Inject Pedagogical School System curriculum questions into World (strictly honoring minGrade!)
+        if (subject === 'world' && window.CURRICULUM_BANKS) {
+          const cBank = window.CURRICULUM_BANKS[store.schoolSystem];
+          const localQs = ((cBank && (cBank[store.lang] || cBank.en)) || []).filter(item => {
+            const minIdx = GRADE_ORDER.indexOf(normalizeGrade(item.minGrade || 'kg'));
+            return gIdx >= minIdx;
+          });
+          if (localQs.length > 0) pools.push(localQs);
+        }
+
+        adjacentBankTiers(g).forEach((tier, i) => {
+          const arr = getRawBankForTier(subject, tier);
+          if (i === 0) sliceBankForGrade(arr, g).forEach(p => pools.push(p));
+          else pools.push(arr);
+        });
+        return pools;
+      }
+
+      function genBankQuestion(subject, gradeKey, allowSpecial = true) {
+        const g = normalizeGrade(gradeKey);
         if (subject === 'logic' && allowSpecial && window.CODING_ENGINE && Math.random() < 0.42) {
           const ml = T().mathLabels;
-          return window.CODING_ENGINE.generate(age, ml.codingTitle, ml.codingQ);
+          return window.CODING_ENGINE.generate(gradeBankTier(g), ml.codingTitle, ml.codingQ);
         }
         if (['english', 'arabic', 'french'].includes(subject) && allowSpecial && Math.random() < 0.25) {
-          const st = genStoryQuestion(subject, age);
+          const st = genStoryQuestion(subject, g);
           if (st) return st;
         }
         if (['english', 'arabic', 'french'].includes(subject) && allowSpecial && state.gameMode === 'quest' && !state.dictationMode && (state.spellingMode || Math.random() < 0.20)) {
-          const sp = genSpellingQuestion(subject, age);
+          const sp = genSpellingQuestion(subject, g);
           if (!state.sessionUsedKeys.has(sp.key)) return sp;
         }
 
-        const pools = adjacentAges(age).map(a => getBankPool(subject, a));
+        const pools = getBankPools(subject, g);
         const item = pickUnusedItem(pools, it => `${subject}:${it.q}`);
         return {
           subject, kind: 'text', key: `${subject}:${item.q}`, answer: item.ans, plainPrompt: item.q,
@@ -2238,17 +2526,18 @@
         };
       }
 
-      function generateQuestionFor(subject, age, allowSpecial = true, forceMathMix = false) {
-        if (subject === 'math') return genMathQuestion(age, (state.gameMode === 'exam' || !allowSpecial || forceMathMix) ? 'mix' : state.mathSub);
-        if (subject === 'islamic') return genIslamicQuestion(age, state.gameMode === 'exam' || !allowSpecial ? 'mix' : state.islamicSub);
-        if (subject === 'timemoney') return genTimeMoneyQuestion(age);
-        return genBankQuestion(subject, age, allowSpecial);
+      function generateQuestionFor(subject, gradeKey, allowSpecial = true, forceMathMix = false) {
+        const g = normalizeGrade(gradeKey);
+        if (subject === 'math') return genMathQuestion(g, (state.gameMode === 'exam' || !allowSpecial || forceMathMix) ? 'mix' : state.mathSub);
+        if (subject === 'islamic') return genIslamicQuestion(g, state.gameMode === 'exam' || !allowSpecial ? 'mix' : state.islamicSub);
+        if (subject === 'timemoney') return genTimeMoneyQuestion(g);
+        return genBankQuestion(subject, g, allowSpecial);
       }
 
-      function sameOrEasierAges(age) {
-        const idx = Math.max(0, AGE_ORDER.indexOf(age));
+      function sameOrEasierGrades(gradeKey) {
+        const idx = Math.max(0, GRADE_ORDER.indexOf(normalizeGrade(gradeKey)));
         const res = [];
-        for (let i = idx; i >= 0; i--) res.push(AGE_ORDER[i]);
+        for (let i = idx; i >= 0; i--) res.push(GRADE_ORDER[i]);
         return res;
       }
 
@@ -2269,18 +2558,18 @@
           };
         }
 
-        const age = effectiveAge();
+        const grade = effectiveAge();
         if (state.gameMode === 'quest' && state.spellingMode && !state.dictationMode) {
           const spSubj = ['english', 'arabic', 'french'].includes(state.subject) ? state.subject
             : store.lang === 'ar' ? 'arabic' : store.lang === 'fr' ? 'french' : 'english';
-          const q = genSpellingQuestion(spSubj, age);
+          const q = genSpellingQuestion(spSubj, grade);
           state.sessionUsedKeys.add(q.key);
           return q;
         }
 
         let q = null;
         let attempts = 0;
-        const safeAges = sameOrEasierAges(age);
+        const safeGrades = sameOrEasierGrades(grade);
 
         while (attempts < 60) {
           let chosenSubj;
@@ -2289,12 +2578,12 @@
           } else {
             chosenSubj = state.subject === 'all' ? pick(ALL_SUBJECTS) : state.subject;
           }
-          // Never jump UP to a harder grade in Math or Time & Money!
-          const tryAge = (chosenSubj === 'math' || chosenSubj === 'timemoney')
-            ? (attempts < 30 ? age : safeAges[Math.min(safeAges.length - 1, Math.floor((attempts - 25) / 10))])
-            : age;
+          // Strictly NEVER jump UP to a harder grade in Math or Time & Money!
+          const tryGrade = (chosenSubj === 'math' || chosenSubj === 'timemoney')
+            ? (attempts < 30 ? grade : safeGrades[Math.min(safeGrades.length - 1, Math.floor((attempts - 25) / 10))])
+            : grade;
           const forceMix = attempts >= 20;
-          q = generateQuestionFor(chosenSubj, tryAge, !state.dictationMode, forceMix);
+          q = generateQuestionFor(chosenSubj, tryGrade, !state.dictationMode, forceMix);
           if (q && !state.sessionUsedKeys.has(q.key)) break;
           attempts++;
         }
@@ -2302,7 +2591,7 @@
         // Last-resort guarantee while strictly respecting child's max grade level!
         if (q && state.sessionUsedKeys.has(q.key)) {
           for (let i = 0; i < 30; i++) {
-            const alt = generateQuestionFor('math', age, !state.dictationMode, true);
+            const alt = generateQuestionFor('math', grade, !state.dictationMode, true);
             if (alt && !state.sessionUsedKeys.has(alt.key)) { q = alt; break; }
           }
         }
@@ -2376,13 +2665,24 @@
         els.spellingToggleBtn.textContent = t.extraToggles.spelling;
         els.spellingToggleBtn.setAttribute('aria-pressed', String(state.spellingMode));
 
-        for (const k of Object.keys(AGE_META)) {
+        for (const k of GRADE_ORDER) {
           const nEl = document.querySelector(`[data-i18n-age="${k}"]`);
           const sEl = document.querySelector(`[data-i18n-agesub="${k}"]`);
-          if (nEl) nEl.textContent = t.ages[k].name;
-          if (sEl) sEl.textContent = (sch && sch.grades[k] && sch.grades[k][store.lang]) || t.ages[k].sub;
+          if (nEl) nEl.textContent = gradeLabel(k);
+          if (sEl) sEl.textContent = gradeAgeTag(k);
         }
         document.querySelectorAll('[data-age]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.age === state.ageLevel)));
+        if (els.syllabusPill && typeof window.describeGradeRule === 'function') {
+          els.syllabusPill.textContent = window.describeGradeRule(store.schoolSystem, state.ageLevel, store.lang);
+        }
+        document.querySelectorAll('[data-newage]').forEach(b => {
+          const g = b.dataset.newage;
+          if (GRADE_META[g]) b.textContent = `${GRADE_META[g].emoji} ${gradeLabel(g)}`;
+        });
+        document.querySelectorAll('[data-lbage]').forEach(b => {
+          const g = b.dataset.lbage;
+          if (GRADE_META[g]) b.textContent = `${GRADE_META[g].emoji} ${gradeLabel(g)}`;
+        });
 
         els.modeQuestTitle.textContent = t.modes.quest.title;
         els.modeQuestDesc.textContent = t.modes.quest.desc;
@@ -2438,9 +2738,17 @@
           }
         });
 
+        const curRule = activeRule(state.ageLevel);
+        const allowMulDiv = Boolean(curRule && curRule.mul);
+        const allowPlace = Boolean(curRule && (curRule.pv !== 'none' || curRule.frac || curRule.ooo || curRule.pct));
+        if ((state.mathSub === 'muldiv' && !allowMulDiv) || (state.mathSub === 'place' && !allowPlace)) {
+          state.mathSub = 'mix';
+        }
         document.querySelectorAll('[data-mathsub]').forEach(btn => {
-          btn.textContent = t.mathSubs[btn.dataset.mathsub];
-          btn.setAttribute('aria-pressed', String(btn.dataset.mathsub === state.mathSub));
+          const sub = btn.dataset.mathsub;
+          btn.textContent = t.mathSubs[sub];
+          btn.hidden = (sub === 'muldiv' && !allowMulDiv) || (sub === 'place' && !allowPlace);
+          btn.setAttribute('aria-pressed', String(sub === state.mathSub));
         });
         els.mathSubWrap.hidden = isExam || state.subject !== 'math';
 
@@ -2590,7 +2898,7 @@
         const p = activePlayer(), t = T();
         const best = Math.max(p.bestChallenge[state.ageLevel] || 0, state.challengeScore);
         els.challengeScoreVal.textContent = String(state.challengeScore);
-        els.challengeBestLabel.textContent = `${t.bestTag(best)} (${t.ages[state.ageLevel].short})`;
+        els.challengeBestLabel.textContent = `${t.bestTag(best)} (${gradeLabel(state.ageLevel)})`;
         els.challengeTimeVal.textContent = fmtCountdown(state.timeLeft);
         els.challengeTimerFill.style.width = `${Math.max(0, Math.min(100, (state.timeLeft / state.timerMax) * 100))}%`;
         const tone = state.timeLeft <= 10 ? 'low' : state.timeLeft <= 20 ? 'warn' : '';
@@ -2807,7 +3115,7 @@
         const subjName = t.subjects[q.subject] ? t.subjects[q.subject].name : (q.subject === 'ai' ? 'Gemini AI' : 'Custom');
         const effAge = effectiveAge();
         const adaptTag = store.adaptive && state.adaptiveOffset !== 0 ? (state.adaptiveOffset > 0 ? ' 📈+' : ' 📈−') : '';
-        els.activeLevelTag.textContent = `${AGE_META[effAge].emoji} ${t.ages[effAge].short}${adaptTag} · ${SUBJ_ICONS[q.subject] || '✨'} ${subjName}`;
+        els.activeLevelTag.textContent = `${GRADE_META[effAge].emoji} ${gradeLabel(effAge)}${adaptTag} · ${SUBJ_ICONS[q.subject] || '✨'} ${subjName}`;
 
         if (q.subtitle) { els.promptSubtitle.textContent = q.subtitle; els.promptSubtitle.hidden = false; }
         else { els.promptSubtitle.hidden = true; }
@@ -2832,7 +3140,7 @@
           state.spellPicked = [];
         }
 
-        state.showHint = state.gameMode === 'quest' && effAge === 'age4_5' &&
+        state.showHint = state.gameMode === 'quest' && effAge === 'kg' &&
           q.hint && (q.hint.type === 'plusminus' || q.hint.type === 'placevalue');
 
         if (state.gameMode === 'challenge') renderChallengeHud(); else renderProgressBar();
@@ -2860,8 +3168,8 @@
           'think'
         );
 
-        // Auto-read aloud in Dictation Mode, Spelling, or for young kids (4–7y)
-        const shouldSpeak = isDictation || (store.autoRead && store.soundOn && (q.kind === 'spelling' || state.ageLevel === 'age4_5' || state.ageLevel === 'age6_7') && state.gameMode !== 'challenge');
+        // Auto-read aloud in Dictation Mode, Spelling, or for young kids (KG – Grade 2)
+        const shouldSpeak = isDictation || (store.autoRead && store.soundOn && (q.kind === 'spelling' || ['kg', 'g1', 'g2'].includes(state.ageLevel)) && state.gameMode !== 'challenge');
         if (shouldSpeak) {
           setTimeout(() => { if (state.screen === 'game' && !state.paused) speakQuestion(q); }, 180);
         }
@@ -2952,7 +3260,7 @@
           } else { state.streak = 0; }
 
           if (state.gameMode === 'challenge') {
-            const gained = AGE_META[state.ageLevel].basePts + (state.streak > 1 ? Math.min(state.streak - 1, 5) * 5 : 0);
+            const gained = GRADE_META[state.ageLevel].basePts + (state.streak > 1 ? Math.min(state.streak - 1, 5) * 5 : 0);
             state.challengeScore += gained;
             let bonusTxt = '';
             if (state.streak > 0 && state.streak % 5 === 0) {
@@ -3156,14 +3464,14 @@
 
         ctx.fillStyle = '#64748B'; ctx.font = '20px system-ui, sans-serif';
         ctx.textAlign = 'left'; ctx.fillText(`Date: ${cert.date}`, 76, 548);
-        ctx.textAlign = 'right'; ctx.fillText('Kids Brain Quest v5.0', W - 76, 548);
+        ctx.textAlign = 'right'; ctx.fillText('Kids Brain Quest v6.0', W - 76, 548);
       }
 
       // ================================================================
       // 9. SESSION LIFECYCLE, LEADERBOARD, SHOP & PARENT HUB
       // ================================================================
       function renderLeaderboardInto(container, ageKey, maxItems = 10) {
-        const activeId = activePlayer().id, t = T();
+        const activeId = activePlayer().id;
         const ranked = [...store.players].sort((a, b) => {
           const d = (b.bestChallenge[ageKey] || 0) - (a.bestChallenge[ageKey] || 0);
           return d !== 0 ? d : b.totalStars - a.totalStars;
@@ -3174,7 +3482,7 @@
           const score = pl.bestChallenge[ageKey] || 0;
           const row = document.createElement('div');
           row.className = `lb-row${idx === 0 && score > 0 ? ' top1' : ''}${pl.id === activeId ? ' me' : ''}`;
-          row.innerHTML = `<span class="lb-rank">${idx < 3 ? medals[idx] : idx + 1}</span><span style="font-size:1.24rem;" aria-hidden="true">${escapeHtml(pl.avatar)}</span><div class="player-row-meta"><div class="player-row-name">${escapeHtml(pl.name)}</div><div class="player-row-stats">⭐ ${pl.totalStars} · ${t.ages[pl.ageLevel].short}</div></div><span class="lb-score">${score} pts</span>`;
+          row.innerHTML = `<span class="lb-rank">${idx < 3 ? medals[idx] : idx + 1}</span><span style="font-size:1.24rem;" aria-hidden="true">${escapeHtml(pl.avatar)}</span><div class="player-row-meta"><div class="player-row-name">${escapeHtml(pl.name)}</div><div class="player-row-stats">⭐ ${pl.totalStars} · ${escapeHtml(gradeLabel(pl.ageLevel))}</div></div><span class="lb-score">${score} pts</span>`;
           container.appendChild(row);
         });
       }
@@ -3198,7 +3506,7 @@
           p.examHistory.unshift({ date: todayISO(), age: state.ageLevel, correct: state.examCorrect, total: totalQ, pct: examPct, grade, fields: [...state.examFields] });
           if (p.examHistory.length > 10) p.examHistory.length = 10;
           const sch = activeSchool();
-          const gradeLbl = (sch && sch.grades[state.ageLevel] && sch.grades[state.ageLevel][store.lang]) || t.ages[state.ageLevel].short;
+          const gradeLbl = gradeLabel(state.ageLevel);
           state.lastCertData = {
             name: p.name, avatar: p.avatar, grade, correct: state.examCorrect, total: totalQ, pct: examPct,
             date: todayISO(), ageLabel: `${sch.flag} ${gradeLbl}`,
@@ -3255,7 +3563,7 @@
           const s = state.challengeScore >= 220 ? 3 : state.challengeScore >= 100 ? 2 : 1;
           els.trophyStars.textContent = isNewRecord ? '🏆⚡🏆' : '⭐'.repeat(s);
           els.roundDialogTitle.textContent = `${p.name} · ${state.challengeScore} pts`;
-          els.roundDialogMsg.textContent = `${t.ages[state.ageLevel].name} · ${t.subjects[state.subject].name}`;
+          els.roundDialogMsg.textContent = `${gradeLabel(state.ageLevel)} · ${t.subjects[state.subject].name}`;
           els.sumVal1.textContent = String(state.challengeScore); els.sumLbl1.textContent = t.scoreLbl;
           els.sumVal2.textContent = String(state.roundSolvedCount); els.sumLbl2.textContent = t.solvedLbl;
           els.sumVal3.textContent = String(state.roundBestStreak); els.sumLbl3.textContent = t.bestStreakLbl;
@@ -3266,7 +3574,7 @@
           const s = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : 1;
           els.trophyStars.textContent = '⭐'.repeat(s);
           els.roundDialogTitle.textContent = t.hi(p.name);
-          els.roundDialogMsg.textContent = mode === 'ai_quiz' ? '✨ Gemini AI Custom Quiz' : mode === 'custom' ? '✍️ Parent Custom Quiz' : `${t.subjects[state.subject].name} · ${t.ages[state.ageLevel].short}`;
+          els.roundDialogMsg.textContent = mode === 'ai_quiz' ? '✨ Gemini AI Custom Quiz' : mode === 'custom' ? '✍️ Parent Custom Quiz' : `${t.subjects[state.subject].name} · ${gradeLabel(state.ageLevel)}`;
           els.sumVal1.textContent = `${state.roundFirstTry}/${totalQ}`; els.sumLbl1.textContent = t.firstTryLbl;
           els.sumVal2.textContent = `+${state.roundStars}`; els.sumLbl2.textContent = t.starsWonLbl;
           els.sumVal3.textContent = String(state.roundBestStreak); els.sumLbl3.textContent = t.bestStreakLbl;
@@ -3360,13 +3668,13 @@
       }
 
       function renderPlayerList() {
-        const curId = activePlayer().id, t = T();
+        const curId = activePlayer().id;
         els.playerList.innerHTML = '';
         store.players.forEach(pl => {
           const bestAny = Math.max(...Object.values(pl.bestChallenge));
           const row = document.createElement('div'); row.className = `player-row${pl.id === curId ? ' active' : ''}`;
           const selectBtn = document.createElement('button'); selectBtn.type = 'button'; selectBtn.className = 'player-select-btn';
-          selectBtn.innerHTML = `<span class="player-row-avatar" aria-hidden="true">${escapeHtml(pl.avatar)}</span><span class="player-row-meta"><span class="player-row-name">${escapeHtml(pl.name)}${pl.id === curId ? ' ✓' : ''}</span><span class="player-row-stats">${AGE_META[pl.ageLevel].emoji} ${t.ages[pl.ageLevel].short} · ⭐ ${pl.totalStars} · ⚡ ${bestAny}</span></span>`;
+          selectBtn.innerHTML = `<span class="player-row-avatar" aria-hidden="true">${escapeHtml(pl.avatar)}</span><span class="player-row-meta"><span class="player-row-name">${escapeHtml(pl.name)}${pl.id === curId ? ' ✓' : ''}</span><span class="player-row-stats">${GRADE_META[pl.ageLevel].emoji} ${escapeHtml(gradeLabel(pl.ageLevel))} · ⭐ ${pl.totalStars} · ⚡ ${bestAny}</span></span>`;
           selectBtn.addEventListener('click', () => {
             SFX.tap(); store.activePlayerId = pl.id; state.ageLevel = pl.ageLevel; state.streak = 0;
             persistStore(); applyLanguageAndUI(); els.playersDialog.close();
@@ -3699,7 +4007,9 @@
         els.aiTutorBox.hidden = false;
         els.aiTutorBox.textContent = t.aiLoading;
         try {
-          const reply = await window.GeminiClient.explainQuestion(state.currentQ, store.lang, effectiveAge(), store.geminiKey, store.geminiModel, activeSchool().pedagogyNote);
+          const effG = effectiveAge();
+          const pedCtx = `${activeSchool().pedagogyNote} Current grade: ${gradeLabel(effG, 'en')} (${window.describeGradeRule ? window.describeGradeRule(store.schoolSystem, effG, 'en') : ''}).`;
+          const reply = await window.GeminiClient.explainQuestion(state.currentQ, store.lang, effG, store.geminiKey, store.geminiModel, pedCtx);
           els.aiTutorBox.textContent = `✨ ${reply}`;
         } catch (err) {
           els.aiTutorBox.textContent = `⚠️ ${err.message || 'Offline or API error'}`;
@@ -3791,7 +4101,8 @@
         if (!topic) { els.geminiKeyStatus.textContent = '⚠️ Enter any topic above!'; return; }
         els.geminiKeyStatus.textContent = T().aiLoading;
         try {
-          const qs = await window.GeminiClient.generateTopicQuiz(topic, 5, store.lang, state.ageLevel, key, model, activeSchool().pedagogyNote);
+          const pedCtx = `${activeSchool().pedagogyNote} Exact grade: ${gradeLabel(state.ageLevel, 'en')} (${window.describeGradeRule ? window.describeGradeRule(store.schoolSystem, state.ageLevel, 'en') : ''}).`;
+          const qs = await window.GeminiClient.generateTopicQuiz(topic, 5, store.lang, state.ageLevel, key, model, pedCtx);
           store.geminiKey = key; store.geminiModel = model;
           // Also save generated questions to Custom Parent Bank so they work offline later!
           qs.forEach(q => store.customQuestions.unshift(q));
@@ -3810,7 +4121,7 @@
         if (!key) { els.geminiKeyStatus.textContent = '⚠️ Save your Gemini API key first!'; return; }
         const p = activePlayer(), t = T();
         const lines = ALL_SUBJECTS.map(s => `${t.subjects[s].name}: ${p.subjectSolved[s] || 0} solved / ${p.subjectAttempts[s] || 0} attempts`);
-        const summary = `Child: ${p.name}, Age tier: ${t.ages[p.ageLevel].sub}, Total stars: ${p.totalStars}, Day streak: ${p.dayStreak}\n${lines.join('\n')}`;
+        const summary = `Child: ${p.name}, School: ${activeSchool().fullName.en}, Grade: ${gradeLabel(p.ageLevel, 'en')} (${gradeAgeTag(p.ageLevel)}), Total stars: ${p.totalStars}, Day streak: ${p.dayStreak}\n${lines.join('\n')}`;
         els.geminiPlanOut.hidden = false; els.geminiPlanOut.textContent = T().aiLoading;
         try {
           const plan = await window.GeminiClient.generateParentPlan(summary, store.lang, key, model);
