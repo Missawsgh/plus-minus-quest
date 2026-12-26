@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#38BDF8" />
-  <title>Kids Brain Quest — Ages 4–12 Learning Game</title>
+  <title>Kids Brain Quest — EN / AR / FR</title>
   <style>
     :root {
       --bg-top: #E0F2FE;
@@ -24,17 +24,11 @@
       --target-size: 44px;
     }
 
-    @media (pointer: coarse) {
-      :root { --target-size: 48px; }
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    @media (pointer: coarse) { :root { --target-size: 48px; } }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html {
-      font-family: "Nunito", "Quicksand", "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Nunito", "Cairo", "Tajawal", "Quicksand", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
       background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
       min-block-size: 100dvh;
@@ -68,203 +62,220 @@
       user-select: none;
     }
 
-    button:focus-visible, input:focus-visible {
-      outline: 3px solid var(--primary);
-      outline-offset: 2px;
-    }
+    button:focus-visible, input:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 
-    .app-shell {
-      width: 100%;
-      max-width: 530px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      position: relative;
-      z-index: 1;
-    }
-
+    .app-shell { width: 100%; max-width: 540px; display: flex; flex-direction: column; gap: 0.82rem; position: relative; z-index: 1; }
     .sky-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
     .cloud { position: absolute; border-radius: 999px; background: rgba(255, 255, 255, 0.55); filter: blur(2px); }
     .cloud-1 { width: 170px; height: 58px; top: 6%; left: -30px; }
     .cloud-2 { width: 210px; height: 68px; top: 18%; right: -45px; }
     .cloud-3 { width: 150px; height: 50px; bottom: 12%; left: 10%; }
 
-    /* Header */
-    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: wrap; }
+    /* Top Header */
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; }
 
     .player-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem; background: var(--surface);
+      padding: 0.32rem 0.7rem 0.32rem 0.42rem; border-radius: 999px; border: 2px solid #BFDBFE;
+      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.08); font-weight: 900; font-size: 0.9rem;
+      color: var(--primary-dark); max-width: 185px;
+    }
+    .player-avatar-dot { width: 28px; height: 28px; border-radius: 50%; background: #EFF6FF; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .player-name-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .switch-caret { font-size: 0.65rem; color: var(--ink-muted); }
+
+    .top-actions { display: flex; align-items: center; gap: 0.34rem; flex-wrap: wrap; }
+
+    /* Language Segmented Switch (EN / ع / FR) */
+    .lang-switch {
       display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
       background: var(--surface);
-      padding: 0.34rem 0.76rem 0.34rem 0.44rem;
-      border-radius: 999px;
-      border: 2px solid #BFDBFE;
-      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.08);
-      font-weight: 900;
-      font-size: 0.92rem;
-      color: var(--primary-dark);
-      max-width: 220px;
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      padding: 2px;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.07);
     }
 
-    .player-pill:active { transform: scale(0.97); }
-    .player-avatar-dot { width: 30px; height: 30px; border-radius: 50%; background: #EFF6FF; display: inline-flex; align-items: center; justify-content: center; font-size: 1.12rem; flex-shrink: 0; }
-    .player-name-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .switch-caret { font-size: 0.68rem; color: var(--ink-muted); }
+    .lang-btn {
+      min-block-size: 36px;
+      min-inline-size: 36px;
+      padding: 0.18rem 0.44rem;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
 
-    .top-actions { display: flex; align-items: center; gap: 0.38rem; flex-wrap: wrap; }
-    .stat-pill { display: inline-flex; align-items: center; gap: 0.28rem; background: var(--surface); padding: 0.36rem 0.66rem; border-radius: 999px; box-shadow: 0 4px 12px rgba(30, 41, 59, 0.08); font-weight: 800; font-size: 0.9rem; font-variant-numeric: tabular-nums; border: 2px solid transparent; }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 0.25rem; background: var(--surface);
+      padding: 0.34rem 0.6rem; border-radius: 999px; box-shadow: 0 4px 12px rgba(30, 41, 59, 0.08);
+      font-weight: 800; font-size: 0.88rem; font-variant-numeric: tabular-nums; border: 2px solid transparent;
+    }
     .stat-pill.stars { color: #B45309; border-color: #FDE68A; background: #FFFBEB; }
     .stat-pill.streak { color: #C2410C; border-color: #FED7AA; background: #FFF7ED; }
 
-    .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 14px; background: var(--surface); border: 2px solid var(--border); box-shadow: 0 3px 0 rgba(15, 23, 42, 0.08); font-size: 1.15rem; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px;
+      min-block-size: 42px; min-inline-size: 42px; border-radius: 13px; background: var(--surface);
+      border: 2px solid var(--border); box-shadow: 0 3px 0 rgba(15, 23, 42, 0.08); font-size: 1.12rem;
+    }
     .icon-btn:active { transform: translateY(2px); }
 
-    .card { background: var(--surface); border-radius: var(--radius-xl); padding: 1.08rem; box-shadow: var(--shadow-card); border: 2px solid rgba(255, 255, 255, 0.9); }
-    .screen { display: flex; flex-direction: column; gap: 0.82rem; }
+    .card { background: var(--surface); border-radius: var(--radius-xl); padding: 1.05rem; box-shadow: var(--shadow-card); border: 2px solid rgba(255, 255, 255, 0.9); }
+    .screen { display: flex; flex-direction: column; gap: 0.8rem; }
     .screen[hidden] { display: none; }
 
     /* Hero */
-    .hero-row { display: flex; align-items: center; gap: 0.8rem; }
-    .mascot-wrap { flex-shrink: 0; width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; border-radius: 20px; background: linear-gradient(145deg, #DBEAFE, #FEF3C7); border: 2px solid #BFDBFE; }
-    .mascot-wrap.compact { width: 54px; height: 54px; border-radius: 16px; }
-    .speech-bubble { flex: 1; min-inline-size: 0; background: #F0F9FF; border: 2px solid #BAE6FD; border-radius: 18px; padding: 0.62rem 0.88rem; }
-    .hero-title { font-size: clamp(1.15rem, 1rem + 0.9vw, 1.44rem); font-weight: 900; color: var(--ink); line-height: 1.2; }
-    .hero-sub { font-size: 0.85rem; color: var(--ink-muted); margin-top: 0.18rem; line-height: 1.35; }
-    .section-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 0.48rem; }
+    .hero-row { display: flex; align-items: center; gap: 0.78rem; }
+    .mascot-wrap { flex-shrink: 0; width: 68px; height: 68px; display: flex; align-items: center; justify-content: center; border-radius: 20px; background: linear-gradient(145deg, #DBEAFE, #FEF3C7); border: 2px solid #BFDBFE; }
+    .mascot-wrap.compact { width: 52px; height: 52px; border-radius: 15px; }
+    .speech-bubble { flex: 1; min-inline-size: 0; background: #F0F9FF; border: 2px solid #BAE6FD; border-radius: 18px; padding: 0.6rem 0.85rem; }
+    .hero-title { font-size: clamp(1.12rem, 0.98rem + 0.9vw, 1.4rem); font-weight: 900; color: var(--ink); line-height: 1.25; }
+    .hero-sub { font-size: 0.84rem; color: var(--ink-muted); margin-top: 0.16rem; line-height: 1.35; }
+    .section-label { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); margin-bottom: 0.46rem; }
 
-    /* Age / Year Level Grid (4–5y, 6–7y, 8–9y, 10–12y) */
-    .age-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.48rem; }
-
-    .age-btn {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.62rem 0.7rem;
-      border-radius: 15px;
-      border: 2.5px solid var(--border);
-      background: var(--surface-soft);
-      text-align: left;
-      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
-    }
-
+    /* Age Grid */
+    .age-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.46rem; }
+    .age-btn { display: flex; align-items: center; gap: 0.52rem; padding: 0.58rem 0.68rem; border-radius: 15px; border: 2.5px solid var(--border); background: var(--surface-soft); text-align: start; }
     .age-btn:active { transform: scale(0.97); }
     .age-btn[data-age="age4_5"][aria-pressed="true"]   { background: #FEF9C3; border-color: #EAB308; }
     .age-btn[data-age="age6_7"][aria-pressed="true"]   { background: #F0FDF4; border-color: #16A34A; }
     .age-btn[data-age="age8_9"][aria-pressed="true"]   { background: #EFF6FF; border-color: #2563EB; }
     .age-btn[data-age="age10_12"][aria-pressed="true"] { background: #FAF5FF; border-color: #7C3AED; }
-
-    .age-ico { font-size: 1.35rem; flex-shrink: 0; }
+    .age-ico { font-size: 1.32rem; flex-shrink: 0; }
     .age-name { font-weight: 900; font-size: 0.88rem; color: var(--ink); display: block; line-height: 1.15; }
-    .age-years { font-size: 0.74rem; font-weight: 800; color: var(--ink-muted); display: block; margin-top: 0.08rem; }
+    .age-years { font-size: 0.73rem; font-weight: 800; color: var(--ink-muted); display: block; margin-top: 0.08rem; }
 
-    /* Mode Selector */
-    .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
-    .mode-card-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 0.16rem; padding: 0.76rem; border-radius: var(--radius-lg); border: 3px solid var(--border); background: var(--surface-soft); text-align: left; }
+    /* 3-Mode Grid */
+    .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.46rem; }
+    .mode-card-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 0.14rem; padding: 0.68rem 0.6rem; border-radius: 16px; border: 2.5px solid var(--border); background: var(--surface-soft); text-align: start; }
     .mode-card-btn:active { transform: scale(0.98); }
-    .mode-card-btn[data-gamemode="quest"][aria-pressed="true"] { background: #F0FDF4; border-color: #16A34A; box-shadow: 0 5px 12px rgba(22, 163, 74, 0.14); }
-    .mode-card-btn[data-gamemode="challenge"][aria-pressed="true"] { background: #FFF7ED; border-color: #F97316; box-shadow: 0 5px 12px rgba(249, 115, 22, 0.16); }
-    .mode-icon-row { width: 100%; display: flex; align-items: center; justify-content: space-between; font-size: 1.25rem; }
-    .mode-best-tag { font-size: 0.72rem; font-weight: 900; padding: 0.15rem 0.45rem; border-radius: 999px; background: #FFEDD5; color: #C2410C; font-variant-numeric: tabular-nums; }
-    .mode-title { font-weight: 900; font-size: 0.94rem; color: var(--ink); margin-top: 0.1rem; }
-    .mode-desc { font-size: 0.76rem; color: var(--ink-muted); line-height: 1.25; }
+    .mode-card-btn[data-gamemode="quest"][aria-pressed="true"]     { background: #F0FDF4; border-color: #16A34A; }
+    .mode-card-btn[data-gamemode="challenge"][aria-pressed="true"] { background: #FFF7ED; border-color: #F97316; }
+    .mode-card-btn[data-gamemode="exam"][aria-pressed="true"]      { background: #FAF5FF; border-color: #7C3AED; }
+    .mode-icon-row { width: 100%; display: flex; align-items: center; justify-content: space-between; font-size: 1.22rem; gap: 0.2rem; }
+    .mode-best-tag { font-size: 0.67rem; font-weight: 900; padding: 0.12rem 0.38rem; border-radius: 999px; background: #FFEDD5; color: #C2410C; font-variant-numeric: tabular-nums; }
+    .mode-title { font-weight: 900; font-size: 0.86rem; color: var(--ink); margin-top: 0.1rem; line-height: 1.15; }
+    .mode-desc { font-size: 0.71rem; color: var(--ink-muted); line-height: 1.22; }
 
-    /* Subjects Grid */
-    .topics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+    /* Editable Question Count / Timer Bar */
+    .settings-bar {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1.5px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
 
-    .topic-btn {
+    .setting-row {
       display: flex;
       align-items: center;
-      gap: 0.52rem;
-      padding: 0.62rem 0.68rem;
-      border-radius: 15px;
-      border: 2.5px solid var(--border);
-      background: var(--surface-soft);
-      text-align: left;
-    }
-
-    .topic-btn:active { transform: scale(0.97); }
-    .topic-btn.span-2 { grid-column: 1 / -1; }
-    .topic-btn[aria-pressed="true"] { background: #EFF6FF; border-color: var(--primary); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.14); }
-    .topic-btn[data-subject="all"][aria-pressed="true"] { background: linear-gradient(135deg, #FEF3C7, #FCE7F3); border-color: #EC4899; }
-
-    .topic-ico { width: 35px; height: 35px; border-radius: 10px; background: #FFFFFF; border: 1.5px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
-    .topic-meta { flex: 1; min-inline-size: 0; }
-    .topic-name { font-weight: 900; font-size: 0.87rem; color: var(--ink); display: block; line-height: 1.18; }
-    .topic-ex { font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); display: block; margin-top: 0.06rem; }
-
-    /* Math Sub-topic chips */
-    .sub-wrap {
-      margin-top: 0.6rem;
-      padding-top: 0.6rem;
-      border-top: 1.5px dashed var(--border);
-    }
-    .sub-wrap[hidden] { display: none; }
-
-    .sub-chips {
-      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
       flex-wrap: wrap;
-      gap: 0.38rem;
     }
 
-    .mini-chip {
-      padding: 0.38rem 0.66rem;
-      min-block-size: 38px;
+    .setting-row[hidden] { display: none; }
+    .setting-lbl { font-size: 0.8rem; font-weight: 900; color: var(--ink); white-space: nowrap; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.34rem; }
+
+    .opt-pill {
+      min-block-size: 36px;
+      min-inline-size: 42px;
+      padding: 0.28rem 0.62rem;
       border-radius: 999px;
       border: 2px solid var(--border);
       background: var(--surface-soft);
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--ink);
+      font-variant-numeric: tabular-nums;
     }
 
-    .mini-chip[aria-pressed="true"] {
-      background: #FEF3C7;
-      border-color: #F59E0B;
-      color: #92400E;
+    .opt-pill[aria-pressed="true"] {
+      background: #DBEAFE;
+      border-color: var(--primary);
+      color: var(--primary-dark);
     }
+
+    /* Subjects & Exam Fields Grid */
+    .sec-head-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.46rem; }
+    .sec-head-row .section-label { margin-bottom: 0; }
+    .select-all-btn { min-block-size: 32px; padding: 0.18rem 0.6rem; border-radius: 999px; background: #EDE9FE; color: #5B21B6; font-weight: 800; font-size: 0.74rem; }
+    .select-all-btn[hidden] { display: none; }
+
+    .topics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.48rem; }
+
+    .topic-btn {
+      display: flex; align-items: center; gap: 0.48rem; padding: 0.58rem 0.64rem; border-radius: 15px;
+      border: 2.5px solid var(--border); background: var(--surface-soft); text-align: start; position: relative;
+    }
+    .topic-btn:active { transform: scale(0.97); }
+    .topic-btn.span-2 { grid-column: 1 / -1; }
+    .topic-btn[hidden] { display: none; }
+    .topic-btn[aria-pressed="true"] { background: #EFF6FF; border-color: var(--primary); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.14); }
+    .topic-btn.exam-checked { background: #FAF5FF; border-color: #7C3AED; box-shadow: 0 4px 10px rgba(124, 58, 237, 0.14); }
+    .topic-btn[data-subject="all"][aria-pressed="true"] { background: linear-gradient(135deg, #FEF3C7, #FCE7F3); border-color: #EC4899; }
+
+    .topic-ico { width: 34px; height: 34px; border-radius: 10px; background: #FFFFFF; border: 1.5px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 1.12rem; flex-shrink: 0; }
+    .topic-meta { flex: 1; min-inline-size: 0; }
+    .topic-name { font-weight: 900; font-size: 0.85rem; color: var(--ink); display: block; line-height: 1.18; }
+    .topic-ex { font-size: 0.71rem; font-weight: 700; color: var(--ink-muted); display: block; margin-top: 0.05rem; }
+
+    .exam-check-badge {
+      width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD5E1; background: #FFFFFF;
+      display: none; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 900; flex-shrink: 0; color: #FFFFFF;
+    }
+    .exam-mode-active .exam-check-badge { display: inline-flex; }
+    .topic-btn.exam-checked .exam-check-badge { background: #7C3AED; border-color: #7C3AED; }
+
+    .sub-wrap { margin-top: 0.58rem; padding-top: 0.58rem; border-top: 1.5px dashed var(--border); }
+    .sub-wrap[hidden] { display: none; }
+    .sub-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .mini-chip { padding: 0.34rem 0.62rem; min-block-size: 36px; border-radius: 999px; border: 2px solid var(--border); background: var(--surface-soft); font-weight: 800; font-size: 0.76rem; color: var(--ink); }
+    .mini-chip[aria-pressed="true"] { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+
+    .warn-inline { font-size: 0.8rem; font-weight: 800; color: #DC2626; margin-top: 0.4rem; }
+    .warn-inline[hidden] { display: none; }
 
     /* Primary CTA */
     .primary-cta {
-      width: 100%;
-      padding: 0.94rem 1.2rem;
-      border-radius: 20px;
-      background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%);
-      color: #FFFFFF;
-      font-weight: 900;
-      font-size: 1.12rem;
-      box-shadow: 0 6px 0 #15803D, 0 12px 24px rgba(22, 163, 74, 0.26);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
+      width: 100%; padding: 0.92rem 1.15rem; border-radius: 20px;
+      background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%); color: #FFFFFF;
+      font-weight: 900; font-size: 1.08rem; box-shadow: 0 6px 0 #15803D, 0 12px 24px rgba(22, 163, 74, 0.26);
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.48rem;
     }
-
     .primary-cta.challenge-cta { background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%); box-shadow: 0 6px 0 #C2410C, 0 12px 24px rgba(234, 88, 12, 0.28); }
+    .primary-cta.exam-cta { background: linear-gradient(180deg, #8B5CF6 0%, #6D28D9 100%); box-shadow: 0 6px 0 #5B21B6, 0 12px 24px rgba(109, 40, 217, 0.28); }
     .primary-cta:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(15, 23, 42, 0.24); }
-    .secondary-cta { width: 100%; padding: 0.8rem 1rem; border-radius: 16px; background: #EFF6FF; color: #1D4ED8; border: 2px solid #BFDBFE; font-weight: 800; font-size: 0.94rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; }
+    .secondary-cta { width: 100%; padding: 0.78rem 1rem; border-radius: 16px; background: #EFF6FF; color: #1D4ED8; border: 2px solid #BFDBFE; font-weight: 800; font-size: 0.94rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; }
 
     /* Gameplay Screen */
     .game-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
-    .back-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.82rem; border-radius: 14px; background: var(--surface); border: 2px solid var(--border); font-weight: 800; font-size: 0.88rem; color: var(--ink); }
-    .mode-switch-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.78rem; border-radius: 14px; background: #F5F3FF; border: 2px solid #DDD6FE; color: #5B21B6; font-weight: 800; font-size: 0.83rem; }
+    .back-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; border-radius: 14px; background: var(--surface); border: 2px solid var(--border); font-weight: 800; font-size: 0.86rem; color: var(--ink); }
+    .mode-switch-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.76rem; border-radius: 14px; background: #F5F3FF; border: 2px solid #DDD6FE; color: #5B21B6; font-weight: 800; font-size: 0.82rem; }
     .mode-switch-btn[hidden] { display: none; }
 
-    /* Quest & Challenge HUD */
+    /* Progress & HUDs */
     .quest-progress { display: flex; flex-direction: column; gap: 0.42rem; }
     .quest-progress[hidden] { display: none; }
-    .progress-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-    .star-track { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.26rem; }
-    .star-slot { height: 13px; border-radius: 999px; background: #E2E8F0; }
-    .star-slot.done { background: linear-gradient(90deg, #FBBF24, #F59E0B); }
-    .star-slot.current { background: #38BDF8; }
+    .progress-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; gap: 0.5rem; }
+    .progress-bar-track { width: 100%; height: 12px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #FBBF24, #F59E0B); transition: width 0.25s ease; }
+    .progress-bar-fill.exam-bar { background: linear-gradient(90deg, #8B5CF6, #6D28D9); }
 
     .challenge-hud { display: flex; flex-direction: column; gap: 0.5rem; }
     .challenge-hud[hidden] { display: none; }
     .challenge-hud-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
-    .hud-score { display: inline-flex; align-items: center; gap: 0.32rem; font-size: 1.22rem; font-weight: 900; color: #EA580C; font-variant-numeric: tabular-nums; }
-    .hud-best { font-size: 0.8rem; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-    .hud-timer-pill { display: inline-flex; align-items: center; gap: 0.28rem; padding: 0.28rem 0.7rem; border-radius: 999px; background: #DCFCE7; color: #15803D; font-weight: 900; font-size: 0.98rem; font-variant-numeric: tabular-nums; border: 2px solid #86EFAC; }
+    .hud-score { display: inline-flex; align-items: center; gap: 0.32rem; font-size: 1.2rem; font-weight: 900; color: #EA580C; font-variant-numeric: tabular-nums; }
+    .hud-best { font-size: 0.79rem; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .hud-timer-pill { display: inline-flex; align-items: center; gap: 0.28rem; padding: 0.26rem 0.68rem; border-radius: 999px; background: #DCFCE7; color: #15803D; font-weight: 900; font-size: 0.96rem; font-variant-numeric: tabular-nums; border: 2px solid #86EFAC; }
     .hud-timer-pill.warn { background: #FEF3C7; color: #B45309; border-color: #FCD34D; }
     .hud-timer-pill.low { background: #FEE2E2; color: #B91C1C; border-color: #FCA5A5; }
     .timer-track { width: 100%; height: 11px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
@@ -272,34 +283,23 @@
     .timer-fill.warn { background: linear-gradient(90deg, #FBBF24, #F59E0B); }
     .timer-fill.low { background: linear-gradient(90deg, #F87171, #DC2626); }
 
-    .points-toast { position: absolute; top: 0.6rem; right: 0.8rem; font-size: 0.86rem; font-weight: 900; color: #15803D; background: #DCFCE7; border: 2px solid #86EFAC; border-radius: 999px; padding: 0.16rem 0.56rem; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.25s ease; }
+    .points-toast { position: absolute; top: 0.6rem; inset-inline-end: 0.8rem; font-size: 0.85rem; font-weight: 900; color: #15803D; background: #DCFCE7; border: 2px solid #86EFAC; border-radius: 999px; padding: 0.15rem 0.55rem; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.25s ease; }
     .points-toast.show { opacity: 1; transform: translateY(-4px); }
 
-    /* Question Stage Card */
-    .equation-card { text-align: center; padding: 1rem 0.95rem; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; position: relative; overflow: hidden; }
+    /* Question Stage */
+    .equation-card { text-align: center; padding: 1rem 0.92rem; display: flex; flex-direction: column; align-items: center; gap: 0.64rem; position: relative; overflow: hidden; }
     .equation-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: wrap; }
-    .level-tag { font-size: 0.76rem; font-weight: 800; padding: 0.25rem 0.6rem; border-radius: 999px; background: #E0F2FE; color: #0369A1; }
-    .hint-toggle-btn { font-size: 0.76rem; font-weight: 800; padding: 0.25rem 0.64rem; min-block-size: 36px; border-radius: 999px; background: #FEF3C7; color: #92400E; border: 2px solid #FDE68A; }
-    .prompt-subtitle { font-size: 0.88rem; font-weight: 800; color: var(--primary-dark); background: #EFF6FF; padding: 0.2rem 0.7rem; border-radius: 999px; }
+    .level-tag { font-size: 0.75rem; font-weight: 800; padding: 0.24rem 0.58rem; border-radius: 999px; background: #E0F2FE; color: #0369A1; }
+    .hint-toggle-btn { font-size: 0.75rem; font-weight: 800; padding: 0.24rem 0.62rem; min-block-size: 36px; border-radius: 999px; background: #FEF3C7; color: #92400E; border: 2px solid #FDE68A; }
+    .hint-toggle-btn[hidden] { display: none; }
+    .prompt-subtitle { font-size: 0.86rem; font-weight: 800; color: var(--primary-dark); background: #EFF6FF; padding: 0.2rem 0.68rem; border-radius: 999px; }
     .prompt-subtitle[hidden] { display: none; }
 
-    .equation-stage {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      padding: 0.3rem 0.2rem;
-      font-size: clamp(1.85rem, 1.35rem + 3.4vw, 2.85rem);
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.2;
-      width: 100%;
-    }
+    .equation-stage { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.42rem; padding: 0.3rem 0.18rem; font-size: clamp(1.85rem, 1.35rem + 3.4vw, 2.8rem); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.2; width: 100%; }
+    .equation-stage.compact-text { font-size: clamp(1.38rem, 1.05rem + 2.1vw, 1.98rem); }
+    .equation-stage.quiz-text { font-size: clamp(1.14rem, 0.98rem + 1.15vw, 1.44rem); font-weight: 900; line-height: 1.38; padding: 0.32rem 0.25rem; }
 
-    .equation-stage.compact-text { font-size: clamp(1.4rem, 1.05rem + 2.2vw, 2rem); }
-    .equation-stage.quiz-text { font-size: clamp(1.16rem, 1rem + 1.2vw, 1.48rem); font-weight: 900; line-height: 1.32; padding: 0.35rem 0.3rem; }
-
+    .ltr-math { direction: ltr; unicode-bidi: isolate; display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.42rem; }
     .eq-op { display: inline-flex; align-items: center; justify-content: center; width: 1.18em; height: 1.18em; border-radius: 50%; font-size: 0.82em; color: #FFFFFF; }
     .eq-op.plus { background: #16A34A; }
     .eq-op.minus { background: #EC4899; }
@@ -318,47 +318,16 @@
     .answer-box.correct { border-style: solid; border-color: #16A34A; background: #DCFCE7; color: #15803D; }
     .answer-box.wrong { border-style: solid; border-color: #EF4444; background: #FEE2E2; color: #B91C1C; }
 
-    /* Visual Clock & Money Chips */
     .clock-stage { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
-    .coin-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 0.2rem; }
-    .coin-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      font-size: 0.88rem;
-      font-weight: 900;
-      border: 3px solid #D97706;
-      background: linear-gradient(145deg, #FEF08A, #F59E0B);
-      color: #78350F;
-      box-shadow: 0 3px 6px rgba(180, 83, 9, 0.22);
-    }
-    .coin-chip.silver {
-      border-color: #64748B;
-      background: linear-gradient(145deg, #F1F5F9, #CBD5E1);
-      color: #1E293B;
-    }
-    .bill-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.35rem 0.72rem;
-      border-radius: 10px;
-      font-size: 0.98rem;
-      font-weight: 900;
-      border: 2.5px solid #15803D;
-      background: linear-gradient(145deg, #DCFCE7, #86EFAC);
-      color: #14532D;
-    }
+    .coin-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 0.2rem; direction: ltr; }
+    .coin-chip { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; font-size: 0.86rem; font-weight: 900; border: 3px solid #D97706; background: linear-gradient(145deg, #FEF08A, #F59E0B); color: #78350F; }
+    .bill-chip { display: inline-flex; align-items: center; justify-content: center; padding: 0.34rem 0.68rem; border-radius: 10px; font-size: 0.95rem; font-weight: 900; border: 2.5px solid #15803D; background: linear-gradient(145deg, #DCFCE7, #86EFAC); color: #14532D; direction: ltr; }
 
-    /* Visual Helpers */
-    .visual-helper { width: 100%; background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 15px; padding: 0.62rem; display: flex; flex-direction: column; gap: 0.42rem; }
+    .visual-helper { width: 100%; background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 15px; padding: 0.6rem; display: flex; flex-direction: column; gap: 0.4rem; }
     .visual-helper[hidden] { display: none; }
     .helper-caption { font-size: 0.8rem; font-weight: 800; color: var(--ink-muted); }
-    .dot-groups { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.42rem; }
-    .dot-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.26rem; max-width: 180px; padding: 0.32rem 0.42rem; border-radius: 11px; background: #FFFFFF; border: 1.5px solid #E2E8F0; }
+    .dot-groups { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.4rem; direction: ltr; }
+    .dot-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; max-width: 180px; padding: 0.3rem 0.4rem; border-radius: 11px; background: #FFFFFF; border: 1.5px solid #E2E8F0; }
     .count-dot { width: 19px; height: 19px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 900; color: #FFFFFF; }
     .count-dot.a { background: #F97316; }
     .count-dot.b { background: #0EA5E9; }
@@ -368,41 +337,25 @@
     .ten-rod { width: 23px; height: 50px; border-radius: 7px; background: linear-gradient(180deg, #3B82F6, #2563EB); border: 2px solid #1D4ED8; color: #FFFFFF; font-size: 0.7rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
     .one-cube { width: 21px; height: 21px; border-radius: 6px; background: linear-gradient(180deg, #FB923C, #EA580C); border: 2px solid #C2410C; color: #FFFFFF; font-size: 0.68rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
 
-    .feedback-row { width: 100%; display: flex; align-items: center; gap: 0.6rem; background: #F8FAFC; border-radius: 15px; padding: 0.48rem 0.72rem; border: 2px solid #E2E8F0; min-block-size: 60px; text-align: left; }
+    .feedback-row { width: 100%; display: flex; align-items: center; gap: 0.6rem; background: #F8FAFC; border-radius: 15px; padding: 0.46rem 0.7rem; border: 2px solid #E2E8F0; min-block-size: 58px; text-align: start; }
     .feedback-row.good { background: #F0FDF4; border-color: #86EFAC; }
     .feedback-row.try-again { background: #FFFBEB; border-color: #FCD34D; }
-    .feedback-text { font-size: 0.9rem; font-weight: 800; color: var(--ink); line-height: 1.3; }
+    .feedback-text { font-size: 0.88rem; font-weight: 800; color: var(--ink); line-height: 1.32; }
 
     /* Answer Choices */
-    .choices-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+    .choices-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.64rem; }
     .choices-grid[hidden] { display: none; }
-    .compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    .compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; direction: ltr; }
     .compare-grid[hidden] { display: none; }
 
     .choice-btn {
-      padding: 0.85rem 0.65rem;
-      border-radius: 20px;
-      font-size: clamp(1.38rem, 1.15rem + 1.3vw, 1.85rem);
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      color: #FFFFFF;
-      min-block-size: 70px;
-      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.22);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.08rem;
-      text-align: center;
-      line-height: 1.2;
+      padding: 0.82rem 0.62rem; border-radius: 20px; font-size: clamp(1.36rem, 1.12rem + 1.3vw, 1.82rem);
+      font-weight: 900; font-variant-numeric: tabular-nums; color: #FFFFFF; min-block-size: 68px;
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.22); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0.08rem; text-align: center; line-height: 1.24;
       transition: transform 0.12s ease, opacity 0.2s ease;
     }
-
-    .choice-btn.text-opt {
-      font-size: clamp(0.94rem, 0.86rem + 0.85vw, 1.16rem);
-      padding: 0.8rem 0.6rem;
-    }
-
+    .choice-btn.text-opt { font-size: clamp(0.92rem, 0.84rem + 0.85vw, 1.14rem); padding: 0.78rem 0.58rem; }
     .choice-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 rgba(15, 23, 42, 0.22); }
     .choice-btn.c0 { background: linear-gradient(180deg, #38BDF8, #0284C7); }
     .choice-btn.c1 { background: linear-gradient(180deg, #A78BFA, #7C3AED); }
@@ -410,70 +363,82 @@
     .choice-btn.c3 { background: linear-gradient(180deg, #F472B6, #DB2777); }
     .choice-btn.is-correct { background: linear-gradient(180deg, #4ADE80, #16A34A); }
     .choice-btn.is-wrong { opacity: 0.42; transform: scale(0.95); }
-    .choice-sub { font-size: 0.75rem; font-weight: 800; opacity: 0.92; }
+    .choice-btn.is-recorded { background: linear-gradient(180deg, #8B5CF6, #6D28D9); }
+    .choice-sub { font-size: 0.74rem; font-weight: 800; opacity: 0.92; }
 
-    .numpad-wrap { display: flex; flex-direction: column; gap: 0.52rem; }
+    .numpad-wrap { display: flex; flex-direction: column; gap: 0.5rem; direction: ltr; }
     .numpad-wrap[hidden] { display: none; }
     .numpad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.48rem; }
     .num-key { min-block-size: 54px; border-radius: 15px; background: var(--surface); border: 2px solid #CBD5E1; box-shadow: 0 4px 0 #CBD5E1; font-size: 1.38rem; font-weight: 900; color: var(--ink); }
-    .num-key:active { transform: translateY(3px); box-shadow: 0 1px 0 #CBD5E1; }
-    .num-key.action-clear { background: #FFF1F2; border-color: #FECDD3; box-shadow: 0 4px 0 #FDA4AF; color: #BE123C; font-size: 0.98rem; }
+    .num-key.action-clear { background: #FFF1F2; border-color: #FECDD3; box-shadow: 0 4px 0 #FDA4AF; color: #BE123C; font-size: 0.96rem; }
     .num-key.action-back { background: #FEF3C7; border-color: #FDE68A; box-shadow: 0 4px 0 #FCD34D; color: #92400E; font-size: 1.2rem; }
-    .submit-pad-btn { width: 100%; min-block-size: 52px; border-radius: 17px; background: linear-gradient(180deg, #22C55E, #16A34A); color: #FFFFFF; font-size: 1.12rem; font-weight: 900; box-shadow: 0 5px 0 #15803D; }
+    .submit-pad-btn { width: 100%; min-block-size: 52px; border-radius: 17px; background: linear-gradient(180deg, #22C55E, #16A34A); color: #FFFFFF; font-size: 1.1rem; font-weight: 900; box-shadow: 0 5px 0 #15803D; }
+
+    /* Exam Report Card Sections */
+    .report-section { display: flex; flex-direction: column; gap: 0.45rem; text-align: start; }
+    .report-section[hidden] { display: none; }
+    .report-heading { font-size: 0.8rem; font-weight: 900; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .subj-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.45rem 0.68rem; border-radius: 12px; background: #F8FAFC; border: 1.5px solid var(--border); font-size: 0.84rem; font-weight: 800; }
+    .mistake-card { padding: 0.55rem 0.72rem; border-radius: 12px; background: #FFF1F2; border: 1.5px solid #FECDD3; font-size: 0.8rem; display: flex; flex-direction: column; gap: 0.22rem; }
+    .mistake-q { font-weight: 900; color: var(--ink); }
+    .mistake-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; font-weight: 800; }
+    .mistake-wrong { color: #BE123C; }
+    .mistake-right { color: #15803D; }
+    .grade-badge { display: inline-flex; align-items: center; justify-content: center; width: 70px; height: 70px; margin: 0 auto; border-radius: 22px; background: linear-gradient(145deg, #EDE9FE, #DBEAFE); border: 3px solid #7C3AED; font-size: 2rem; font-weight: 900; color: #5B21B6; }
 
     /* Native Dialogs (per Modern Web Guidance) */
-    dialog { border: none; border-radius: 26px; padding: 0; width: min(92vw, 440px); max-height: 88dvh; background: var(--surface); color: var(--ink); box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28); overflow: auto; }
+    dialog { border: none; border-radius: 26px; padding: 0; width: min(92vw, 450px); max-height: 88dvh; background: var(--surface); color: var(--ink); box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28); overflow: auto; }
     dialog:modal { overscroll-behavior: contain; }
     dialog::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); overflow: hidden; overscroll-behavior: contain; }
 
-    .dialog-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.9rem; text-align: center; }
-    .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; text-align: left; }
-    .dialog-title { font-size: 1.2rem; font-weight: 900; }
-    .trophy-stars { font-size: 2.3rem; letter-spacing: 0.14rem; line-height: 1.1; }
-    .summary-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.48rem; }
-    .mini-stat { background: #F8FAFC; border: 2px solid var(--border); border-radius: 15px; padding: 0.58rem 0.38rem; }
-    .mini-stat-val { font-size: 1.24rem; font-weight: 900; color: var(--primary-dark); font-variant-numeric: tabular-nums; }
-    .mini-stat-lbl { font-size: 0.73rem; font-weight: 800; color: var(--ink-muted); margin-top: 0.1rem; }
+    .dialog-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.88rem; text-align: center; }
+    .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; text-align: start; }
+    .dialog-title { font-size: 1.18rem; font-weight: 900; }
+    .trophy-stars { font-size: 2.2rem; letter-spacing: 0.14rem; line-height: 1.1; }
+    .summary-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.46rem; }
+    .mini-stat { background: #F8FAFC; border: 2px solid var(--border); border-radius: 15px; padding: 0.55rem 0.35rem; }
+    .mini-stat-val { font-size: 1.22rem; font-weight: 900; color: var(--primary-dark); font-variant-numeric: tabular-nums; }
+    .mini-stat-lbl { font-size: 0.72rem; font-weight: 800; color: var(--ink-muted); margin-top: 0.1rem; }
 
-    .dialog-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.42rem; background: #F1F5F9; padding: 0.28rem; border-radius: 13px; }
-    .tab-btn { padding: 0.48rem 0.6rem; border-radius: 10px; font-weight: 800; font-size: 0.86rem; color: var(--ink-muted); min-block-size: 38px; }
+    .dialog-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; background: #F1F5F9; padding: 0.28rem; border-radius: 13px; }
+    .tab-btn { padding: 0.46rem 0.6rem; border-radius: 10px; font-weight: 800; font-size: 0.85rem; color: var(--ink-muted); min-block-size: 38px; }
     .tab-btn[aria-selected="true"] { background: #FFFFFF; color: var(--primary-dark); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.10); }
 
-    .player-list, .leaderboard-list { display: flex; flex-direction: column; gap: 0.48rem; text-align: left; }
-    .player-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.62rem 0.72rem; border-radius: 15px; border: 2.5px solid var(--border); background: #F8FAFC; }
+    .player-list, .leaderboard-list { display: flex; flex-direction: column; gap: 0.46rem; text-align: start; }
+    .player-row { display: flex; align-items: center; gap: 0.58rem; padding: 0.6rem 0.7rem; border-radius: 15px; border: 2.5px solid var(--border); background: #F8FAFC; }
     .player-row.active { background: #EFF6FF; border-color: var(--primary); }
-    .player-select-btn { flex: 1; min-inline-size: 0; display: flex; align-items: center; gap: 0.6rem; text-align: left; padding: 0; }
-    .player-row-avatar { width: 40px; height: 40px; border-radius: 13px; background: #FFFFFF; border: 2px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .player-select-btn { flex: 1; min-inline-size: 0; display: flex; align-items: center; gap: 0.58rem; text-align: start; padding: 0; }
+    .player-row-avatar { width: 40px; height: 40px; border-radius: 13px; background: #FFFFFF; border: 2px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 1.38rem; flex-shrink: 0; }
     .player-row-meta { flex: 1; min-inline-size: 0; }
     .player-row-name { font-weight: 900; font-size: 0.94rem; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .player-row-stats { font-size: 0.75rem; font-weight: 700; color: var(--ink-muted); margin-top: 0.08rem; }
+    .player-row-stats { font-size: 0.74rem; font-weight: 700; color: var(--ink-muted); margin-top: 0.08rem; }
     .small-del-btn { width: 38px; height: 38px; min-block-size: 38px; min-inline-size: 38px; border-radius: 11px; background: #FFF1F2; color: #BE123C; border: 1.5px solid #FECDD3; font-size: 0.92rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-    .add-player-box { background: #F8FAFC; border: 2px solid var(--border); border-radius: 17px; padding: 0.82rem; display: flex; flex-direction: column; gap: 0.62rem; text-align: left; }
-    .field-label { font-size: 0.78rem; font-weight: 800; color: var(--ink-muted); display: block; margin-bottom: 0.28rem; }
-    .name-input { width: 100%; padding: 0.64rem 0.8rem; border-radius: 12px; border: 2px solid #CBD5E1; background: #FFFFFF; font: inherit; font-weight: 800; font-size: 0.98rem; color: var(--ink); min-block-size: 44px; }
-    .avatar-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.42rem; }
-    .avatar-opt { min-block-size: 44px; border-radius: 12px; border: 2.5px solid var(--border); background: #FFFFFF; font-size: 1.4rem; display: inline-flex; align-items: center; justify-content: center; }
+    .add-player-box { background: #F8FAFC; border: 2px solid var(--border); border-radius: 17px; padding: 0.8rem; display: flex; flex-direction: column; gap: 0.6rem; text-align: start; }
+    .field-label { font-size: 0.78rem; font-weight: 800; color: var(--ink-muted); display: block; margin-bottom: 0.26rem; }
+    .name-input { width: 100%; padding: 0.62rem 0.8rem; border-radius: 12px; border: 2px solid #CBD5E1; background: #FFFFFF; font: inherit; font-weight: 800; font-size: 0.96rem; color: var(--ink); min-block-size: 44px; }
+    .avatar-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+    .avatar-opt { min-block-size: 44px; border-radius: 12px; border: 2.5px solid var(--border); background: #FFFFFF; font-size: 1.38rem; display: inline-flex; align-items: center; justify-content: center; }
     .avatar-opt[aria-pressed="true"] { background: #FEF3C7; border-color: #F59E0B; }
 
-    .lb-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.58rem 0.75rem; border-radius: 14px; background: #F8FAFC; border: 2px solid var(--border); }
+    .lb-row { display: flex; align-items: center; gap: 0.58rem; padding: 0.56rem 0.72rem; border-radius: 14px; background: #F8FAFC; border: 2px solid var(--border); }
     .lb-row.top1 { background: #FFFBEB; border-color: #FCD34D; }
     .lb-row.me { border-color: #38BDF8; }
-    .lb-rank { width: 26px; text-align: center; font-weight: 900; font-size: 1rem; flex-shrink: 0; }
-    .lb-score { font-weight: 900; font-size: 1rem; color: #EA580C; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .lb-filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; }
-    .lb-filter-btn { padding: 0.32rem 0.25rem; min-block-size: 36px; border-radius: 10px; border: 2px solid var(--border); background: #F8FAFC; font-weight: 800; font-size: 0.74rem; color: var(--ink-muted); }
+    .lb-rank { width: 26px; text-align: center; font-weight: 900; font-size: 0.98rem; flex-shrink: 0; }
+    .lb-score { font-weight: 900; font-size: 0.98rem; color: #EA580C; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .lb-filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.34rem; }
+    .lb-filter-btn { padding: 0.32rem 0.22rem; min-block-size: 36px; border-radius: 10px; border: 2px solid var(--border); background: #F8FAFC; font-weight: 800; font-size: 0.72rem; color: var(--ink-muted); }
     .lb-filter-btn[aria-pressed="true"] { background: #EFF6FF; border-color: var(--primary); color: var(--primary-dark); }
 
-    .stickers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.54rem; text-align: left; }
-    .sticker-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.58rem; border-radius: 14px; border: 2px solid var(--border); background: #F8FAFC; }
+    .stickers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.52rem; text-align: start; }
+    .sticker-item { display: flex; align-items: center; gap: 0.48rem; padding: 0.56rem; border-radius: 14px; border: 2px solid var(--border); background: #F8FAFC; }
     .sticker-item.unlocked { background: #FFFBEB; border-color: #FCD34D; }
     .sticker-item.locked { opacity: 0.58; filter: grayscale(0.8); }
-    .sticker-emoji { font-size: 1.52rem; line-height: 1; flex-shrink: 0; }
-    .sticker-name { font-size: 0.8rem; font-weight: 900; color: var(--ink); }
-    .sticker-goal { font-size: 0.71rem; color: var(--ink-muted); margin-top: 0.06rem; }
+    .sticker-emoji { font-size: 1.48rem; line-height: 1; flex-shrink: 0; }
+    .sticker-name { font-size: 0.79rem; font-weight: 900; color: var(--ink); }
+    .sticker-goal { font-size: 0.7rem; color: var(--ink-muted); margin-top: 0.05rem; }
 
-    .new-badge-banner { background: linear-gradient(135deg, #FEF3C7, #FDE68A); border: 2px solid #F59E0B; border-radius: 15px; padding: 0.58rem 0.8rem; font-weight: 800; font-size: 0.88rem; color: #92400E; }
+    .new-badge-banner { background: linear-gradient(135deg, #FEF3C7, #FDE68A); border: 2px solid #F59E0B; border-radius: 15px; padding: 0.56rem 0.78rem; font-weight: 800; font-size: 0.86rem; color: #92400E; }
     .new-badge-banner[hidden] { display: none; }
     .dialog-actions { display: flex; flex-direction: column; gap: 0.48rem; }
     .danger-link { font-size: 0.82rem; font-weight: 800; color: #DC2626; padding: 0.42rem; border-radius: 10px; }
@@ -492,9 +457,10 @@
       .confetti-piece { animation: confettiFall 1.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
     }
 
-    @media (max-width: 350px) {
-      .card { padding: 0.9rem; }
-      .topics-grid, .stickers-grid, .mode-grid, .age-grid { grid-template-columns: 1fr; }
+    @media (max-width: 360px) {
+      .card { padding: 0.88rem; }
+      .mode-grid { grid-template-columns: 1fr; }
+      .topics-grid, .stickers-grid, .age-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -516,20 +482,15 @@
       </button>
 
       <div class="top-actions">
-        <div class="stat-pill stars" title="Total Stars">
-          <span aria-hidden="true">⭐</span>
-          <span id="totalStarsVal">0</span>
+        <div class="lang-switch" role="group" aria-label="App Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">ع</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
         </div>
-        <div class="stat-pill streak" title="Current Streak">
-          <span aria-hidden="true">🔥</span>
-          <span id="streakVal">0</span>
-        </div>
-        <button id="stickersBtn" class="icon-btn" type="button" aria-label="Open Stickers and Family Leaderboard">
-          <span aria-hidden="true">🏆</span>
-        </button>
-        <button id="soundBtn" class="icon-btn" type="button" aria-label="Sound On">
-          <span id="soundIcon" aria-hidden="true">🔊</span>
-        </button>
+        <div class="stat-pill stars" title="Stars"><span aria-hidden="true">⭐</span><span id="totalStarsVal">0</span></div>
+        <div class="stat-pill streak" title="Streak"><span aria-hidden="true">🔥</span><span id="streakVal">0</span></div>
+        <button id="stickersBtn" class="icon-btn" type="button" aria-label="Trophies and Leaderboard"><span aria-hidden="true">🏆</span></button>
+        <button id="soundBtn" class="icon-btn" type="button" aria-label="Sound"><span id="soundIcon" aria-hidden="true">🔊</span></button>
       </div>
     </header>
 
@@ -540,113 +501,167 @@
           <div class="mascot-wrap mascot-float" id="homeMascot" aria-hidden="true"></div>
           <div class="speech-bubble">
             <h1 id="heroGreeting" class="hero-title">Hi, Player 1!</h1>
-            <p class="hero-sub">Kids Brain Quest · Math, English, Science, World, Logic &amp; Time!</p>
+            <p id="heroSub" class="hero-sub">Math, English, Arabic, French, Science, World, Logic &amp; Time!</p>
           </div>
         </div>
       </div>
 
       <!-- 1. Age / Year Level -->
       <div class="card">
-        <p class="section-label">1. Select Age / Year Level</p>
+        <p id="secAgeLbl" class="section-label">1. Select Age / Year Level</p>
         <div class="age-grid" role="group" aria-label="Age level">
           <button type="button" class="age-btn" data-age="age4_5" aria-pressed="false">
             <span class="age-ico" aria-hidden="true">🐣</span>
-            <span>
-              <span class="age-name">Little Kids</span>
-              <span class="age-years">Ages 4–5 · KG</span>
-            </span>
+            <span><span class="age-name" data-i18n-age="age4_5">Little Kids</span><span class="age-years" data-i18n-agesub="age4_5">4–5y · KG</span></span>
           </button>
           <button type="button" class="age-btn" data-age="age6_7" aria-pressed="true">
             <span class="age-ico" aria-hidden="true">🌱</span>
-            <span>
-              <span class="age-name">Junior</span>
-              <span class="age-years">Ages 6–7 · Y1–2</span>
-            </span>
+            <span><span class="age-name" data-i18n-age="age6_7">Junior</span><span class="age-years" data-i18n-agesub="age6_7">6–7y · Y1–2</span></span>
           </button>
           <button type="button" class="age-btn" data-age="age8_9" aria-pressed="false">
             <span class="age-ico" aria-hidden="true">🚀</span>
-            <span>
-              <span class="age-name">Explorer</span>
-              <span class="age-years">Ages 8–9 · Y3–4</span>
-            </span>
+            <span><span class="age-name" data-i18n-age="age8_9">Explorer</span><span class="age-years" data-i18n-agesub="age8_9">8–9y · Y3–4</span></span>
           </button>
           <button type="button" class="age-btn" data-age="age10_12" aria-pressed="false">
             <span class="age-ico" aria-hidden="true">🏆</span>
-            <span>
-              <span class="age-name">Champion</span>
-              <span class="age-years">Ages 10–12 · Y5–6</span>
-            </span>
+            <span><span class="age-name" data-i18n-age="age10_12">Champion</span><span class="age-years" data-i18n-agesub="age10_12">10–12y · Y5–6</span></span>
           </button>
         </div>
       </div>
 
-      <!-- 2. Subject Picker -->
+      <!-- 2. Mode & Editable Question Count / Timer -->
       <div class="card">
-        <p class="section-label">2. Pick a Subject</p>
-        <div class="topics-grid" role="group" aria-label="Subject">
+        <p id="secModeLbl" class="section-label">2. Choose Mode &amp; Settings</p>
+        <div class="mode-grid" role="group" aria-label="Game mode">
+          <button type="button" class="mode-card-btn" data-gamemode="quest" aria-pressed="true">
+            <span class="mode-icon-row"><span aria-hidden="true">⭐</span></span>
+            <span id="modeQuestTitle" class="mode-title">Practice</span>
+            <span id="modeQuestDesc" class="mode-desc">Calm pace &amp; hints</span>
+          </button>
+
+          <button type="button" class="mode-card-btn" data-gamemode="challenge" aria-pressed="false">
+            <span class="mode-icon-row">
+              <span aria-hidden="true">⚡</span>
+              <span id="homeBestScoreTag" class="mode-best-tag">Best: 0</span>
+            </span>
+            <span id="modeChallengeTitle" class="mode-title">Challenge</span>
+            <span id="modeChallengeDesc" class="mode-desc">Timed combo race</span>
+          </button>
+
+          <button type="button" class="mode-card-btn" data-gamemode="exam" aria-pressed="false">
+            <span class="mode-icon-row"><span aria-hidden="true">📝</span></span>
+            <span id="modeExamTitle" class="mode-title">Exam Mode</span>
+            <span id="modeExamDesc" class="mode-desc">Multi-field test &amp; grade</span>
+          </button>
+        </div>
+
+        <!-- Customizable Question Count & Timer Controls -->
+        <div class="settings-bar">
+          <div id="questionCountRow" class="setting-row">
+            <span id="questionsLbl" class="setting-lbl">Questions</span>
+            <div class="pill-group" role="group" aria-label="Number of questions">
+              <button type="button" class="opt-pill" data-qcount="5" aria-pressed="false">5</button>
+              <button type="button" class="opt-pill" data-qcount="10" aria-pressed="true">10</button>
+              <button type="button" class="opt-pill" data-qcount="15" aria-pressed="false">15</button>
+              <button type="button" class="opt-pill" data-qcount="20" aria-pressed="false">20</button>
+              <button type="button" class="opt-pill" data-qcount="30" aria-pressed="false">30</button>
+            </div>
+          </div>
+
+          <div id="challengeTimeRow" class="setting-row" hidden>
+            <span id="challengeTimeLbl" class="setting-lbl">Timer</span>
+            <div class="pill-group" role="group" aria-label="Challenge duration">
+              <button type="button" class="opt-pill" data-ctime="30" aria-pressed="false">30s</button>
+              <button type="button" class="opt-pill" data-ctime="60" aria-pressed="true">60s</button>
+              <button type="button" class="opt-pill" data-ctime="90" aria-pressed="false">90s</button>
+              <button type="button" class="opt-pill" data-ctime="120" aria-pressed="false">120s</button>
+              <button type="button" class="opt-pill" data-ctime="180" aria-pressed="false">180s</button>
+            </div>
+          </div>
+
+          <div id="examTimeRow" class="setting-row" hidden>
+            <span id="examTimeLbl" class="setting-lbl">Timer</span>
+            <div class="pill-group" role="group" aria-label="Exam time limit">
+              <button type="button" class="opt-pill" data-etime="0" aria-pressed="false" id="examNoLimitBtn">No Limit</button>
+              <button type="button" class="opt-pill" data-etime="120" aria-pressed="false">2m</button>
+              <button type="button" class="opt-pill" data-etime="300" aria-pressed="true">5m</button>
+              <button type="button" class="opt-pill" data-etime="600" aria-pressed="false">10m</button>
+              <button type="button" class="opt-pill" data-etime="900" aria-pressed="false">15m</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Subjects / Exam Fields -->
+      <div id="subjectsCard" class="card">
+        <div class="sec-head-row">
+          <p id="secSubjectLbl" class="section-label">3. Pick a Subject</p>
+          <button id="selectAllExamBtn" type="button" class="select-all-btn" hidden>✓ All</button>
+        </div>
+
+        <div id="topicsGrid" class="topics-grid" role="group" aria-label="Subjects">
           <button type="button" class="topic-btn" data-subject="math" aria-pressed="true">
             <span class="topic-ico" aria-hidden="true">🔢</span>
-            <span class="topic-meta">
-              <span class="topic-name">Math</span>
-              <span class="topic-ex">+ − × ÷, Missing, &lt;=&gt;</span>
-            </span>
+            <span class="topic-meta"><span class="topic-name" data-i18n-subj="math">Math</span><span class="topic-ex" data-i18n-subjex="math">+ − × ÷, Patterns</span></span>
+            <span class="exam-check-badge" aria-hidden="true">✓</span>
           </button>
 
           <button type="button" class="topic-btn" data-subject="english" aria-pressed="false">
             <span class="topic-ico" aria-hidden="true">📚</span>
-            <span class="topic-meta">
-              <span class="topic-name">English</span>
-              <span class="topic-ex">Spelling, Grammar, Vocab</span>
-            </span>
+            <span class="topic-meta"><span class="topic-name" data-i18n-subj="english">English</span><span class="topic-ex" data-i18n-subjex="english">Spelling &amp; Grammar</span></span>
+            <span class="exam-check-badge" aria-hidden="true">✓</span>
+          </button>
+
+          <button type="button" class="topic-btn" data-subject="arabic" aria-pressed="false">
+            <span class="topic-ico" aria-hidden="true">🕌</span>
+            <span class="topic-meta"><span class="topic-name" data-i18n-subj="arabic">Arabic</span><span class="topic-ex" data-i18n-subjex="arabic">حروف، إملاء وقواعد</span></span>
+            <span class="exam-check-badge" aria-hidden="true">✓</span>
+          </button>
+
+          <button type="button" class="topic-btn" data-subject="french" aria-pressed="false">
+            <span class="topic-ico" aria-hidden="true">🥖</span>
+            <span class="topic-meta"><span class="topic-name" data-i18n-subj="french">French</span><span class="topic-ex" data-i18n-subjex="french">Vocab &amp; Grammaire</span></span>
+            <span class="exam-check-badge" aria-hidden="true">✓</span>
           </button>
 
           <button type="button" class="topic-btn" data-subject="science" aria-pressed="false">
             <span class="topic-ico" aria-hidden="true">🔬</span>
-            <span class="topic-meta">
-              <span class="topic-name">Science</span>
-              <span class="topic-ex">Animals, Space, Body</span>
-            </span>
+            <span class="topic-meta"><span class="topic-name" data-i18n-subj="science">Science</span><span class="topic-ex" data-i18n-subjex="science">Animals, Space, Body</span></span>
+            <span class="exam-check-badge" aria-hidden="true">✓</span>
           </button>
 
           <button type="button" class="topic-btn" data-subject="world" aria-pressed="false">
             <span class="topic-ico" aria-hidden="true">🌍</span>
-            <span class="topic-meta">
-              <span class="topic-name">World</span>
-              <span class="topic-ex">Flags, Capitals, Maps</span>
-            </span>
+            <span class="topic-meta"><span class="topic-name" data-i18n-subj="world">World</span><span class="topic-ex" data-i18n-subjex="world">Flags, Capitals, Maps</span></span>
+            <span class="exam-check-badge" aria-hidden="true">✓</span>
           </button>
 
           <button type="button" class="topic-btn" data-subject="logic" aria-pressed="false">
             <span class="topic-ico" aria-hidden="true">🧠</span>
-            <span class="topic-meta">
-              <span class="topic-name">Logic</span>
-              <span class="topic-ex">Patterns, Shapes, Riddles</span>
-            </span>
+            <span class="topic-meta"><span class="topic-name" data-i18n-subj="logic">Logic</span><span class="topic-ex" data-i18n-subjex="logic">Shapes &amp; Riddles</span></span>
+            <span class="exam-check-badge" aria-hidden="true">✓</span>
           </button>
 
           <button type="button" class="topic-btn" data-subject="timemoney" aria-pressed="false">
             <span class="topic-ico" aria-hidden="true">⏰</span>
-            <span class="topic-meta">
-              <span class="topic-name">Time &amp; Money</span>
-              <span class="topic-ex">Clocks, Coins &amp; Change</span>
-            </span>
+            <span class="topic-meta"><span class="topic-name" data-i18n-subj="timemoney">Time &amp; Money</span><span class="topic-ex" data-i18n-subjex="timemoney">Clocks &amp; Coins</span></span>
+            <span class="exam-check-badge" aria-hidden="true">✓</span>
           </button>
 
-          <button type="button" class="topic-btn span-2" data-subject="all" aria-pressed="false">
+          <button id="allSubjectsBtn" type="button" class="topic-btn span-2" data-subject="all" aria-pressed="false">
             <span class="topic-ico" aria-hidden="true">🎲</span>
-            <span class="topic-meta">
-              <span class="topic-name">All Subjects Mega Mix!</span>
-              <span class="topic-ex">Surprise mix of Math, English, Science, World, Logic &amp; Time!</span>
-            </span>
+            <span class="topic-meta"><span class="topic-name" data-i18n-subj="all">All Subjects Mix!</span><span class="topic-ex" data-i18n-subjex="all">Surprise mix of all 8 subjects</span></span>
           </button>
         </div>
 
-        <!-- Math Sub-topic Picker -->
+        <p id="examFieldWarn" class="warn-inline" hidden>Please select at least 1 subject!</p>
+
+        <!-- Math Focus Sub-chips -->
         <div id="mathSubWrap" class="sub-wrap">
-          <p class="section-label" style="margin-bottom: 0.4rem;">Math Focus</p>
+          <p id="mathFocusLbl" class="section-label" style="margin-bottom: 0.38rem;">Math Focus</p>
           <div class="sub-chips" role="group" aria-label="Math sub-topic">
             <button type="button" class="mini-chip" data-mathsub="mix" aria-pressed="true">🎲 All Math</button>
-            <button type="button" class="mini-chip" data-mathsub="plusminus" aria-pressed="false">➕➖ Plus/Minus</button>
+            <button type="button" class="mini-chip" data-mathsub="plusminus" aria-pressed="false">➕➖ +/−</button>
             <button type="button" class="mini-chip" data-mathsub="missing" aria-pressed="false">🔍 Missing #</button>
             <button type="button" class="mini-chip" data-mathsub="compare" aria-pressed="false">⚖️ &lt; = &gt;</button>
             <button type="button" class="mini-chip" data-mathsub="muldiv" aria-pressed="false">✖️➗ × &amp; ÷</button>
@@ -656,48 +671,30 @@
         </div>
       </div>
 
-      <!-- 3. Game Mode -->
-      <div class="card">
-        <p class="section-label">3. Choose Game Mode</p>
-        <div class="mode-grid" role="group" aria-label="Game mode">
-          <button type="button" class="mode-card-btn" data-gamemode="quest" aria-pressed="true">
-            <span class="mode-icon-row"><span aria-hidden="true">⭐</span></span>
-            <span class="mode-title">Practice Quest</span>
-            <span class="mode-desc">10 questions, calm pace &amp; visual hints</span>
-          </button>
-
-          <button type="button" class="mode-card-btn" data-gamemode="challenge" aria-pressed="false">
-            <span class="mode-icon-row">
-              <span aria-hidden="true">⚡</span>
-              <span id="homeBestScoreTag" class="mode-best-tag">Best: 0</span>
-            </span>
-            <span class="mode-title">Challenge Score</span>
-            <span class="mode-desc">60-sec race! Combos &amp; family rank</span>
-          </button>
-        </div>
-      </div>
-
       <button id="startQuestBtn" class="primary-cta" type="button">
         <span id="startCtaIcon" aria-hidden="true">▶</span>
-        <span id="startCtaText">Start 10-Question Quest!</span>
+        <span id="startCtaText">Start 10-Question Practice!</span>
       </button>
     </section>
 
     <!-- GAMEPLAY SCREEN -->
     <section id="gameScreen" class="screen" aria-label="Gameplay" hidden>
       <div class="game-header">
-        <button id="backHomeBtn" class="back-btn" type="button"><span aria-hidden="true">←</span><span>Home</span></button>
-        <button id="switchModeBtn" class="mode-switch-btn" type="button" hidden><span aria-hidden="true">🔢</span><span id="switchModeLabel">Use Number Pad</span></button>
+        <button id="backHomeBtn" class="back-btn" type="button"><span aria-hidden="true">←</span><span id="homeBtnLbl">Home</span></button>
+        <button id="switchModeBtn" class="mode-switch-btn" type="button" hidden><span aria-hidden="true">🔢</span><span id="switchModeLabel">Number Pad</span></button>
       </div>
 
+      <!-- Practice & Exam Progress Bar -->
       <div id="questProgressCard" class="card quest-progress">
         <div class="progress-meta">
           <span id="questionCounter">Question 1 of 10</span>
+          <span id="examClockPill" class="hud-timer-pill" hidden><span aria-hidden="true">⏱️</span><span id="examClockVal">5:00</span></span>
           <span id="roundScoreLabel">⭐ 0 / 10</span>
         </div>
-        <div id="starTrack" class="star-track" aria-hidden="true"></div>
+        <div class="progress-bar-track" aria-hidden="true"><div id="progressBarFill" class="progress-bar-fill"></div></div>
       </div>
 
+      <!-- Challenge Score Timer HUD -->
       <div id="challengeHudCard" class="card challenge-hud" hidden>
         <div class="challenge-hud-row">
           <div>
@@ -713,7 +710,7 @@
         <div id="pointsToast" class="points-toast" aria-hidden="true">+15 pts!</div>
         <div class="equation-top">
           <span id="activeLevelTag" class="level-tag">🌱 6–7y · Math</span>
-          <button id="hintToggleBtn" class="hint-toggle-btn" type="button" aria-pressed="false">💡 Show Hint</button>
+          <button id="hintToggleBtn" class="hint-toggle-btn" type="button" aria-pressed="false">💡 Hint</button>
         </div>
 
         <p id="promptSubtitle" class="prompt-subtitle" hidden></p>
@@ -726,16 +723,16 @@
 
         <div id="feedbackRow" class="feedback-row" aria-live="polite">
           <div id="gameMascot" class="mascot-wrap compact" aria-hidden="true"></div>
-          <p id="feedbackText" class="feedback-text">You got this!</p>
+          <p id="feedbackText" class="feedback-text">Pick the right answer!</p>
         </div>
       </div>
 
       <div id="choicesGrid" class="choices-grid" role="group" aria-label="Answer choices"></div>
 
       <div id="compareGrid" class="compare-grid" role="group" aria-label="Compare symbols" hidden>
-        <button type="button" class="choice-btn c0" data-cmp="<"><span>&lt;</span><span class="choice-sub">Less</span></button>
-        <button type="button" class="choice-btn c1" data-cmp="="><span>=</span><span class="choice-sub">Equal</span></button>
-        <button type="button" class="choice-btn c2" data-cmp=">"><span>&gt;</span><span class="choice-sub">Greater</span></button>
+        <button type="button" class="choice-btn c0" data-cmp="<"><span>&lt;</span><span id="cmpLessLbl" class="choice-sub">Less</span></button>
+        <button type="button" class="choice-btn c1" data-cmp="="><span>=</span><span id="cmpEqLbl" class="choice-sub">Equal</span></button>
+        <button type="button" class="choice-btn c2" data-cmp=">"><span>&gt;</span><span id="cmpGtLbl" class="choice-sub">Greater</span></button>
       </div>
 
       <div id="numpadWrap" class="numpad-wrap" hidden>
@@ -749,7 +746,7 @@
           <button type="button" class="num-key" data-digit="7">7</button>
           <button type="button" class="num-key" data-digit="8">8</button>
           <button type="button" class="num-key" data-digit="9">9</button>
-          <button type="button" class="num-key action-clear" data-action="clear">Clear</button>
+          <button id="padClearBtn" type="button" class="num-key action-clear" data-action="clear">Clear</button>
           <button type="button" class="num-key" data-digit="0">0</button>
           <button type="button" class="num-key action-back" data-action="back" aria-label="Backspace">⌫</button>
         </div>
@@ -765,56 +762,65 @@
         <h1 id="playersDialogTitle" class="dialog-title">👨‍👩‍👧‍👦 Kids &amp; Players</h1>
         <form method="dialog"><button type="submit" value="close" class="icon-btn" aria-label="Close" autofocus>✕</button></form>
       </div>
-
       <div id="playerList" class="player-list"></div>
-
       <form id="addPlayerForm" class="add-player-box">
         <div>
-          <label for="newPlayerName" class="field-label">Add a Child / Player Name</label>
+          <label id="addPlayerLabel" for="newPlayerName" class="field-label">Add a Child / Player Name</label>
           <input id="newPlayerName" class="name-input" type="text" maxlength="16" placeholder="e.g. Sara, Omar, Leo..." autocomplete="off" required />
         </div>
         <div>
-          <span class="field-label">Child's Age Level</span>
-          <div id="newPlayerAgePicker" class="lb-filter-row" role="group" aria-label="Select age level">
-            <button type="button" class="lb-filter-btn" data-newage="age4_5" aria-pressed="false">🐣 4–5y</button>
-            <button type="button" class="lb-filter-btn" data-newage="age6_7" aria-pressed="true">🌱 6–7y</button>
-            <button type="button" class="lb-filter-btn" data-newage="age8_9" aria-pressed="false">🚀 8–9y</button>
-            <button type="button" class="lb-filter-btn" data-newage="age10_12" aria-pressed="false">🏆 10–12y</button>
+          <span id="childAgeLabel" class="field-label">Child's Age Level</span>
+          <div class="lb-filter-row" role="group" aria-label="Select age level">
+            <button type="button" class="lb-filter-btn" data-newage="age4_5" aria-pressed="false">🐣 4–5</button>
+            <button type="button" class="lb-filter-btn" data-newage="age6_7" aria-pressed="true">🌱 6–7</button>
+            <button type="button" class="lb-filter-btn" data-newage="age8_9" aria-pressed="false">🚀 8–9</button>
+            <button type="button" class="lb-filter-btn" data-newage="age10_12" aria-pressed="false">🏆 10–12</button>
           </div>
         </div>
         <div>
-          <span class="field-label">Pick an Avatar</span>
+          <span id="pickAvatarLbl" class="field-label">Pick an Avatar</span>
           <div id="avatarPicker" class="avatar-picker" role="group" aria-label="Choose avatar"></div>
         </div>
-        <button type="submit" class="primary-cta" style="font-size: 0.98rem; padding: 0.76rem 1rem;">➕ Add &amp; Switch Player</button>
+        <button id="addSwitchBtn" type="submit" class="primary-cta" style="font-size: 0.96rem; padding: 0.74rem 1rem;">➕ Add &amp; Switch Player</button>
       </form>
     </div>
   </dialog>
 
-  <!-- ROUND / CHALLENGE COMPLETE DIALOG -->
+  <!-- ROUND / CHALLENGE / EXAM REPORT DIALOG -->
   <dialog id="roundDialog" aria-labelledby="roundDialogTitle">
     <div class="dialog-body">
       <div id="trophyStars" class="trophy-stars" aria-hidden="true">⭐⭐⭐</div>
-      <h1 id="roundDialogTitle" class="dialog-title">Awesome Quest!</h1>
-      <p id="roundDialogMsg" class="hero-sub">You finished all 10 questions!</p>
+      <div id="examGradeBadge" class="grade-badge" hidden>A+</div>
+      <h1 id="roundDialogTitle" class="dialog-title">Awesome!</h1>
+      <p id="roundDialogMsg" class="hero-sub">Great work!</p>
       <div id="newBadgeBanner" class="new-badge-banner" hidden></div>
 
       <div class="summary-stats">
         <div class="mini-stat"><div id="sumVal1" class="mini-stat-val">10/10</div><div id="sumLbl1" class="mini-stat-lbl">First Try</div></div>
-        <div class="mini-stat"><div id="sumVal2" class="mini-stat-val">+10</div><div id="sumLbl2" class="mini-stat-lbl">Stars Won</div></div>
+        <div class="mini-stat"><div id="sumVal2" class="mini-stat-val">+10</div><div id="sumLbl2" class="mini-stat-lbl">Stars</div></div>
         <div class="mini-stat"><div id="sumVal3" class="mini-stat-val">5</div><div id="sumLbl3" class="mini-stat-lbl">Best Streak</div></div>
+      </div>
+
+      <div id="examBreakdownSec" class="report-section" hidden>
+        <p id="breakdownTitleLbl" class="report-heading">Score by Subject</p>
+        <div id="examBreakdownList" class="player-list"></div>
+      </div>
+
+      <div id="examMistakesSec" class="report-section" hidden>
+        <p id="reviewTitleLbl" class="report-heading">Review Mistakes</p>
+        <div id="examMistakesList" class="player-list"></div>
       </div>
 
       <div id="roundMiniLeaderboard" class="leaderboard-list" hidden></div>
 
       <form method="dialog" class="dialog-actions">
         <button id="playAgainBtn" type="submit" value="again" class="primary-cta" autofocus>Play Again! 🚀</button>
-        <button type="submit" value="home" class="secondary-cta">Back to Home</button>
+        <button id="backHomeDialogBtn" type="submit" value="home" class="secondary-cta">Back to Home</button>
       </form>
     </div>
   </dialog>
 
-  <!-- STICKERS & LEADERBOARD DIALOG -->
+  <!-- STICKERS & FAMILY LEADERBOARD DIALOG -->
   <dialog id="stickersDialog" aria-labelledby="stickersDialogTitle" closedby="any">
     <div class="dialog-body">
       <div class="dialog-header">
@@ -829,89 +835,79 @@
 
       <div id="leaderboardPanel" style="display: flex; flex-direction: column; gap: 0.65rem;">
         <div class="lb-filter-row" role="group" aria-label="Leaderboard age filter">
-          <button type="button" class="lb-filter-btn" data-lbage="age4_5" aria-pressed="false">🐣 4–5y</button>
-          <button type="button" class="lb-filter-btn" data-lbage="age6_7" aria-pressed="true">🌱 6–7y</button>
-          <button type="button" class="lb-filter-btn" data-lbage="age8_9" aria-pressed="false">🚀 8–9y</button>
-          <button type="button" class="lb-filter-btn" data-lbage="age10_12" aria-pressed="false">🏆 10–12y</button>
+          <button type="button" class="lb-filter-btn" data-lbage="age4_5" aria-pressed="false">🐣 4–5</button>
+          <button type="button" class="lb-filter-btn" data-lbage="age6_7" aria-pressed="true">🌱 6–7</button>
+          <button type="button" class="lb-filter-btn" data-lbage="age8_9" aria-pressed="false">🚀 8–9</button>
+          <button type="button" class="lb-filter-btn" data-lbage="age10_12" aria-pressed="false">🏆 10–12</button>
         </div>
         <div id="leaderboardList" class="leaderboard-list"></div>
       </div>
 
       <div id="stickersPanel" style="display: none; flex-direction: column; gap: 0.7rem;">
         <div class="summary-stats">
-          <div class="mini-stat"><div id="statTotalSolved" class="mini-stat-val">0</div><div class="mini-stat-lbl">Solved</div></div>
-          <div class="mini-stat"><div id="statAccuracy" class="mini-stat-val">0%</div><div class="mini-stat-lbl">Accuracy</div></div>
-          <div class="mini-stat"><div id="statBestStreak" class="mini-stat-val">0</div><div class="mini-stat-lbl">Best Streak</div></div>
+          <div class="mini-stat"><div id="statTotalSolved" class="mini-stat-val">0</div><div id="statSolvedLbl" class="mini-stat-lbl">Solved</div></div>
+          <div class="mini-stat"><div id="statAccuracy" class="mini-stat-val">0%</div><div id="statAccLbl" class="mini-stat-lbl">Accuracy</div></div>
+          <div class="mini-stat"><div id="statBestStreak" class="mini-stat-val">0</div><div id="statStreakLbl" class="mini-stat-lbl">Best Streak</div></div>
         </div>
         <div id="stickersGrid" class="stickers-grid"></div>
-        <button id="resetProgressBtn" type="button" class="danger-link">Reset This Player's Progress</button>
+        <button id="resetProgressBtn" type="button" class="danger-link">Reset Progress</button>
       </div>
     </div>
   </dialog>
 
+  <script src="i18n.js"></script>
   <script src="data.js"></script>
+  <script src="data_lang.js"></script>
   <script>
     (() => {
       'use strict';
 
       const STORAGE_KEY_V3 = 'kids_brain_quest_v3';
       const STORAGE_KEY_V2 = 'plus_minus_quest_v2';
-      const ROUND_SIZE = 10;
-      const CHALLENGE_SECONDS = 60;
       const AVATARS = ['🦁', '🦄', '🦖', '🐼', '🚀', '🦋', '🐱', '🦊'];
 
-      const AGES = {
-        age4_5:   { emoji: '🐣', short: '4–5y',   name: 'Little Kids', basePts: 10 },
-        age6_7:   { emoji: '🌱', short: '6–7y',   name: 'Junior',      basePts: 15 },
-        age8_9:   { emoji: '🚀', short: '8–9y',   name: 'Explorer',    basePts: 20 },
-        age10_12: { emoji: '🏆', short: '10–12y', name: 'Champion',    basePts: 25 }
+      const AGE_META = {
+        age4_5:   { emoji: '🐣', basePts: 10 },
+        age6_7:   { emoji: '🌱', basePts: 15 },
+        age8_9:   { emoji: '🚀', basePts: 20 },
+        age10_12: { emoji: '🏆', basePts: 25 }
       };
 
-      const SUBJECTS = {
-        math:      { emoji: '🔢', name: 'Math' },
-        english:   { emoji: '📚', name: 'English' },
-        science:   { emoji: '🔬', name: 'Science' },
-        world:     { emoji: '🌍', name: 'World' },
-        logic:     { emoji: '🧠', name: 'Logic' },
-        timemoney: { emoji: '⏰', name: 'Time & Money' },
-        all:       { emoji: '🎲', name: 'All Subjects' }
+      const SUBJ_ICONS = {
+        math: '🔢', english: '📚', arabic: '🕌', french: '🥖',
+        science: '🔬', world: '🌍', logic: '🧠', timemoney: '⏰', all: '🎲'
       };
 
-      const ALL_SUBJECTS = ['math', 'english', 'science', 'world', 'logic', 'timemoney'];
+      const ALL_SUBJECTS = ['math', 'english', 'arabic', 'french', 'science', 'world', 'logic', 'timemoney'];
       const ALL_MATH_SUBS = ['plusminus', 'missing', 'compare', 'muldiv', 'patterns', 'place'];
 
       const STICKERS = [
-        { id: 'first_star',   emoji: '⭐', name: 'First Star',       goal: 'Solve your first question',     check: p => p.totalSolved >= 1 },
-        { id: 'streak_5',     emoji: '🔥', name: 'Hot Streak',       goal: 'Get 5 right in a row',          check: p => p.bestStreak >= 5 },
-        { id: 'streak_10',    emoji: '⚡', name: 'Brain Lightning',  goal: 'Get 10 right in a row',         check: p => p.bestStreak >= 10 },
-        { id: 'perfect_10',   emoji: '👑', name: 'Perfect Quest',    goal: 'Score 10/10 on a quest',        check: p => p.perfectRounds >= 1 },
-        { id: 'speed_120',    emoji: '⏱️', name: 'Speed Star',       goal: 'Score 120+ in Challenge mode',  check: p => Math.max(...Object.values(p.bestChallenge)) >= 120 },
-        { id: 'champ_260',    emoji: '🥇', name: 'Family Champ',     goal: 'Score 260+ in Challenge mode',  check: p => Math.max(...Object.values(p.bestChallenge)) >= 260 },
-        { id: 'math_pro',     emoji: '🔢', name: 'Math Wizard',      goal: 'Solve 15 Math questions',       check: p => (p.subjectSolved.math || 0) >= 15 },
-        { id: 'eng_pro',      emoji: '📚', name: 'Word Hero',        goal: 'Solve 10 English questions',    check: p => (p.subjectSolved.english || 0) >= 10 },
-        { id: 'sci_pro',      emoji: '🔬', name: 'Junior Scientist', goal: 'Solve 10 Science questions',    check: p => (p.subjectSolved.science || 0) >= 10 },
-        { id: 'world_pro',    emoji: '🌍', name: 'World Traveler',   goal: 'Solve 10 World questions',      check: p => (p.subjectSolved.world || 0) >= 10 },
-        { id: 'logic_pro',    emoji: '🧠', name: 'Puzzle Master',    goal: 'Solve 10 Logic puzzles',        check: p => (p.subjectSolved.logic || 0) >= 10 },
-        { id: 'time_pro',     emoji: '⏰', name: 'Clock & Coin Pro', goal: 'Solve 10 Time & Money',         check: p => (p.subjectSolved.timemoney || 0) >= 10 },
-        { id: 'all_rounder',  emoji: '🌟', name: 'All-Star Scholar', goal: 'Solve at least 1 in all 6 subjects', check: p => ALL_SUBJECTS.every(s => (p.subjectSolved[s] || 0) >= 1) },
-        { id: 'star_50',      emoji: '🌈', name: 'Rainbow Genius',   goal: 'Collect 50 total stars',        check: p => p.totalStars >= 50 }
+        { id: 'first_star',   emoji: '⭐', name: 'First Star',       goal: '1 solved',        check: p => p.totalSolved >= 1 },
+        { id: 'streak_5',     emoji: '🔥', name: 'Hot Streak',       goal: '5 in a row',      check: p => p.bestStreak >= 5 },
+        { id: 'streak_10',    emoji: '⚡', name: 'Brain Lightning',  goal: '10 in a row',     check: p => p.bestStreak >= 10 },
+        { id: 'exam_ace',     emoji: '📝', name: 'Exam Ace',         goal: '90%+ on an Exam', check: p => (p.bestExamPct || 0) >= 90 },
+        { id: 'speed_120',    emoji: '⏱️', name: 'Speed Star',       goal: '120+ Challenge',  check: p => Math.max(...Object.values(p.bestChallenge)) >= 120 },
+        { id: 'champ_260',    emoji: '🥇', name: 'Family Champ',     goal: '260+ Challenge',  check: p => Math.max(...Object.values(p.bestChallenge)) >= 260 },
+        { id: 'math_pro',     emoji: '🔢', name: 'Math Wizard',      goal: '15 Math',         check: p => (p.subjectSolved.math || 0) >= 15 },
+        { id: 'eng_pro',      emoji: '📚', name: 'English Hero',     goal: '10 English',      check: p => (p.subjectSolved.english || 0) >= 10 },
+        { id: 'ar_pro',       emoji: '🕌', name: 'نجم العربية',      goal: '10 Arabic',       check: p => (p.subjectSolved.arabic || 0) >= 10 },
+        { id: 'fr_pro',       emoji: '🥖', name: 'Star Français',    goal: '10 French',       check: p => (p.subjectSolved.french || 0) >= 10 },
+        { id: 'sci_pro',      emoji: '🔬', name: 'Junior Scientist', goal: '10 Science',      check: p => (p.subjectSolved.science || 0) >= 10 },
+        { id: 'world_pro',    emoji: '🌍', name: 'World Traveler',   goal: '10 World',        check: p => (p.subjectSolved.world || 0) >= 10 },
+        { id: 'logic_pro',    emoji: '🧠', name: 'Puzzle Master',    goal: '10 Logic',        check: p => (p.subjectSolved.logic || 0) >= 10 },
+        { id: 'time_pro',     emoji: '⏰', name: 'Clock & Coin Pro', goal: '10 Time/Money',   check: p => (p.subjectSolved.timemoney || 0) >= 10 },
+        { id: 'polyglot',     emoji: '🌐', name: 'Trilingual Star',  goal: 'EN + AR + FR',    check: p => (p.subjectSolved.english || 0) >= 1 && (p.subjectSolved.arabic || 0) >= 1 && (p.subjectSolved.french || 0) >= 1 },
+        { id: 'star_50',      emoji: '🌈', name: 'Rainbow Genius',   goal: '50 total stars',  check: p => p.totalStars >= 50 }
       ];
-
-      const PRAISE = ['Awesome job! 🌟', 'Super smart! 🎉', 'Way to go, superstar! ⭐', 'Brilliant brain power! 🚀', 'You nailed it! 🏆', 'Fantastic! Keep shining! ✨'];
-      const ENCOURAGE = ['Almost! Try again! 💪', 'Good try! Check the hint! 🌟', 'So close! You can do it! ✨'];
 
       function createPlayer(name, avatar = '🦁', ageLevel = 'age6_7', id = null) {
         return {
           id: id || ('p_' + Date.now() + '_' + Math.floor(Math.random() * 10000)),
           name: name.trim().slice(0, 16) || 'Player 1',
           avatar,
-          ageLevel: AGES[ageLevel] ? ageLevel : 'age6_7',
-          totalStars: 0,
-          totalSolved: 0,
-          totalAttempts: 0,
-          bestStreak: 0,
-          perfectRounds: 0,
-          subjectSolved: {},
+          ageLevel: AGE_META[ageLevel] ? ageLevel : 'age6_7',
+          totalStars: 0, totalSolved: 0, totalAttempts: 0, bestStreak: 0,
+          perfectRounds: 0, bestExamPct: 0, subjectSolved: {},
           bestChallenge: { age4_5: 0, age6_7: 0, age8_9: 0, age10_12: 0 },
           unlockedStickers: []
         };
@@ -921,9 +917,8 @@
         const base = createPlayer(p.name || 'Player 1', p.avatar || '🦁', p.ageLevel || 'age6_7', p.id);
         const bc = p.bestChallenge || {};
         return {
-          ...base,
-          ...p,
-          ageLevel: AGES[p.ageLevel] ? p.ageLevel : 'age6_7',
+          ...base, ...p,
+          ageLevel: AGE_META[p.ageLevel] ? p.ageLevel : 'age6_7',
           subjectSolved: (p.subjectSolved && typeof p.subjectSolved === 'object') ? { ...p.subjectSolved } : {},
           bestChallenge: {
             age4_5: Number(bc.age4_5) || 0,
@@ -937,50 +932,56 @@
 
       function loadStore() {
         try {
-          const rawV3 = localStorage.getItem(STORAGE_KEY_V3);
-          if (rawV3) {
-            const parsed = JSON.parse(rawV3);
+          for (const key of [STORAGE_KEY_V3, STORAGE_KEY_V2]) {
+            const raw = localStorage.getItem(key);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
             if (Array.isArray(parsed.players) && parsed.players.length > 0) {
               const players = parsed.players.map(normalizePlayer);
               const activeId = players.some(p => p.id === parsed.activePlayerId) ? parsed.activePlayerId : players[0].id;
-              return { soundOn: parsed.soundOn !== false, activePlayerId: activeId, players };
-            }
-          }
-          const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
-          if (rawV2) {
-            const parsed = JSON.parse(rawV2);
-            if (Array.isArray(parsed.players) && parsed.players.length > 0) {
-              const players = parsed.players.map(normalizePlayer);
-              const activeId = players.some(p => p.id === parsed.activePlayerId) ? parsed.activePlayerId : players[0].id;
-              return { soundOn: parsed.soundOn !== false, activePlayerId: activeId, players };
+              return {
+                lang: ['en', 'ar', 'fr'].includes(parsed.lang) ? parsed.lang : 'en',
+                soundOn: parsed.soundOn !== false,
+                activePlayerId: activeId,
+                players
+              };
             }
           }
         } catch {}
         const first = createPlayer('Player 1', '🦁', 'age6_7', 'p_default');
-        return { soundOn: true, activePlayerId: first.id, players: [first] };
+        return { lang: 'en', soundOn: true, activePlayerId: first.id, players: [first] };
       }
 
       let store = loadStore();
       function persistStore() { try { localStorage.setItem(STORAGE_KEY_V3, JSON.stringify(store)); } catch {} }
       function activePlayer() { return store.players.find(p => p.id === store.activePlayerId) || store.players[0]; }
+      function T() { return window.QUEST_I18N[store.lang] || window.QUEST_I18N.en; }
       function escapeHtml(str) { return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
 
       const state = {
         screen: 'home',
-        gameMode: 'quest',
+        gameMode: 'quest',      // 'quest' | 'challenge' | 'exam'
         ageLevel: activePlayer().ageLevel || 'age6_7',
         subject: 'math',
         mathSub: 'mix',
+        examFields: ['math', 'english', 'science'],
+        questionCount: 10,      // editable: 5, 10, 15, 20, 30
+        challengeSeconds: 60,   // editable: 30, 60, 90, 120, 180
+        examSeconds: 300,       // editable: 0 (no limit), 120, 300, 600, 900
         inputMode: 'choice',
         showHint: false,
         qIndex: 0,
         roundFirstTry: 0,
         roundStars: 0,
         roundSolvedCount: 0,
+        examCorrect: 0,
+        examBySubject: {},
+        examMistakes: [],
         challengeScore: 0,
         startChallengeBest: 0,
-        challengeTimeLeft: CHALLENGE_SECONDS,
-        challengeTimerId: null,
+        timeLeft: 60,
+        timerMax: 60,
+        timerId: null,
         streak: 0,
         roundBestStreak: 0,
         hadMistakeOnCurrent: false,
@@ -1046,7 +1047,6 @@
         return `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">${crown}<circle cx="50" cy="52" r="34" fill="#FACC15" stroke="#EAB308" stroke-width="4"/><ellipse cx="29" cy="54" rx="5.5" ry="3.5" fill="#FDA4AF" opacity="0.8"/><ellipse cx="71" cy="54" rx="5.5" ry="3.5" fill="#FDA4AF" opacity="0.8"/>${eyes}${mouth}<circle cx="20" cy="24" r="4" fill="#38BDF8"/><circle cx="82" cy="28" r="3.5" fill="#A78BFA"/></svg>`;
       }
 
-      // --- Crisp Inline SVG Analog Clock ---
       function renderClockSVG(hour12, minute) {
         const hAngle = ((hour12 % 12) + minute / 60) * 30 - 90;
         const mAngle = minute * 6 - 90;
@@ -1054,24 +1054,12 @@
         const hy = 60 + 25 * Math.sin(hAngle * Math.PI / 180);
         const mx = 60 + 37 * Math.cos(mAngle * Math.PI / 180);
         const my = 60 + 37 * Math.sin(mAngle * Math.PI / 180);
-
         let nums = '';
         for (let n = 1; n <= 12; n++) {
           const ang = (n * 30 - 90) * Math.PI / 180;
-          const x = 60 + 44 * Math.cos(ang);
-          const y = 60 + 44 * Math.sin(ang) + 4;
-          nums += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">${n}</text>`;
+          nums += `<text x="${(60 + 44 * Math.cos(ang)).toFixed(1)}" y="${(60 + 44 * Math.sin(ang) + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">${n}</text>`;
         }
-        return `
-          <svg viewBox="0 0 120 120" width="136" height="136" role="img" aria-label="Analog clock">
-            <circle cx="60" cy="60" r="55" fill="#FFFFFF" stroke="#38BDF8" stroke-width="5"/>
-            <circle cx="60" cy="60" r="50" fill="none" stroke="#E0F2FE" stroke-width="2"/>
-            ${nums}
-            <line x1="60" y1="60" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
-            <line x1="60" y1="60" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round"/>
-            <circle cx="60" cy="60" r="4.5" fill="#F97316"/>
-          </svg>
-        `;
+        return `<svg viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Clock"><circle cx="60" cy="60" r="55" fill="#FFFFFF" stroke="#38BDF8" stroke-width="5"/><circle cx="60" cy="60" r="50" fill="none" stroke="#E0F2FE" stroke-width="2"/>${nums}<line x1="60" y1="60" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/><line x1="60" y1="60" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round"/><circle cx="60" cy="60" r="4.5" fill="#F97316"/></svg>`;
       }
 
       const $ = id => document.getElementById(id);
@@ -1079,27 +1067,42 @@
         playerSwitchBtn: $('playerSwitchBtn'), activeAvatarDot: $('activeAvatarDot'), activePlayerName: $('activePlayerName'),
         totalStarsVal: $('totalStarsVal'), streakVal: $('streakVal'), soundBtn: $('soundBtn'), soundIcon: $('soundIcon'),
         stickersBtn: $('stickersBtn'), homeScreen: $('homeScreen'), gameScreen: $('gameScreen'),
-        homeMascot: $('homeMascot'), gameMascot: $('gameMascot'), heroGreeting: $('heroGreeting'),
-        homeBestScoreTag: $('homeBestScoreTag'), mathSubWrap: $('mathSubWrap'),
+        homeMascot: $('homeMascot'), gameMascot: $('gameMascot'), heroGreeting: $('heroGreeting'), heroSub: $('heroSub'),
+        secAgeLbl: $('secAgeLbl'), secModeLbl: $('secModeLbl'), secSubjectLbl: $('secSubjectLbl'), mathFocusLbl: $('mathFocusLbl'),
+        modeQuestTitle: $('modeQuestTitle'), modeQuestDesc: $('modeQuestDesc'),
+        modeChallengeTitle: $('modeChallengeTitle'), modeChallengeDesc: $('modeChallengeDesc'),
+        modeExamTitle: $('modeExamTitle'), modeExamDesc: $('modeExamDesc'), homeBestScoreTag: $('homeBestScoreTag'),
+        questionCountRow: $('questionCountRow'), questionsLbl: $('questionsLbl'),
+        challengeTimeRow: $('challengeTimeRow'), challengeTimeLbl: $('challengeTimeLbl'),
+        examTimeRow: $('examTimeRow'), examTimeLbl: $('examTimeLbl'), examNoLimitBtn: $('examNoLimitBtn'),
+        subjectsCard: $('subjectsCard'), topicsGrid: $('topicsGrid'), allSubjectsBtn: $('allSubjectsBtn'),
+        selectAllExamBtn: $('selectAllExamBtn'), examFieldWarn: $('examFieldWarn'), mathSubWrap: $('mathSubWrap'),
         startQuestBtn: $('startQuestBtn'), startCtaIcon: $('startCtaIcon'), startCtaText: $('startCtaText'),
-        backHomeBtn: $('backHomeBtn'), switchModeBtn: $('switchModeBtn'), switchModeLabel: $('switchModeLabel'),
-        questProgressCard: $('questProgressCard'), questionCounter: $('questionCounter'), roundScoreLabel: $('roundScoreLabel'),
-        starTrack: $('starTrack'), challengeHudCard: $('challengeHudCard'), challengeScoreVal: $('challengeScoreVal'),
-        challengeBestLabel: $('challengeBestLabel'), challengeTimerPill: $('challengeTimerPill'),
-        challengeTimeVal: $('challengeTimeVal'), challengeTimerFill: $('challengeTimerFill'), pointsToast: $('pointsToast'),
-        activeLevelTag: $('activeLevelTag'), hintToggleBtn: $('hintToggleBtn'), promptSubtitle: $('promptSubtitle'),
-        equationStage: $('equationStage'), visualHelper: $('visualHelper'), helperCaption: $('helperCaption'),
-        dotGroups: $('dotGroups'), feedbackRow: $('feedbackRow'), feedbackText: $('feedbackText'),
-        choicesGrid: $('choicesGrid'), compareGrid: $('compareGrid'), numpadWrap: $('numpadWrap'), checkPadBtn: $('checkPadBtn'),
-        playersDialog: $('playersDialog'), playerList: $('playerList'), addPlayerForm: $('addPlayerForm'),
-        newPlayerName: $('newPlayerName'), avatarPicker: $('avatarPicker'),
-        roundDialog: $('roundDialog'), trophyStars: $('trophyStars'), roundDialogTitle: $('roundDialogTitle'),
-        roundDialogMsg: $('roundDialogMsg'), newBadgeBanner: $('newBadgeBanner'),
+        backHomeBtn: $('backHomeBtn'), homeBtnLbl: $('homeBtnLbl'), switchModeBtn: $('switchModeBtn'), switchModeLabel: $('switchModeLabel'),
+        questProgressCard: $('questProgressCard'), questionCounter: $('questionCounter'), examClockPill: $('examClockPill'),
+        examClockVal: $('examClockVal'), roundScoreLabel: $('roundScoreLabel'), progressBarFill: $('progressBarFill'),
+        challengeHudCard: $('challengeHudCard'), challengeScoreVal: $('challengeScoreVal'), challengeBestLabel: $('challengeBestLabel'),
+        challengeTimerPill: $('challengeTimerPill'), challengeTimeVal: $('challengeTimeVal'), challengeTimerFill: $('challengeTimerFill'),
+        pointsToast: $('pointsToast'), activeLevelTag: $('activeLevelTag'), hintToggleBtn: $('hintToggleBtn'),
+        promptSubtitle: $('promptSubtitle'), equationStage: $('equationStage'), visualHelper: $('visualHelper'),
+        helperCaption: $('helperCaption'), dotGroups: $('dotGroups'), feedbackRow: $('feedbackRow'), feedbackText: $('feedbackText'),
+        choicesGrid: $('choicesGrid'), compareGrid: $('compareGrid'), cmpLessLbl: $('cmpLessLbl'), cmpEqLbl: $('cmpEqLbl'), cmpGtLbl: $('cmpGtLbl'),
+        numpadWrap: $('numpadWrap'), padClearBtn: $('padClearBtn'), checkPadBtn: $('checkPadBtn'),
+        playersDialog: $('playersDialog'), playersDialogTitle: $('playersDialogTitle'), playerList: $('playerList'),
+        addPlayerForm: $('addPlayerForm'), addPlayerLabel: $('addPlayerLabel'), newPlayerName: $('newPlayerName'),
+        childAgeLabel: $('childAgeLabel'), pickAvatarLbl: $('pickAvatarLbl'), avatarPicker: $('avatarPicker'), addSwitchBtn: $('addSwitchBtn'),
+        roundDialog: $('roundDialog'), trophyStars: $('trophyStars'), examGradeBadge: $('examGradeBadge'),
+        roundDialogTitle: $('roundDialogTitle'), roundDialogMsg: $('roundDialogMsg'), newBadgeBanner: $('newBadgeBanner'),
         sumVal1: $('sumVal1'), sumLbl1: $('sumLbl1'), sumVal2: $('sumVal2'), sumLbl2: $('sumLbl2'),
-        sumVal3: $('sumVal3'), sumLbl3: $('sumLbl3'), roundMiniLeaderboard: $('roundMiniLeaderboard'), playAgainBtn: $('playAgainBtn'),
-        stickersDialog: $('stickersDialog'), tabLeaderboardBtn: $('tabLeaderboardBtn'), tabStickersBtn: $('tabStickersBtn'),
+        sumVal3: $('sumVal3'), sumLbl3: $('sumLbl3'), examBreakdownSec: $('examBreakdownSec'), breakdownTitleLbl: $('breakdownTitleLbl'),
+        examBreakdownList: $('examBreakdownList'), examMistakesSec: $('examMistakesSec'), reviewTitleLbl: $('reviewTitleLbl'),
+        examMistakesList: $('examMistakesList'), roundMiniLeaderboard: $('roundMiniLeaderboard'),
+        playAgainBtn: $('playAgainBtn'), backHomeDialogBtn: $('backHomeDialogBtn'),
+        stickersDialog: $('stickersDialog'), stickersDialogTitle: $('stickersDialogTitle'),
+        tabLeaderboardBtn: $('tabLeaderboardBtn'), tabStickersBtn: $('tabStickersBtn'),
         leaderboardPanel: $('leaderboardPanel'), stickersPanel: $('stickersPanel'), leaderboardList: $('leaderboardList'),
-        statTotalSolved: $('statTotalSolved'), statAccuracy: $('statAccuracy'), statBestStreak: $('statBestStreak'),
+        statTotalSolved: $('statTotalSolved'), statSolvedLbl: $('statSolvedLbl'), statAccuracy: $('statAccuracy'),
+        statAccLbl: $('statAccLbl'), statBestStreak: $('statBestStreak'), statStreakLbl: $('statStreakLbl'),
         stickersGrid: $('stickersGrid'), resetProgressBtn: $('resetProgressBtn'), confettiLayer: $('confettiLayer')
       };
 
@@ -1124,72 +1127,61 @@
         return shuffle(Array.from(set));
       }
 
+      function fmtCountdown(sec) {
+        if (sec >= 60) {
+          const m = Math.floor(sec / 60), s = sec % 60;
+          return `${m}:${s < 10 ? '0' + s : s}`;
+        }
+        return `${sec}s`;
+      }
+
       // ================================================================
-      // 1. MATH ENGINE (Scaled across 4–5y, 6–7y, 8–9y, 10–12y)
+      // 1. MATH ENGINE (LTR-safe in Arabic RTL mode!)
       // ================================================================
       function genMathQuestion(age, sub) {
+        const ml = T().mathLabels;
         let pickSub = sub;
         if (pickSub === 'mix') {
-          if (age === 'age4_5') pickSub = pick(['plusminus', 'plusminus', 'compare', 'patterns', 'missing']);
-          else pickSub = pick(ALL_MATH_SUBS);
+          pickSub = age === 'age4_5' ? pick(['plusminus', 'plusminus', 'compare', 'patterns', 'missing']) : pick(ALL_MATH_SUBS);
         }
-        if (age === 'age4_5' && pickSub === 'muldiv') pickSub = 'plusminus';
-        if (age === 'age4_5' && pickSub === 'place') pickSub = 'plusminus';
+        if (age === 'age4_5' && (pickSub === 'muldiv' || pickSub === 'place')) pickSub = 'plusminus';
 
         if (pickSub === 'plusminus') {
           const op = Math.random() < 0.55 ? '+' : '-';
           let a, b, answer, maxB;
-          if (age === 'age4_5') {
-            maxB = 10;
-            if (op === '+') { a = randInt(1, 6); b = randInt(1, 10 - a); answer = a + b; }
-            else { a = randInt(2, 8); b = randInt(1, a - 1); answer = a - b; }
-          } else if (age === 'age6_7') {
-            maxB = 20;
-            if (op === '+') { a = randInt(2, 16); b = randInt(1, 20 - a); answer = a + b; }
-            else { a = randInt(5, 20); b = randInt(1, a); answer = a - b; }
-          } else if (age === 'age8_9') {
-            maxB = 100;
-            if (op === '+') { a = randInt(12, 85); b = randInt(4, 100 - a); answer = a + b; }
-            else { a = randInt(20, 100); b = randInt(5, a - 2); answer = a - b; }
-          } else {
-            maxB = 250;
-            if (op === '+') { a = randInt(35, 160); b = randInt(18, 95); answer = a + b; }
-            else { a = randInt(60, 220); b = randInt(18, a - 10); answer = a - b; }
-          }
+          if (age === 'age4_5') { maxB = 10; if (op === '+') { a = randInt(1, 6); b = randInt(1, 10 - a); answer = a + b; } else { a = randInt(2, 8); b = randInt(1, a - 1); answer = a - b; } }
+          else if (age === 'age6_7') { maxB = 20; if (op === '+') { a = randInt(2, 16); b = randInt(1, 20 - a); answer = a + b; } else { a = randInt(5, 20); b = randInt(1, a); answer = a - b; } }
+          else if (age === 'age8_9') { maxB = 100; if (op === '+') { a = randInt(12, 85); b = randInt(4, 100 - a); answer = a + b; } else { a = randInt(20, 100); b = randInt(5, a - 2); answer = a - b; } }
+          else { maxB = 250; if (op === '+') { a = randInt(35, 160); b = randInt(18, 95); answer = a + b; } else { a = randInt(60, 220); b = randInt(18, a - 10); answer = a - b; } }
           return {
-            subject: 'math', kind: 'number', key: `m:pm:${a}${op}${b}`, answer,
-            subtitle: op === '+' ? 'Addition' : 'Subtraction', stageClass: '',
-            stageHtml: `<span>${a}</span><span class="eq-op ${op === '+' ? 'plus' : 'minus'}">${op === '+' ? '+' : '−'}</span><span>${b}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span>`,
-            hint: (a <= 20 && b <= 20) ? { type: 'plusminus', a, b, op } : { type: 'text', text: `Break into tens and ones: ${a} ${op === '+' ? '+' : '−'} ${b}` },
+            subject: 'math', kind: 'number', key: `m:pm:${a}${op}${b}`, answer, plainPrompt: `${a} ${op === '+' ? '+' : '−'} ${b} = ?`,
+            subtitle: op === '+' ? ml.add : ml.sub, stageClass: '',
+            stageHtml: `<span class="ltr-math"><span>${a}</span><span class="eq-op ${op === '+' ? 'plus' : 'minus'}">${op === '+' ? '+' : '−'}</span><span>${b}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
+            hint: (a <= 20 && b <= 20) ? { type: 'plusminus', a, b, op } : { type: 'text', text: `${a} ${op === '+' ? '+' : '−'} ${b}` },
             options: numChoices(answer, maxB)
           };
         }
 
         if (pickSub === 'missing') {
           const maxTotal = age === 'age4_5' ? 10 : age === 'age6_7' ? 20 : age === 'age8_9' ? 50 : 100;
-          const isPlus = Math.random() < 0.6;
-          if (isPlus) {
+          if (Math.random() < 0.6) {
             const total = randInt(age === 'age4_5' ? 4 : 8, maxTotal);
-            const a = randInt(1, total - 1), b = total - a;
-            const hideFirst = Math.random() < 0.45;
-            const answer = hideFirst ? a : b;
+            const a = randInt(1, total - 1), b = total - a, hideFirst = Math.random() < 0.45, answer = hideFirst ? a : b;
             return {
               subject: 'math', kind: 'number', key: `m:miss:${hideFirst ? '?' : a}+${hideFirst ? b : '?'}=${total}`, answer,
-              subtitle: 'Missing Number', stageClass: '',
-              stageHtml: hideFirst
-                ? `<span id="answerBox" class="answer-box">?</span><span class="eq-op plus">+</span><span>${b}</span><span class="eq-equals">=</span><span>${total}</span>`
-                : `<span>${a}</span><span class="eq-op plus">+</span><span id="answerBox" class="answer-box">?</span><span class="eq-equals">=</span><span>${total}</span>`,
-              hint: { type: 'text', text: `What plus ${hideFirst ? b : a} equals ${total}? (${total} − ${hideFirst ? b : a})` },
+              plainPrompt: hideFirst ? `? + ${b} = ${total}` : `${a} + ? = ${total}`,
+              subtitle: ml.missing, stageClass: '',
+              stageHtml: `<span class="ltr-math">${hideFirst ? `<span id="answerBox" class="answer-box">?</span><span class="eq-op plus">+</span><span>${b}</span>` : `<span>${a}</span><span class="eq-op plus">+</span><span id="answerBox" class="answer-box">?</span>`}<span class="eq-equals">=</span><span>${total}</span></span>`,
+              hint: { type: 'text', text: `${total} − ${hideFirst ? b : a} = ?` },
               options: numChoices(answer, maxTotal)
             };
           } else {
-            const a = randInt(age === 'age4_5' ? 4 : 10, maxTotal);
-            const b = randInt(1, a - 1), diff = a - b;
+            const a = randInt(age === 'age4_5' ? 4 : 10, maxTotal), b = randInt(1, a - 1), diff = a - b;
             return {
-              subject: 'math', kind: 'number', key: `m:miss:${a}-?=${diff}`, answer: b,
-              subtitle: 'Missing Number', stageClass: '',
-              stageHtml: `<span>${a}</span><span class="eq-op minus">−</span><span id="answerBox" class="answer-box">?</span><span class="eq-equals">=</span><span>${diff}</span>`,
-              hint: { type: 'text', text: `Count down from ${a} to ${diff}!` },
+              subject: 'math', kind: 'number', key: `m:miss:${a}-?=${diff}`, answer: b, plainPrompt: `${a} − ? = ${diff}`,
+              subtitle: ml.missing, stageClass: '',
+              stageHtml: `<span class="ltr-math"><span>${a}</span><span class="eq-op minus">−</span><span id="answerBox" class="answer-box">?</span><span class="eq-equals">=</span><span>${diff}</span></span>`,
+              hint: { type: 'text', text: `${a} − ${diff} = ?` },
               options: numChoices(b, maxTotal)
             };
           }
@@ -1198,48 +1190,30 @@
         if (pickSub === 'compare') {
           let lVal, rVal, lTxt, rTxt;
           const wantEq = Math.random() < 0.28;
-          if (age === 'age4_5') {
-            lVal = randInt(1, 10); rVal = wantEq ? lVal : randInt(1, 10);
-            lTxt = String(lVal); rTxt = String(rVal);
-          } else if (age === 'age6_7') {
-            const x = randInt(2, 12), y = randInt(2, 8);
-            lVal = x + y; lTxt = `${x} + ${y}`;
-            rVal = wantEq ? lVal : Math.max(1, lVal + pick([-3, -2, -1, 1, 2, 3]));
-            rTxt = String(rVal);
-          } else if (age === 'age8_9') {
-            const x = randInt(2, 9), y = randInt(2, 6);
-            lVal = x * y; lTxt = `${x} × ${y}`;
-            rVal = wantEq ? lVal : Math.max(2, lVal + pick([-5, -3, -2, 2, 3, 5]));
-            rTxt = String(rVal);
-          } else {
-            const x1 = randInt(4, 12), y1 = randInt(3, 9);
-            lVal = x1 * y1; lTxt = `${x1} × ${y1}`;
-            const x2 = randInt(10, 45), y2 = wantEq ? Math.max(1, lVal - x2) : randInt(10, 45);
-            rVal = wantEq && lVal > x2 ? lVal : x2 + y2;
-            rTxt = wantEq && lVal > x2 ? `${x2} + ${lVal - x2}` : `${x2} + ${y2}`;
-          }
+          if (age === 'age4_5') { lVal = randInt(1, 10); rVal = wantEq ? lVal : randInt(1, 10); lTxt = String(lVal); rTxt = String(rVal); }
+          else if (age === 'age6_7') { const x = randInt(2, 12), y = randInt(2, 8); lVal = x + y; lTxt = `${x} + ${y}`; rVal = wantEq ? lVal : Math.max(1, lVal + pick([-3, -2, -1, 1, 2, 3])); rTxt = String(rVal); }
+          else if (age === 'age8_9') { const x = randInt(2, 9), y = randInt(2, 6); lVal = x * y; lTxt = `${x} × ${y}`; rVal = wantEq ? lVal : Math.max(2, lVal + pick([-5, -3, -2, 2, 3, 5])); rTxt = String(rVal); }
+          else { const x1 = randInt(4, 12), y1 = randInt(3, 9); lVal = x1 * y1; lTxt = `${x1} × ${y1}`; const x2 = randInt(10, 45), y2 = wantEq ? Math.max(1, lVal - x2) : randInt(10, 45); rVal = wantEq && lVal > x2 ? lVal : x2 + y2; rTxt = wantEq && lVal > x2 ? `${x2} + ${lVal - x2}` : `${x2} + ${y2}`; }
           const ans = lVal < rVal ? '<' : lVal > rVal ? '>' : '=';
           return {
-            subject: 'math', kind: 'compare', key: `m:cmp:${lTxt}:${rTxt}`, answer: ans,
-            subtitle: 'Compare (<, =, >)', stageClass: age === 'age4_5' ? '' : 'compact-text',
-            stageHtml: `<span class="seq-chip">${lTxt}</span><span id="answerBox" class="answer-box">?</span><span class="seq-chip">${rTxt}</span>`,
-            hint: { type: 'text', text: `Left = ${lVal}, Right = ${rVal}. The wide side opens to the bigger number!` }
+            subject: 'math', kind: 'compare', key: `m:cmp:${lTxt}:${rTxt}`, answer: ans, plainPrompt: `${lTxt} [?] ${rTxt}`,
+            subtitle: ml.compare, stageClass: age === 'age4_5' ? '' : 'compact-text',
+            stageHtml: `<span class="ltr-math"><span class="seq-chip">${lTxt}</span><span id="answerBox" class="answer-box">?</span><span class="seq-chip">${rTxt}</span></span>`,
+            hint: { type: 'text', text: `${lVal}  vs  ${rVal}` }
           };
         }
 
         if (pickSub === 'muldiv') {
           const isDiv = age !== 'age6_7' && Math.random() < 0.45;
           if (!isDiv) {
-            let a, b;
-            if (age === 'age6_7') { a = pick([2, 3, 5, 10]); b = randInt(1, 7); }
-            else if (age === 'age8_9') { a = randInt(2, 10); b = randInt(2, 10); }
-            else { a = randInt(3, 12); b = randInt(3, 12); }
+            const a = age === 'age6_7' ? pick([2, 3, 5, 10]) : age === 'age8_9' ? randInt(2, 10) : randInt(3, 12);
+            const b = age === 'age6_7' ? randInt(1, 7) : age === 'age8_9' ? randInt(2, 10) : randInt(3, 12);
             const ans = a * b;
             return {
-              subject: 'math', kind: 'number', key: `m:mul:${a}x${b}`, answer: ans,
-              subtitle: 'Times Tables', stageClass: '',
-              stageHtml: `<span>${a}</span><span class="eq-op times">×</span><span>${b}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span>`,
-              hint: ans <= 30 ? { type: 'groups', groups: Math.min(a, b), perGroup: Math.max(a, b) } : { type: 'text', text: `Add ${b} together ${a} times!` },
+              subject: 'math', kind: 'number', key: `m:mul:${a}x${b}`, answer: ans, plainPrompt: `${a} × ${b} = ?`,
+              subtitle: ml.times, stageClass: '',
+              stageHtml: `<span class="ltr-math"><span>${a}</span><span class="eq-op times">×</span><span>${b}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
+              hint: ans <= 30 ? { type: 'groups', groups: Math.min(a, b), perGroup: Math.max(a, b) } : { type: 'text', text: `${a} × ${b}` },
               options: numChoices(ans, 150)
             };
           } else {
@@ -1247,10 +1221,10 @@
             const quotient = age === 'age8_9' ? randInt(2, 9) : randInt(3, 12);
             const dividend = divisor * quotient;
             return {
-              subject: 'math', kind: 'number', key: `m:div:${dividend}/${divisor}`, answer: quotient,
-              subtitle: 'Division', stageClass: '',
-              stageHtml: `<span>${dividend}</span><span class="eq-op div">÷</span><span>${divisor}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span>`,
-              hint: { type: 'text', text: `Think: ${divisor} × ? = ${dividend}` },
+              subject: 'math', kind: 'number', key: `m:div:${dividend}/${divisor}`, answer: quotient, plainPrompt: `${dividend} ÷ ${divisor} = ?`,
+              subtitle: ml.div, stageClass: '',
+              stageHtml: `<span class="ltr-math"><span>${dividend}</span><span class="eq-op div">÷</span><span>${divisor}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
+              hint: { type: 'text', text: `${divisor} × ? = ${dividend}` },
               options: numChoices(quotient, 20)
             };
           }
@@ -1264,55 +1238,49 @@
           else { step = pick([6, 7, 8, 9, 12, 15]); dir = Math.random() < 0.35 ? -1 : 1; start = dir > 0 ? randInt(5, 50) : randInt(step * 4 + 10, 120); }
           const n1 = start, n2 = start + step * dir, n3 = start + step * 2 * dir, ans = start + step * 3 * dir;
           return {
-            subject: 'math', kind: 'number', key: `m:pat:${n1},${n2},${n3}`, answer: ans,
-            subtitle: 'Number Pattern', stageClass: 'compact-text',
-            stageHtml: `<span class="seq-chip">${n1}</span><span class="seq-arrow">→</span><span class="seq-chip">${n2}</span><span class="seq-arrow">→</span><span class="seq-chip">${n3}</span><span class="seq-arrow">→</span><span id="answerBox" class="answer-box">?</span>`,
-            hint: { type: 'text', text: `Each step changes by ${dir > 0 ? `+${step}` : `−${step}`}.` },
+            subject: 'math', kind: 'number', key: `m:pat:${n1},${n2},${n3}`, answer: ans, plainPrompt: `${n1}, ${n2}, ${n3}, ?`,
+            subtitle: ml.pattern, stageClass: 'compact-text',
+            stageHtml: `<span class="ltr-math"><span class="seq-chip">${n1}</span><span class="seq-arrow">→</span><span class="seq-chip">${n2}</span><span class="seq-arrow">→</span><span class="seq-chip">${n3}</span><span class="seq-arrow">→</span><span id="answerBox" class="answer-box">?</span></span>`,
+            hint: { type: 'text', text: `${dir > 0 ? `+${step}` : `−${step}`}` },
             options: numChoices(ans, Math.max(20, ans + step * 2))
           };
         }
 
-        // Place Value / Fractions / Order of Operations
         if (age === 'age6_7') {
           const tens = randInt(1, 8), ones = randInt(1, 9), ans = tens * 10 + ones;
           return {
-            subject: 'math', kind: 'number', key: `m:pv:${tens}:${ones}`, answer: ans,
-            subtitle: 'Tens & Ones', stageClass: 'compact-text',
-            stageHtml: `<span class="pv-pill tens">${tens} tens</span><span>+</span><span class="pv-pill ones">${ones} ones</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span>`,
+            subject: 'math', kind: 'number', key: `m:pv:${tens}:${ones}`, answer: ans, plainPrompt: `${tens} ${ml.tens} + ${ones} ${ml.ones} = ?`,
+            subtitle: ml.pv2, stageClass: 'compact-text',
+            stageHtml: `<span class="ltr-math"><span class="pv-pill tens">${tens} ${ml.tens}</span><span>+</span><span class="pv-pill ones">${ones} ${ml.ones}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
             hint: { type: 'placevalue', tens, ones },
             options: numChoices(ans, 99)
           };
         } else if (age === 'age8_9') {
           const h = randInt(1, 4), t = randInt(1, 9), o = randInt(1, 9), ans = h * 100 + t * 10 + o;
           return {
-            subject: 'math', kind: 'number', key: `m:pv3:${h}:${t}:${o}`, answer: ans,
-            subtitle: 'Hundreds, Tens & Ones', stageClass: 'compact-text',
-            stageHtml: `<span class="pv-pill hundreds">${h * 100}</span><span>+</span><span class="pv-pill tens">${t * 10}</span><span>+</span><span class="pv-pill ones">${o}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span>`,
-            hint: { type: 'text', text: `Combine ${h} hundreds, ${t} tens, and ${o} ones!` },
+            subject: 'math', kind: 'number', key: `m:pv3:${h}:${t}:${o}`, answer: ans, plainPrompt: `${h * 100} + ${t * 10} + ${o} = ?`,
+            subtitle: ml.pv3, stageClass: 'compact-text',
+            stageHtml: `<span class="ltr-math"><span class="pv-pill hundreds">${h * 100}</span><span>+</span><span class="pv-pill tens">${t * 10}</span><span>+</span><span class="pv-pill ones">${o}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
+            hint: { type: 'text', text: `${h * 100} + ${t * 10} + ${o}` },
             options: numChoices(ans, 500)
           };
         } else {
-          // 10-12y: Order of operations OR Fractions/Percentages
           if (Math.random() < 0.5) {
-            const a = randInt(2, 12), b = randInt(2, 8), c = randInt(2, 7);
-            const ans = a + b * c;
+            const a = randInt(2, 12), b = randInt(2, 8), c = randInt(2, 7), ans = a + b * c;
             return {
-              subject: 'math', kind: 'number', key: `m:ooo:${a}+${b}x${c}`, answer: ans,
-              subtitle: 'Order of Operations', stageClass: 'compact-text',
-              stageHtml: `<span>${a}</span><span class="eq-op plus">+</span><span>${b}</span><span class="eq-op times">×</span><span>${c}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span>`,
-              hint: { type: 'text', text: `Multiply FIRST (${b} × ${c} = ${b * c}), then add ${a}!` },
+              subject: 'math', kind: 'number', key: `m:ooo:${a}+${b}x${c}`, answer: ans, plainPrompt: `${a} + ${b} × ${c} = ?`,
+              subtitle: ml.ooo, stageClass: 'compact-text',
+              stageHtml: `<span class="ltr-math"><span>${a}</span><span class="eq-op plus">+</span><span>${b}</span><span class="eq-op times">×</span><span>${c}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
+              hint: { type: 'text', text: `${b} × ${c} = ${b * c}, + ${a}` },
               options: numChoices(ans, 120)
             };
           } else {
-            const pct = pick([10, 25, 50]);
-            const mult = pct === 25 ? 4 : pct === 50 ? 2 : 10;
-            const whole = mult * randInt(2, 12);
-            const ans = (whole * pct) / 100;
+            const pct = pick([10, 25, 50]), mult = pct === 25 ? 4 : pct === 50 ? 2 : 10, whole = mult * randInt(2, 12), ans = (whole * pct) / 100;
             return {
-              subject: 'math', kind: 'number', key: `m:pct:${pct}:${whole}`, answer: ans,
-              subtitle: 'Percentages', stageClass: 'compact-text',
-              stageHtml: `<span class="pv-pill hundreds">${pct}%</span><span>of</span><span class="seq-chip">${whole}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span>`,
-              hint: { type: 'text', text: pct === 50 ? `50% means half of ${whole}!` : pct === 25 ? `25% means divide ${whole} by 4!` : `10% means divide ${whole} by 10!` },
+              subject: 'math', kind: 'number', key: `m:pct:${pct}:${whole}`, answer: ans, plainPrompt: `${pct}% ${ml.ofWord} ${whole} = ?`,
+              subtitle: ml.pct, stageClass: 'compact-text',
+              stageHtml: `<span class="ltr-math"><span class="pv-pill hundreds">${pct}%</span><span>${ml.ofWord}</span><span class="seq-chip">${whole}</span><span class="eq-equals">=</span><span id="answerBox" class="answer-box">?</span></span>`,
+              hint: { type: 'text', text: `${whole} ÷ ${mult}` },
               options: numChoices(ans, whole)
             };
           }
@@ -1320,187 +1288,275 @@
       }
 
       // ================================================================
-      // 2. TIME & MONEY ENGINE (Live SVG Clock + Coins/Bills)
+      // 2. TIME & MONEY ENGINE (Localized EN / AR / FR)
       // ================================================================
-      function fmtTime(h, m) {
-        return `${h}:${m < 10 ? '0' + m : m}`;
-      }
+      function fmtTime(h, m) { return `${h}:${m < 10 ? '0' + m : m}`; }
 
       function genTimeMoneyQuestion(age) {
-        const isClock = Math.random() < 0.58;
-
-        if (isClock) {
+        const ml = T().mathLabels;
+        if (Math.random() < 0.58) {
           let h = randInt(1, 12), m = 0;
           if (age === 'age4_5') m = 0;
           else if (age === 'age6_7') m = pick([0, 30]);
           else if (age === 'age8_9') m = pick([0, 15, 30, 45, 5, 20, 40]);
           else {
-            // 10-12y: elapsed time or 24-hour clock
             if (Math.random() < 0.5) {
-              const h24 = randInt(13, 22);
-              const m24 = pick([0, 15, 30, 45]);
+              const h24 = randInt(13, 22), m24 = pick([0, 15, 30, 45]);
               const ans = `${h24 - 12}:${m24 < 10 ? '0' + m24 : m24} PM`;
               const opts = new Set([ans]);
-              while (opts.size < 4) {
-                const fh = randInt(1, 11);
-                opts.add(`${fh}:${m24 < 10 ? '0' + m24 : m24} ${Math.random() < 0.25 ? 'AM' : 'PM'}`);
-              }
+              while (opts.size < 4) opts.add(`${randInt(1, 11)}:${m24 < 10 ? '0' + m24 : m24} ${Math.random() < 0.25 ? 'AM' : 'PM'}`);
+              const prompt = ml.h24Q(fmtTime(h24, m24));
               return {
-                subject: 'timemoney', kind: 'text', key: `tm:24h:${h24}:${m24}`, answer: ans,
-                subtitle: '24-Hour Clock', stageClass: 'quiz-text',
-                stageHtml: `<div>What is <span class="seq-chip">${fmtTime(h24, m24)}</span> in 12-hour time?</div>`,
-                hint: { type: 'text', text: `Subtract 12 from ${h24} to get the PM hour!` },
-                options: shuffle(Array.from(opts))
+                subject: 'timemoney', kind: 'text', key: `tm:24h:${h24}:${m24}`, answer: ans, plainPrompt: prompt,
+                subtitle: ml.h24Title, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
+                hint: { type: 'text', text: `${h24} − 12 = ${h24 - 12} PM` }, options: shuffle(Array.from(opts))
               };
             }
             m = randInt(0, 11) * 5;
           }
-
-          const ans = fmtTime(h, m);
-          const opts = new Set([ans]);
-          while (opts.size < 4) {
-            const fh = randInt(1, 12);
-            const fm = age === 'age4_5' ? 0 : age === 'age6_7' ? pick([0, 30]) : pick([0, 15, 30, 45, m]);
-            opts.add(fmtTime(fh, fm));
-          }
+          const ans = fmtTime(h, m), opts = new Set([ans]);
+          while (opts.size < 4) opts.add(fmtTime(randInt(1, 12), age === 'age4_5' ? 0 : age === 'age6_7' ? pick([0, 30]) : pick([0, 15, 30, 45, m])));
           return {
-            subject: 'timemoney', kind: 'text', key: `tm:clk:${h}:${m}`, answer: ans,
-            subtitle: 'Tell the Time', stageClass: 'quiz-text',
-            stageHtml: `<div class="clock-stage">${renderClockSVG(h, m)}<div>What time does the clock show?</div></div>`,
-            hint: { type: 'text', text: `Short hand points to hour ${h}; long hand shows ${m === 0 ? "o'clock (:00)" : `:${m < 10 ? '0' + m : m}`}.` },
-            options: shuffle(Array.from(opts))
+            subject: 'timemoney', kind: 'text', key: `tm:clk:${h}:${m}`, answer: ans, plainPrompt: `${ml.clockQ} (${ans})`,
+            subtitle: ml.tellTime, stageClass: 'quiz-text',
+            stageHtml: `<div class="clock-stage">${renderClockSVG(h, m)}<div>${escapeHtml(ml.clockQ)}</div></div>`,
+            hint: { type: 'text', text: `${h} : ${m < 10 ? '0' + m : m}` }, options: shuffle(Array.from(opts))
           };
         }
 
-        // Money counting & change
         if (age === 'age4_5') {
           const count = randInt(2, 7);
           const coinsHtml = Array.from({ length: count }, () => `<span class="coin-chip">$1</span>`).join('');
           return {
-            subject: 'timemoney', kind: 'text', key: `tm:m4:${count}`, answer: `$${count}`,
-            subtitle: 'Count the Coins', stageClass: 'quiz-text',
-            stageHtml: `<div class="clock-stage"><div>How many dollars in total?</div><div class="coin-tray">${coinsHtml}</div></div>`,
-            hint: { type: 'text', text: `Count each $1 coin one by one!` },
-            options: shuffle(numChoices(count, 10).map(n => `$${n}`))
+            subject: 'timemoney', kind: 'text', key: `tm:m4:${count}`, answer: `$${count}`, plainPrompt: `${ml.countCoinsQ} (${count} × $1)`,
+            subtitle: ml.countCoins, stageClass: 'quiz-text',
+            stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countCoinsQ)}</div><div class="coin-tray">${coinsHtml}</div></div>`,
+            hint: { type: 'text', text: `${count} × $1` }, options: shuffle(numChoices(count, 10).map(n => `$${n}`))
           };
         }
-
         if (age === 'age6_7') {
           const n5 = randInt(1, 3), n1 = randInt(1, 4), total = n5 * 5 + n1;
-          const tray = [
-            ...Array.from({ length: n5 }, () => `<span class="bill-chip">$5</span>`),
-            ...Array.from({ length: n1 }, () => `<span class="coin-chip">$1</span>`)
-          ].join('');
+          const tray = [...Array.from({ length: n5 }, () => `<span class="bill-chip">$5</span>`), ...Array.from({ length: n1 }, () => `<span class="coin-chip">$1</span>`)].join('');
           return {
-            subject: 'timemoney', kind: 'text', key: `tm:m6:${n5}:${n1}`, answer: `$${total}`,
-            subtitle: 'Count Money', stageClass: 'quiz-text',
-            stageHtml: `<div class="clock-stage"><div>How much money is shown?</div><div class="coin-tray">${tray}</div></div>`,
-            hint: { type: 'text', text: `${n5} × $5 = $${n5 * 5}, plus ${n1} × $1 = $${total}!` },
-            options: shuffle(numChoices(total, 30).map(n => `$${n}`))
+            subject: 'timemoney', kind: 'text', key: `tm:m6:${n5}:${n1}`, answer: `$${total}`, plainPrompt: `${ml.countMoneyQ} (${n5}×$5 + ${n1}×$1)`,
+            subtitle: ml.countMoney, stageClass: 'quiz-text',
+            stageHtml: `<div class="clock-stage"><div>${escapeHtml(ml.countMoneyQ)}</div><div class="coin-tray">${tray}</div></div>`,
+            hint: { type: 'text', text: `$${n5 * 5} + $${n1}` }, options: shuffle(numChoices(total, 30).map(n => `$${n}`))
           };
         }
-
         if (age === 'age8_9') {
           const paid = pick([20, 50]), cost = randInt(6, paid - 3), change = paid - cost;
+          const prompt = ml.changeQ(cost, paid);
           return {
-            subject: 'timemoney', kind: 'text', key: `tm:m8:${paid}:${cost}`, answer: `$${change}`,
-            subtitle: 'Making Change', stageClass: 'quiz-text',
-            stageHtml: `<div>A toy costs <span class="pv-pill ones">$${cost}</span>. You pay with <span class="bill-chip">$${paid}</span>. What is your change?</div>`,
-            hint: { type: 'text', text: `Subtract: $${paid} − $${cost}` },
-            options: shuffle(numChoices(change, paid).map(n => `$${n}`))
+            subject: 'timemoney', kind: 'text', key: `tm:m8:${paid}:${cost}`, answer: `$${change}`, plainPrompt: prompt,
+            subtitle: ml.changeTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
+            hint: { type: 'text', text: `$${paid} − $${cost}` }, options: shuffle(numChoices(change, paid).map(n => `$${n}`))
           };
         }
-
-        // 10-12y: Multi-item shopping & change
         const qty = randInt(2, 4), price = randInt(4, 12), totalCost = qty * price;
-        const paid = totalCost <= 20 ? 20 : totalCost <= 50 ? 50 : 100;
-        const change = paid - totalCost;
+        const paid = totalCost <= 20 ? 20 : totalCost <= 50 ? 50 : 100, change = paid - totalCost;
+        const prompt = ml.shopQ(qty, price, paid);
         return {
-          subject: 'timemoney', kind: 'text', key: `tm:m10:${qty}:${price}:${paid}`, answer: `$${change}`,
-          subtitle: 'Smart Shopper', stageClass: 'quiz-text',
-          stageHtml: `<div>You buy <b>${qty}</b> books at <b>$${price}</b> each and pay with <span class="bill-chip">$${paid}</span>. Change?</div>`,
-          hint: { type: 'text', text: `Total cost is ${qty} × $${price} = $${totalCost}. Change = $${paid} − $${totalCost}!` },
-          options: shuffle(numChoices(change, paid).map(n => `$${n}`))
+          subject: 'timemoney', kind: 'text', key: `tm:m10:${qty}:${price}:${paid}`, answer: `$${change}`, plainPrompt: prompt,
+          subtitle: ml.shopTitle, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(prompt)}</div>`,
+          hint: { type: 'text', text: `${qty} × $${price} = $${totalCost}; $${paid} − $${totalCost}` }, options: shuffle(numChoices(change, paid).map(n => `$${n}`))
         };
       }
 
       // ================================================================
-      // 3. CURATED SUBJECTS ENGINE (English, Science, World, Logic)
+      // 3. CURATED SUBJECTS ENGINE (EN/AR/FR Language + Localized Banks)
       // ================================================================
+      function getBankPool(subject, age) {
+        const base = window.QUEST_BANKS || {};
+        const extra = window.QUEST_BANKS_EXTRA || {};
+        if (subject === 'english') return (base.english && base.english[age]) || [];
+        if (subject === 'arabic') return (extra.arabic && extra.arabic[age]) || [];
+        if (subject === 'french') return (extra.french && extra.french[age]) || [];
+        // Knowledge subjects adapt to selected UI language (ar -> *_ar, fr -> *_fr, en -> base)
+        if (store.lang === 'ar' && extra[`${subject}_ar`] && extra[`${subject}_ar`][age]) return extra[`${subject}_ar`][age];
+        if (store.lang === 'fr' && extra[`${subject}_fr`] && extra[`${subject}_fr`][age]) return extra[`${subject}_fr`][age];
+        return (base[subject] && base[subject][age]) || [];
+      }
+
       function genBankQuestion(subject, age) {
-        const pool = (window.QUEST_BANKS && window.QUEST_BANKS[subject] && window.QUEST_BANKS[subject][age]) || [];
+        const pool = getBankPool(subject, age);
         const fresh = pool.filter(item => !state.recentKeys.includes(`${subject}:${item.q}`));
         const item = pick(fresh.length > 0 ? fresh : pool);
         return {
-          subject,
-          kind: 'text',
-          key: `${subject}:${item.q}`,
-          answer: item.ans,
-          subtitle: item.sub,
-          stageClass: 'quiz-text',
-          stageHtml: `<div>${escapeHtml(item.q)}</div>`,
-          hint: { type: 'text', text: item.hint },
-          options: shuffle(item.opts)
+          subject, kind: 'text', key: `${subject}:${item.q}`, answer: item.ans, plainPrompt: item.q,
+          subtitle: item.sub, stageClass: 'quiz-text', stageHtml: `<div>${escapeHtml(item.q)}</div>`,
+          hint: { type: 'text', text: item.hint }, options: shuffle(item.opts)
         };
       }
 
       function generateQuestion() {
         let q, attempts = 0;
         do {
-          const chosenSubj = state.subject === 'all' ? pick(ALL_SUBJECTS) : state.subject;
-          if (chosenSubj === 'math') q = genMathQuestion(state.ageLevel, state.mathSub);
+          let chosenSubj;
+          if (state.gameMode === 'exam') {
+            chosenSubj = state.examFields[state.qIndex % state.examFields.length];
+            if (attempts > 0) chosenSubj = pick(state.examFields);
+          } else {
+            chosenSubj = state.subject === 'all' ? pick(ALL_SUBJECTS) : state.subject;
+          }
+          if (chosenSubj === 'math') q = genMathQuestion(state.ageLevel, state.gameMode === 'exam' ? 'mix' : state.mathSub);
           else if (chosenSubj === 'timemoney') q = genTimeMoneyQuestion(state.ageLevel);
           else q = genBankQuestion(chosenSubj, state.ageLevel);
           attempts++;
-        } while (state.recentKeys.includes(q.key) && attempts < 12);
+        } while (state.recentKeys.includes(q.key) && attempts < 14);
 
         state.recentKeys.push(q.key);
-        if (state.recentKeys.length > 10) state.recentKeys.shift();
+        if (state.recentKeys.length > 14) state.recentKeys.shift();
         return q;
       }
 
-      // --- UI Updates ---
-      function updateHeaderAndHome() {
+      // ================================================================
+      // 4. I18N & UI SYNC
+      // ================================================================
+      function applyLanguageAndUI() {
+        const t = T();
         const p = activePlayer();
+        document.documentElement.lang = store.lang;
+        document.documentElement.dir = t.dir;
+
+        document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === store.lang)));
+
         els.activeAvatarDot.textContent = p.avatar;
         els.activePlayerName.textContent = p.name;
-        els.heroGreeting.textContent = `Hi, ${p.name}! ${p.avatar}`;
+        els.heroGreeting.textContent = `${t.hi(p.name)} ${p.avatar}`;
+        els.heroSub.textContent = t.heroSub;
         els.totalStarsVal.textContent = String(p.totalStars);
         els.streakVal.textContent = String(state.streak);
         els.soundIcon.textContent = store.soundOn ? '🔊' : '🔇';
-        els.soundBtn.setAttribute('aria-label', store.soundOn ? 'Sound On' : 'Sound Off');
 
+        els.secAgeLbl.textContent = t.secAge;
+        els.secModeLbl.textContent = t.secMode;
+        els.mathFocusLbl.textContent = t.mathFocus;
+        els.questionsLbl.textContent = t.questionsLabel;
+        els.challengeTimeLbl.textContent = t.timeLabel;
+        els.examTimeLbl.textContent = t.timeLabel;
+        els.examNoLimitBtn.textContent = t.noLimit;
+
+        for (const k of Object.keys(AGE_META)) {
+          const nEl = document.querySelector(`[data-i18n-age="${k}"]`);
+          const sEl = document.querySelector(`[data-i18n-agesub="${k}"]`);
+          if (nEl) nEl.textContent = t.ages[k].name;
+          if (sEl) sEl.textContent = t.ages[k].sub;
+        }
         document.querySelectorAll('[data-age]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.age === state.ageLevel)));
-        document.querySelectorAll('[data-subject]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.subject === state.subject)));
-        els.mathSubWrap.hidden = state.subject !== 'math';
 
-        els.homeBestScoreTag.textContent = `Best: ${p.bestChallenge[state.ageLevel] || 0}`;
+        els.modeQuestTitle.textContent = t.modes.quest.title;
+        els.modeQuestDesc.textContent = t.modes.quest.desc;
+        els.modeChallengeTitle.textContent = t.modes.challenge.title;
+        els.modeChallengeDesc.textContent = t.modes.challenge.desc;
+        els.modeExamTitle.textContent = t.modes.exam.title;
+        els.modeExamDesc.textContent = t.modes.exam.desc;
+        els.homeBestScoreTag.textContent = t.bestTag(p.bestChallenge[state.ageLevel] || 0);
 
+        document.querySelectorAll('[data-gamemode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gamemode === state.gameMode)));
+        document.querySelectorAll('[data-qcount]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.qcount) === state.questionCount)));
+        document.querySelectorAll('[data-ctime]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.ctime) === state.challengeSeconds)));
+        document.querySelectorAll('[data-etime]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.etime) === state.examSeconds)));
+
+        const isExam = state.gameMode === 'exam';
         const isChallenge = state.gameMode === 'challenge';
+        els.questionCountRow.hidden = isChallenge;
+        els.challengeTimeRow.hidden = !isChallenge;
+        els.examTimeRow.hidden = !isExam;
+
+        els.secSubjectLbl.textContent = isExam ? t.secExamFields : t.secSubject;
+        els.selectAllExamBtn.hidden = !isExam;
+        els.allSubjectsBtn.hidden = isExam;
+        els.topicsGrid.classList.toggle('exam-mode-active', isExam);
+        els.examFieldWarn.textContent = t.selectOneField;
+        els.examFieldWarn.hidden = true;
+
+        for (const k of [...ALL_SUBJECTS, 'all']) {
+          const nEl = document.querySelector(`[data-i18n-subj="${k}"]`);
+          const eEl = document.querySelector(`[data-i18n-subjex="${k}"]`);
+          if (nEl) nEl.textContent = t.subjects[k].name;
+          if (eEl) eEl.textContent = t.subjects[k].ex;
+        }
+
+        document.querySelectorAll('[data-subject]').forEach(btn => {
+          const s = btn.dataset.subject;
+          if (isExam) {
+            const checked = state.examFields.includes(s);
+            btn.classList.toggle('exam-checked', checked);
+            btn.setAttribute('aria-pressed', String(checked));
+          } else {
+            btn.classList.remove('exam-checked');
+            btn.setAttribute('aria-pressed', String(s === state.subject));
+          }
+        });
+
+        document.querySelectorAll('[data-mathsub]').forEach(btn => {
+          btn.textContent = t.mathSubs[btn.dataset.mathsub];
+          btn.setAttribute('aria-pressed', String(btn.dataset.mathsub === state.mathSub));
+        });
+        els.mathSubWrap.hidden = isExam || state.subject !== 'math';
+
         els.startQuestBtn.classList.toggle('challenge-cta', isChallenge);
-        els.startCtaIcon.textContent = isChallenge ? '⚡' : '▶';
-        els.startCtaText.textContent = isChallenge ? 'Start 60-Second Challenge!' : 'Start 10-Question Quest!';
+        els.startQuestBtn.classList.toggle('exam-cta', isExam);
+        els.startCtaIcon.textContent = isChallenge ? '⚡' : isExam ? '📝' : '▶';
+        els.startCtaText.textContent = isChallenge
+          ? t.startChallenge(state.challengeSeconds)
+          : isExam
+            ? t.startExam(state.questionCount, state.examFields.length)
+            : t.startQuest(state.questionCount);
+
+        // Gameplay & Dialog labels
+        els.homeBtnLbl.textContent = t.homeBtn;
+        els.cmpLessLbl.textContent = t.less;
+        els.cmpEqLbl.textContent = t.equal;
+        els.cmpGtLbl.textContent = t.greater;
+        els.padClearBtn.textContent = t.clear;
+        els.checkPadBtn.textContent = t.checkAns;
+        els.playersDialogTitle.textContent = t.playersTitle;
+        els.addPlayerLabel.textContent = t.addPlayerLabel;
+        els.newPlayerName.placeholder = t.addPlayerPh;
+        els.childAgeLabel.textContent = t.childAgeLabel;
+        els.pickAvatarLbl.textContent = t.pickAvatar;
+        els.addSwitchBtn.textContent = t.addSwitchBtn;
+        els.stickersDialogTitle.textContent = t.trophiesTitle;
+        els.tabLeaderboardBtn.textContent = t.tabScores;
+        els.tabStickersBtn.textContent = t.tabStickers;
+        els.statSolvedLbl.textContent = t.solvedLbl;
+        els.statAccLbl.textContent = t.accuracyLbl;
+        els.statStreakLbl.textContent = t.bestStreakLbl;
+        els.backHomeDialogBtn.textContent = t.backHome;
+        els.breakdownTitleLbl.textContent = t.breakdownTitle;
+        els.reviewTitleLbl.textContent = t.reviewTitle;
       }
 
-      function renderProgressTrack() {
-        els.questionCounter.textContent = `Question ${Math.min(state.qIndex + 1, ROUND_SIZE)} of ${ROUND_SIZE}`;
-        els.roundScoreLabel.textContent = `⭐ ${state.roundStars} / ${ROUND_SIZE}`;
-        els.starTrack.innerHTML = '';
-        for (let i = 0; i < ROUND_SIZE; i++) {
-          const slot = document.createElement('div');
-          slot.className = 'star-slot' + (i < state.qIndex ? ' done' : i === state.qIndex ? ' current' : '');
-          els.starTrack.appendChild(slot);
+      function renderProgressBar() {
+        const t = T();
+        const total = state.questionCount;
+        const isExam = state.gameMode === 'exam';
+        els.questionCounter.textContent = isExam
+          ? t.examProgress(Math.min(state.qIndex + 1, total), total)
+          : t.qOf(Math.min(state.qIndex + 1, total), total);
+
+        els.roundScoreLabel.hidden = isExam;
+        els.roundScoreLabel.textContent = `⭐ ${state.roundStars} / ${total}`;
+        els.examClockPill.hidden = !(isExam && state.examSeconds > 0);
+        if (isExam && state.examSeconds > 0) {
+          els.examClockVal.textContent = fmtCountdown(state.timeLeft);
+          const tone = state.timeLeft <= 20 ? 'low' : state.timeLeft <= 60 ? 'warn' : '';
+          els.examClockPill.className = 'hud-timer-pill' + (tone ? ' ' + tone : '');
         }
+        els.progressBarFill.className = `progress-bar-fill${isExam ? ' exam-bar' : ''}`;
+        els.progressBarFill.style.width = `${Math.min(100, (state.qIndex / total) * 100)}%`;
       }
 
       function renderChallengeHud() {
-        const p = activePlayer();
+        const p = activePlayer(), t = T();
         const best = Math.max(p.bestChallenge[state.ageLevel] || 0, state.challengeScore);
         els.challengeScoreVal.textContent = String(state.challengeScore);
-        els.challengeBestLabel.textContent = `Best (${AGES[state.ageLevel].short}): ${best} pts`;
-        els.challengeTimeVal.textContent = `${state.challengeTimeLeft}s`;
-        els.challengeTimerFill.style.width = `${Math.max(0, Math.min(100, (state.challengeTimeLeft / CHALLENGE_SECONDS) * 100))}%`;
-        const tone = state.challengeTimeLeft <= 10 ? 'low' : state.challengeTimeLeft <= 20 ? 'warn' : '';
+        els.challengeBestLabel.textContent = `${t.bestTag(best)} (${t.ages[state.ageLevel].short})`;
+        els.challengeTimeVal.textContent = fmtCountdown(state.timeLeft);
+        els.challengeTimerFill.style.width = `${Math.max(0, Math.min(100, (state.timeLeft / state.timerMax) * 100))}%`;
+        const tone = state.timeLeft <= 10 ? 'low' : state.timeLeft <= 20 ? 'warn' : '';
         els.challengeTimerPill.className = 'hud-timer-pill' + (tone ? ' ' + tone : '');
         els.challengeTimerFill.className = 'timer-fill' + (tone ? ' ' + tone : '');
       }
@@ -1514,30 +1570,31 @@
       }
 
       function renderVisualHelper() {
-        const q = state.currentQ, hint = q && q.hint;
-        els.hintToggleBtn.hidden = !hint;
-        if (!hint || !state.showHint) {
+        const q = state.currentQ, hint = q && q.hint, t = T();
+        const allowHint = state.gameMode !== 'exam' && Boolean(hint);
+        els.hintToggleBtn.hidden = !allowHint;
+        if (!allowHint || !state.showHint) {
           els.visualHelper.hidden = true;
           els.hintToggleBtn.setAttribute('aria-pressed', 'false');
-          els.hintToggleBtn.textContent = '💡 Show Hint';
+          els.hintToggleBtn.textContent = t.showHint;
           return;
         }
         els.visualHelper.hidden = false;
         els.hintToggleBtn.setAttribute('aria-pressed', 'true');
-        els.hintToggleBtn.textContent = '💡 Hide Hint';
+        els.hintToggleBtn.textContent = t.hideHint;
         els.dotGroups.innerHTML = '';
 
         if (hint.type === 'plusminus') {
           if (hint.op === '+') {
-            els.helperCaption.textContent = `Count ${hint.a} orange + ${hint.b} blue dots!`;
+            els.helperCaption.textContent = `${hint.a} + ${hint.b}`;
             const g1 = document.createElement('div'); g1.className = 'dot-group';
             for (let i = 0; i < hint.a; i++) { const d = document.createElement('span'); d.className = 'count-dot a'; d.textContent = String(i + 1); g1.appendChild(d); }
-            const plusBadge = document.createElement('span'); plusBadge.className = 'dot-op-badge'; plusBadge.textContent = '+';
+            const plusB = document.createElement('span'); plusB.className = 'dot-op-badge'; plusB.textContent = '+';
             const g2 = document.createElement('div'); g2.className = 'dot-group';
             for (let i = 0; i < hint.b; i++) { const d = document.createElement('span'); d.className = 'count-dot b'; d.textContent = String(i + 1); g2.appendChild(d); }
-            els.dotGroups.append(g1, plusBadge, g2);
+            els.dotGroups.append(g1, plusB, g2);
           } else {
-            els.helperCaption.textContent = `Start with ${hint.a}, take away ${hint.b} crossed-out dots!`;
+            els.helperCaption.textContent = `${hint.a} − ${hint.b}`;
             const g = document.createElement('div'); g.className = 'dot-group'; g.style.maxWidth = '330px';
             const remain = hint.a - hint.b;
             for (let i = 0; i < hint.a; i++) {
@@ -1549,14 +1606,14 @@
             els.dotGroups.appendChild(g);
           }
         } else if (hint.type === 'groups') {
-          els.helperCaption.textContent = `${hint.groups} equal groups of ${hint.perGroup} dots!`;
+          els.helperCaption.textContent = `${hint.groups} × ${hint.perGroup}`;
           for (let gIdx = 0; gIdx < hint.groups; gIdx++) {
             const g = document.createElement('div'); g.className = 'dot-group';
             for (let i = 0; i < hint.perGroup; i++) { const d = document.createElement('span'); d.className = 'count-dot p'; d.textContent = '•'; g.appendChild(d); }
             els.dotGroups.appendChild(g);
           }
         } else if (hint.type === 'placevalue') {
-          els.helperCaption.textContent = `${hint.tens} ten-rods (10 each) and ${hint.ones} one-cubes!`;
+          els.helperCaption.textContent = `${hint.tens} × 10 + ${hint.ones} × 1`;
           if (hint.tens > 0) {
             const gT = document.createElement('div'); gT.className = 'dot-group'; gT.style.maxWidth = '230px';
             for (let i = 0; i < hint.tens; i++) { const r = document.createElement('span'); r.className = 'ten-rod'; r.textContent = '10'; gT.appendChild(r); }
@@ -1573,22 +1630,21 @@
       }
 
       function renderInputControls() {
-        const q = state.currentQ;
+        const q = state.currentQ, t = T();
         const isCompare = q && q.kind === 'compare';
         const canNumpad = q && q.kind === 'number';
         els.switchModeBtn.hidden = !canNumpad;
 
         if (isCompare) {
           els.choicesGrid.hidden = true; els.numpadWrap.hidden = true; els.compareGrid.hidden = false;
-          els.compareGrid.querySelectorAll('button').forEach(b => { b.disabled = false; b.classList.remove('is-correct', 'is-wrong'); });
+          els.compareGrid.querySelectorAll('button').forEach(b => { b.disabled = false; b.classList.remove('is-correct', 'is-wrong', 'is-recorded'); });
           return;
         }
-
         els.compareGrid.hidden = true;
         const usePad = canNumpad && state.inputMode === 'numpad';
         els.choicesGrid.hidden = usePad;
         els.numpadWrap.hidden = !usePad;
-        els.switchModeLabel.textContent = usePad ? 'Use Choices' : 'Use Number Pad';
+        els.switchModeLabel.textContent = usePad ? t.useChoices : t.usePad;
         els.switchModeBtn.firstElementChild.textContent = usePad ? '🎯' : '🔢';
       }
 
@@ -1615,25 +1671,27 @@
         setTimeout(() => { els.confettiLayer.innerHTML = ''; }, 2400);
       }
 
-      function stopChallengeTimer() { if (state.challengeTimerId !== null) { clearInterval(state.challengeTimerId); state.challengeTimerId = null; } }
-      function startChallengeTimer() {
-        stopChallengeTimer();
-        state.challengeTimeLeft = CHALLENGE_SECONDS;
-        renderChallengeHud();
-        state.challengeTimerId = setInterval(() => {
-          state.challengeTimeLeft--;
-          if (state.challengeTimeLeft > 0 && state.challengeTimeLeft <= 5) SFX.tick();
-          renderChallengeHud();
-          if (state.challengeTimeLeft <= 0) { stopChallengeTimer(); state.locked = true; finishSession(); }
+      function stopTimer() { if (state.timerId !== null) { clearInterval(state.timerId); state.timerId = null; } }
+      function startTimer(seconds) {
+        stopTimer();
+        state.timeLeft = seconds;
+        state.timerMax = seconds;
+        if (state.gameMode === 'challenge') renderChallengeHud(); else renderProgressBar();
+        state.timerId = setInterval(() => {
+          state.timeLeft--;
+          if (state.timeLeft > 0 && state.timeLeft <= 5) SFX.tick();
+          if (state.gameMode === 'challenge') renderChallengeHud(); else renderProgressBar();
+          if (state.timeLeft <= 0) { stopTimer(); state.locked = true; finishSession(); }
         }, 1000);
       }
 
       function loadQuestion() {
+        const t = T();
         state.locked = false; state.hadMistakeOnCurrent = false; state.padValue = '';
         state.currentQ = generateQuestion();
-        const q = state.currentQ, ag = AGES[state.ageLevel], sb = SUBJECTS[q.subject];
+        const q = state.currentQ;
 
-        els.activeLevelTag.textContent = `${ag.emoji} ${ag.short} · ${sb.emoji} ${sb.name}`;
+        els.activeLevelTag.textContent = `${AGE_META[state.ageLevel].emoji} ${t.ages[state.ageLevel].short} · ${SUBJ_ICONS[q.subject]} ${t.subjects[q.subject].name}`;
         if (q.subtitle) { els.promptSubtitle.textContent = q.subtitle; els.promptSubtitle.hidden = false; }
         else { els.promptSubtitle.hidden = true; }
 
@@ -1643,7 +1701,7 @@
         state.showHint = state.gameMode === 'quest' && state.ageLevel === 'age4_5' &&
           q.hint && (q.hint.type === 'plusminus' || q.hint.type === 'placevalue');
 
-        if (state.gameMode === 'quest') renderProgressTrack(); else renderChallengeHud();
+        if (state.gameMode === 'challenge') renderChallengeHud(); else renderProgressBar();
         renderVisualHelper(); renderInputControls();
 
         if (q.kind !== 'compare') {
@@ -1660,9 +1718,8 @@
         }
 
         setFeedback(
-          state.gameMode === 'challenge'
-            ? 'Go fast! Streaks give bonus points & +3s time!'
-            : 'Pick the right answer!',
+          state.gameMode === 'exam' ? t.examNoHint :
+          state.gameMode === 'challenge' ? t.goFast : t.pickRight,
           'think'
         );
       }
@@ -1677,9 +1734,45 @@
 
       function handleAnswer(val, clickedBtn = null) {
         if (state.locked) return;
-        const q = state.currentQ, p = activePlayer(), ansBox = getAnswerBox();
+        const q = state.currentQ, p = activePlayer(), ansBox = getAnswerBox(), t = T();
         p.totalAttempts++;
 
+        // --- EXAM MODE: 1 single try per question, records breakdown & mistakes ---
+        if (state.gameMode === 'exam') {
+          state.locked = true;
+          const isRight = val === q.answer;
+          if (!state.examBySubject[q.subject]) state.examBySubject[q.subject] = { correct: 0, total: 0 };
+          state.examBySubject[q.subject].total++;
+
+          if (isRight) {
+            SFX.correct(); haptic(18);
+            state.examCorrect++; state.roundStars++; state.streak++;
+            if (state.streak > state.roundBestStreak) state.roundBestStreak = state.streak;
+            if (state.streak > p.bestStreak) p.bestStreak = state.streak;
+            p.totalSolved++; p.totalStars++;
+            p.subjectSolved[q.subject] = (p.subjectSolved[q.subject] || 0) + 1;
+            state.examBySubject[q.subject].correct++;
+            if (ansBox) { ansBox.textContent = String(val); ansBox.className = 'answer-box correct'; }
+          } else {
+            SFX.tap(); haptic(24);
+            state.streak = 0;
+            state.examMistakes.push({ subject: q.subject, prompt: q.plainPrompt, yours: String(val), correct: String(q.answer) });
+            if (ansBox) { ansBox.textContent = String(val); }
+          }
+
+          if (clickedBtn) clickedBtn.classList.add('is-recorded');
+          checkNewStickers(p); persistStore(); applyLanguageAndUI();
+
+          setTimeout(() => {
+            if (state.screen !== 'game') return;
+            state.qIndex++;
+            if (state.qIndex >= state.questionCount) finishSession();
+            else loadQuestion();
+          }, 360);
+          return;
+        }
+
+        // --- PRACTICE & CHALLENGE MODES ---
         if (val === q.answer) {
           state.locked = true; SFX.correct(); haptic(22);
           if (ansBox) { ansBox.textContent = String(q.answer); ansBox.className = 'answer-box correct'; triggerAnim(ansBox, 'anim-pop'); }
@@ -1696,40 +1789,40 @@
           } else { state.streak = 0; }
 
           if (state.gameMode === 'challenge') {
-            const gained = AGES[state.ageLevel].basePts + (state.streak > 1 ? Math.min(state.streak - 1, 5) * 5 : 0);
+            const gained = AGE_META[state.ageLevel].basePts + (state.streak > 1 ? Math.min(state.streak - 1, 5) * 5 : 0);
             state.challengeScore += gained;
-            let timeBonusMsg = '';
+            let bonusTxt = '';
             if (state.streak > 0 && state.streak % 5 === 0) {
-              state.challengeTimeLeft = Math.min(CHALLENGE_SECONDS + 15, state.challengeTimeLeft + 3);
-              timeBonusMsg = ' · +3s ⏱️';
+              state.timeLeft = Math.min(state.timerMax + 20, state.timeLeft + 3);
+              bonusTxt = ' · +3s ⏱️';
             }
-            showPointsToast(`+${gained} pts${timeBonusMsg}`);
+            showPointsToast(`+${gained} pts${bonusTxt}`);
             if (state.challengeScore > (p.bestChallenge[state.ageLevel] || 0)) p.bestChallenge[state.ageLevel] = state.challengeScore;
             renderChallengeHud();
           }
 
-          setFeedback(pick(PRAISE) + (state.streak >= 3 ? ` 🔥 ${state.streak} in a row!` : ''), 'cheer', 'good');
-          checkNewStickers(p); persistStore(); updateHeaderAndHome();
-          if (state.gameMode === 'quest') renderProgressTrack();
+          setFeedback(pick(t.praise) + (state.streak >= 3 ? ` 🔥 ${state.streak}!` : ''), 'cheer', 'good');
+          checkNewStickers(p); persistStore(); applyLanguageAndUI();
+          if (state.gameMode === 'quest') renderProgressBar();
           if (state.streak > 0 && state.streak % 5 === 0) spawnConfetti(16);
 
           setTimeout(() => {
             if (state.screen !== 'game') return;
-            if (state.gameMode === 'challenge') { if (state.challengeTimeLeft > 0) loadQuestion(); }
-            else { state.qIndex++; if (state.qIndex >= ROUND_SIZE) finishSession(); else loadQuestion(); }
-          }, state.gameMode === 'challenge' ? 420 : 880);
+            if (state.gameMode === 'challenge') { if (state.timeLeft > 0) loadQuestion(); }
+            else { state.qIndex++; if (state.qIndex >= state.questionCount) finishSession(); else loadQuestion(); }
+          }, state.gameMode === 'challenge' ? 400 : 860);
         } else {
           state.hadMistakeOnCurrent = true; state.streak = 0; SFX.wrong(); haptic(38);
           if (ansBox) { ansBox.textContent = String(val); ansBox.className = 'answer-box wrong'; triggerAnim(ansBox, 'anim-wiggle'); }
           if (clickedBtn) { clickedBtn.classList.add('is-wrong'); clickedBtn.disabled = true; } else { state.padValue = ''; }
           if (state.gameMode === 'quest' && q.hint && !state.showHint) { state.showHint = true; renderVisualHelper(); }
-          setFeedback(pick(ENCOURAGE), 'oops', 'try-again');
-          persistStore(); updateHeaderAndHome();
+          setFeedback(pick(t.encourage), 'oops', 'try-again');
+          persistStore(); applyLanguageAndUI();
         }
       }
 
       function renderLeaderboardInto(container, ageKey, maxItems = 10) {
-        const activeId = activePlayer().id;
+        const activeId = activePlayer().id, t = T();
         const ranked = [...store.players].sort((a, b) => {
           const d = (b.bestChallenge[ageKey] || 0) - (a.bestChallenge[ageKey] || 0);
           return d !== 0 ? d : b.totalStars - a.totalStars;
@@ -1740,70 +1833,128 @@
           const score = pl.bestChallenge[ageKey] || 0;
           const row = document.createElement('div');
           row.className = `lb-row${idx === 0 && score > 0 ? ' top1' : ''}${pl.id === activeId ? ' me' : ''}`;
-          row.innerHTML = `<span class="lb-rank">${idx < 3 ? medals[idx] : idx + 1}</span><span style="font-size:1.3rem;" aria-hidden="true">${escapeHtml(pl.avatar)}</span><div class="player-row-meta"><div class="player-row-name">${escapeHtml(pl.name)}${pl.id === activeId ? ' (You)' : ''}</div><div class="player-row-stats">⭐ ${pl.totalStars} stars · ${AGES[pl.ageLevel].short}</div></div><span class="lb-score">${score} pts</span>`;
+          row.innerHTML = `<span class="lb-rank">${idx < 3 ? medals[idx] : idx + 1}</span><span style="font-size:1.28rem;" aria-hidden="true">${escapeHtml(pl.avatar)}</span><div class="player-row-meta"><div class="player-row-name">${escapeHtml(pl.name)}</div><div class="player-row-stats">⭐ ${pl.totalStars} · ${t.ages[pl.ageLevel].short}</div></div><span class="lb-score">${score} pts</span>`;
           container.appendChild(row);
         });
       }
 
       function finishSession() {
-        stopChallengeTimer();
-        const p = activePlayer(), isChallenge = state.gameMode === 'challenge';
-        if (!isChallenge && state.roundFirstTry === ROUND_SIZE) p.perfectRounds++;
+        stopTimer();
+        const p = activePlayer(), t = T();
+        const mode = state.gameMode;
+
+        if (mode === 'quest' && state.roundFirstTry === state.questionCount) p.perfectRounds++;
         let isNewRecord = false;
-        if (isChallenge && state.challengeScore > 0) {
+        if (mode === 'challenge' && state.challengeScore > 0) {
           isNewRecord = state.challengeScore > state.startChallengeBest;
           p.bestChallenge[state.ageLevel] = Math.max(p.bestChallenge[state.ageLevel] || 0, state.challengeScore);
         }
-        const newly = checkNewStickers(p); persistStore(); updateHeaderAndHome();
+        let examPct = 0;
+        if (mode === 'exam') {
+          examPct = state.questionCount > 0 ? Math.round((state.examCorrect / state.questionCount) * 100) : 0;
+          if (examPct > (p.bestExamPct || 0)) p.bestExamPct = examPct;
+        }
 
-        if (isChallenge) {
+        const newly = checkNewStickers(p); persistStore(); applyLanguageAndUI();
+
+        els.examGradeBadge.hidden = mode !== 'exam';
+        els.trophyStars.hidden = mode === 'exam';
+        els.examBreakdownSec.hidden = mode !== 'exam';
+        els.examMistakesSec.hidden = mode !== 'exam';
+        els.roundMiniLeaderboard.hidden = mode !== 'challenge';
+        els.playAgainBtn.classList.remove('challenge-cta', 'exam-cta');
+
+        if (mode === 'exam') {
+          const grade = examPct >= 95 ? 'A+' : examPct >= 85 ? 'A' : examPct >= 70 ? 'B' : examPct >= 50 ? 'C' : '💪';
+          els.examGradeBadge.textContent = grade;
+          els.roundDialogTitle.textContent = t.examTitle(p.name);
+          els.roundDialogMsg.textContent = t.examPassed(state.examCorrect, state.questionCount, examPct);
+          els.sumVal1.textContent = `${state.examCorrect}/${state.questionCount}`; els.sumLbl1.textContent = t.solvedLbl;
+          els.sumVal2.textContent = `${examPct}%`; els.sumLbl2.textContent = t.gradeLbl;
+          els.sumVal3.textContent = `+${state.roundStars}`; els.sumLbl3.textContent = t.starsWonLbl;
+          els.playAgainBtn.textContent = t.retakeExam; els.playAgainBtn.classList.add('exam-cta');
+
+          // Per-subject breakdown
+          els.examBreakdownList.innerHTML = '';
+          for (const [subj, rec] of Object.entries(state.examBySubject)) {
+            const pct = Math.round((rec.correct / rec.total) * 100);
+            const row = document.createElement('div');
+            row.className = 'subj-bar-row';
+            row.innerHTML = `<span>${SUBJ_ICONS[subj]} ${escapeHtml(t.subjects[subj].name)}</span><span>${rec.correct}/${rec.total} (${pct}%)</span>`;
+            els.examBreakdownList.appendChild(row);
+          }
+
+          // Mistake review
+          els.examMistakesList.innerHTML = '';
+          if (state.examMistakes.length === 0) {
+            els.examMistakesList.innerHTML = `<div class="subj-bar-row" style="background:#F0FDF4;border-color:#86EFAC;color:#15803D;">${escapeHtml(t.perfectExam)}</div>`;
+          } else {
+            state.examMistakes.forEach(m => {
+              const card = document.createElement('div');
+              card.className = 'mistake-card';
+              card.innerHTML = `<div class="mistake-q">${SUBJ_ICONS[m.subject]} ${escapeHtml(m.prompt)}</div><div class="mistake-meta"><span class="mistake-wrong">${escapeHtml(t.yourAns)}: ${escapeHtml(m.yours)}</span><span class="mistake-right">${escapeHtml(t.correctAns)}: ${escapeHtml(m.correct)}</span></div>`;
+              els.examMistakesList.appendChild(card);
+            });
+          }
+        } else if (mode === 'challenge') {
           const s = state.challengeScore >= 220 ? 3 : state.challengeScore >= 100 ? 2 : 1;
           els.trophyStars.textContent = isNewRecord ? '🏆⚡🏆' : '⭐'.repeat(s);
-          els.roundDialogTitle.textContent = isNewRecord ? `New High Score, ${p.name}!` : `Time's Up, ${p.name}!`;
-          els.roundDialogMsg.textContent = `You scored ${state.challengeScore} pts in ${AGES[state.ageLevel].short} ${SUBJECTS[state.subject].name}!`;
-          els.sumVal1.textContent = String(state.challengeScore); els.sumLbl1.textContent = 'Score';
-          els.sumVal2.textContent = String(state.roundSolvedCount); els.sumLbl2.textContent = 'Solved';
-          els.sumVal3.textContent = String(state.roundBestStreak); els.sumLbl3.textContent = 'Best Streak';
-          els.playAgainBtn.textContent = 'Beat This Score! ⚡'; els.playAgainBtn.classList.add('challenge-cta');
-          els.roundMiniLeaderboard.hidden = false;
+          els.roundDialogTitle.textContent = `${p.name} · ${state.challengeScore} pts`;
+          els.roundDialogMsg.textContent = `${t.ages[state.ageLevel].name} · ${t.subjects[state.subject].name}`;
+          els.sumVal1.textContent = String(state.challengeScore); els.sumLbl1.textContent = t.scoreLbl;
+          els.sumVal2.textContent = String(state.roundSolvedCount); els.sumLbl2.textContent = t.solvedLbl;
+          els.sumVal3.textContent = String(state.roundBestStreak); els.sumLbl3.textContent = t.bestStreakLbl;
+          els.playAgainBtn.textContent = t.beatScore; els.playAgainBtn.classList.add('challenge-cta');
           renderLeaderboardInto(els.roundMiniLeaderboard, state.ageLevel, 4);
         } else {
-          const s = state.roundFirstTry >= 9 ? 3 : state.roundFirstTry >= 6 ? 2 : 1;
+          const ratio = state.roundFirstTry / state.questionCount;
+          const s = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : 1;
           els.trophyStars.textContent = '⭐'.repeat(s);
-          els.roundDialogTitle.textContent = s === 3 ? `Superstar ${p.name}!` : s === 2 ? `Great Job, ${p.name}!` : `Quest Complete, ${p.name}!`;
-          els.roundDialogMsg.textContent = `You finished ${ROUND_SIZE} ${SUBJECTS[state.subject].name} questions (${AGES[state.ageLevel].short})!`;
-          els.sumVal1.textContent = `${state.roundFirstTry}/${ROUND_SIZE}`; els.sumLbl1.textContent = 'First Try';
-          els.sumVal2.textContent = `+${state.roundStars}`; els.sumLbl2.textContent = 'Stars Won';
-          els.sumVal3.textContent = String(state.roundBestStreak); els.sumLbl3.textContent = 'Best Streak';
-          els.playAgainBtn.textContent = 'Play Another Quest! 🚀'; els.playAgainBtn.classList.remove('challenge-cta');
-          els.roundMiniLeaderboard.hidden = true;
+          els.roundDialogTitle.textContent = `${t.hi(p.name)}`;
+          els.roundDialogMsg.textContent = `${t.subjects[state.subject].name} · ${t.ages[state.ageLevel].short}`;
+          els.sumVal1.textContent = `${state.roundFirstTry}/${state.questionCount}`; els.sumLbl1.textContent = t.firstTryLbl;
+          els.sumVal2.textContent = `+${state.roundStars}`; els.sumLbl2.textContent = t.starsWonLbl;
+          els.sumVal3.textContent = String(state.roundBestStreak); els.sumLbl3.textContent = t.bestStreakLbl;
+          els.playAgainBtn.textContent = t.playAgain;
         }
 
         const banners = [];
-        if (isNewRecord) banners.push(`🎉 NEW PERSONAL BEST: ${state.challengeScore} pts!`);
-        if (newly.length > 0) banners.push(`🏅 Unlocked: ${newly.map(s => `${s.emoji} ${s.name}`).join(', ')}`);
+        if (isNewRecord) banners.push(t.newRecord(state.challengeScore));
+        if (newly.length > 0) banners.push(`${t.unlockedPrefix} ${newly.map(s => `${s.emoji} ${s.name}`).join(', ')}`);
         if (banners.length > 0) { els.newBadgeBanner.textContent = banners.join(' · '); els.newBadgeBanner.hidden = false; }
         else { els.newBadgeBanner.hidden = true; }
+
         SFX.fanfare(); spawnConfetti(34); els.roundDialog.showModal();
       }
 
       function startSession() {
-        SFX.tap(); stopChallengeTimer();
+        if (state.gameMode === 'exam' && state.examFields.length === 0) {
+          els.examFieldWarn.hidden = false;
+          SFX.wrong();
+          return;
+        }
+        SFX.tap(); stopTimer();
         const p = activePlayer();
         state.screen = 'game'; state.qIndex = 0; state.roundFirstTry = 0; state.roundStars = 0;
-        state.roundSolvedCount = 0; state.challengeScore = 0; state.startChallengeBest = p.bestChallenge[state.ageLevel] || 0;
+        state.roundSolvedCount = 0; state.challengeScore = 0; state.examCorrect = 0;
+        state.examBySubject = {}; state.examMistakes = [];
+        state.startChallengeBest = p.bestChallenge[state.ageLevel] || 0;
         state.streak = 0; state.roundBestStreak = 0; state.recentKeys = [];
+
         const isChallenge = state.gameMode === 'challenge';
-        els.questProgressCard.hidden = isChallenge; els.challengeHudCard.hidden = !isChallenge;
+        els.questProgressCard.hidden = isChallenge;
+        els.challengeHudCard.hidden = !isChallenge;
         els.homeScreen.hidden = true; els.gameScreen.hidden = false;
-        updateHeaderAndHome(); loadQuestion();
-        if (isChallenge) startChallengeTimer();
+        applyLanguageAndUI(); loadQuestion();
+
+        if (isChallenge) startTimer(state.challengeSeconds);
+        else if (state.gameMode === 'exam' && state.examSeconds > 0) startTimer(state.examSeconds);
       }
 
       function goHome() {
-        stopChallengeTimer(); SFX.tap(); state.screen = 'home';
+        stopTimer(); SFX.tap(); state.screen = 'home';
         els.gameScreen.hidden = true; els.homeScreen.hidden = false;
-        els.homeMascot.innerHTML = mascotSVG('happy'); updateHeaderAndHome();
+        els.homeMascot.innerHTML = mascotSVG('happy'); applyLanguageAndUI();
       }
 
       // --- Players Dialog ---
@@ -1811,42 +1962,34 @@
         els.avatarPicker.innerHTML = '';
         AVATARS.forEach(av => {
           const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'avatar-opt'; btn.textContent = av;
-          btn.setAttribute('aria-label', `Avatar ${av}`); btn.setAttribute('aria-pressed', String(state.selectedAvatar === av));
+          btn.setAttribute('aria-pressed', String(state.selectedAvatar === av));
           btn.addEventListener('click', () => { SFX.tap(); state.selectedAvatar = av; renderAvatarPicker(); });
           els.avatarPicker.appendChild(btn);
         });
       }
 
       function renderPlayerList() {
-        const curId = activePlayer().id;
+        const curId = activePlayer().id, t = T();
         els.playerList.innerHTML = '';
         store.players.forEach(pl => {
           const bestAny = Math.max(...Object.values(pl.bestChallenge));
           const row = document.createElement('div'); row.className = `player-row${pl.id === curId ? ' active' : ''}`;
           const selectBtn = document.createElement('button'); selectBtn.type = 'button'; selectBtn.className = 'player-select-btn';
-          selectBtn.innerHTML = `<span class="player-row-avatar" aria-hidden="true">${escapeHtml(pl.avatar)}</span><span class="player-row-meta"><span class="player-row-name">${escapeHtml(pl.name)}${pl.id === curId ? ' ✓' : ''}</span><span class="player-row-stats">${AGES[pl.ageLevel].emoji} ${AGES[pl.ageLevel].short} · ⭐ ${pl.totalStars} · ⚡ ${bestAny} pts</span></span>`;
+          selectBtn.innerHTML = `<span class="player-row-avatar" aria-hidden="true">${escapeHtml(pl.avatar)}</span><span class="player-row-meta"><span class="player-row-name">${escapeHtml(pl.name)}${pl.id === curId ? ' ✓' : ''}</span><span class="player-row-stats">${AGE_META[pl.ageLevel].emoji} ${t.ages[pl.ageLevel].short} · ⭐ ${pl.totalStars} · ⚡ ${bestAny}</span></span>`;
           selectBtn.addEventListener('click', () => {
-            SFX.tap();
-            store.activePlayerId = pl.id;
-            state.ageLevel = pl.ageLevel;
-            state.streak = 0;
-            persistStore(); updateHeaderAndHome(); els.playersDialog.close();
+            SFX.tap(); store.activePlayerId = pl.id; state.ageLevel = pl.ageLevel; state.streak = 0;
+            persistStore(); applyLanguageAndUI(); els.playersDialog.close();
           });
           row.appendChild(selectBtn);
           if (store.players.length > 1) {
             const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'small-del-btn';
-            const armed = state.deleteArmedId === pl.id; delBtn.textContent = armed ? '✓?' : '🗑️';
-            delBtn.setAttribute('aria-label', armed ? `Confirm remove ${pl.name}` : `Remove ${pl.name}`);
+            delBtn.textContent = state.deleteArmedId === pl.id ? '✓?' : '🗑️';
             delBtn.addEventListener('click', () => {
               SFX.tap();
               if (state.deleteArmedId !== pl.id) { state.deleteArmedId = pl.id; renderPlayerList(); return; }
               store.players = store.players.filter(x => x.id !== pl.id);
-              if (store.activePlayerId === pl.id) {
-                store.activePlayerId = store.players[0].id;
-                state.ageLevel = store.players[0].ageLevel;
-                state.streak = 0;
-              }
-              state.deleteArmedId = null; persistStore(); updateHeaderAndHome(); renderPlayerList();
+              if (store.activePlayerId === pl.id) { store.activePlayerId = store.players[0].id; state.ageLevel = store.players[0].ageLevel; state.streak = 0; }
+              state.deleteArmedId = null; persistStore(); applyLanguageAndUI(); renderPlayerList();
             });
             row.appendChild(delBtn);
           }
@@ -1881,7 +2024,7 @@
           for (const st of STICKERS) {
             const unlocked = p.unlockedStickers.includes(st.id);
             const item = document.createElement('div'); item.className = `sticker-item ${unlocked ? 'unlocked' : 'locked'}`;
-            item.innerHTML = `<span class="sticker-emoji" aria-hidden="true">${unlocked ? st.emoji : '🔒'}</span><div><div class="sticker-name">${st.name}</div><div class="sticker-goal">${unlocked ? 'Unlocked!' : st.goal}</div></div>`;
+            item.innerHTML = `<span class="sticker-emoji" aria-hidden="true">${unlocked ? st.emoji : '🔒'}</span><div><div class="sticker-name">${st.name}</div><div class="sticker-goal">${st.goal}</div></div>`;
             els.stickersGrid.appendChild(item);
           }
         }
@@ -1889,11 +2032,16 @@
 
       function openStickersDialog() {
         SFX.tap(); state.resetArmed = false; state.lbFilterAge = state.ageLevel;
-        els.resetProgressBtn.textContent = `Reset ${activePlayer().name}'s Progress`;
+        els.resetProgressBtn.textContent = T().resetBtn(activePlayer().name);
         renderTrophiesContent(); els.stickersDialog.showModal();
       }
 
       // --- Event Wiring ---
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
+        SFX.tap(); store.lang = btn.dataset.lang; persistStore(); applyLanguageAndUI();
+        if (state.screen === 'game') loadQuestion();
+      }));
+
       els.playerSwitchBtn.addEventListener('click', () => { if (state.screen === 'game') goHome(); openPlayersDialog(); });
 
       document.querySelectorAll('[data-newage]').forEach(btn => btn.addEventListener('click', () => {
@@ -1906,32 +2054,52 @@
         const rawName = els.newPlayerName.value.trim(); if (!rawName) return;
         SFX.correct();
         const created = createPlayer(rawName, state.selectedAvatar, state.newPlayerAge);
-        store.players.push(created); store.activePlayerId = created.id;
-        state.ageLevel = created.ageLevel; state.streak = 0;
-        persistStore(); updateHeaderAndHome(); els.playersDialog.close();
+        store.players.push(created); store.activePlayerId = created.id; state.ageLevel = created.ageLevel; state.streak = 0;
+        persistStore(); applyLanguageAndUI(); els.playersDialog.close();
       });
 
       document.querySelectorAll('[data-age]').forEach(btn => btn.addEventListener('click', () => {
-        SFX.tap();
-        state.ageLevel = btn.dataset.age;
-        activePlayer().ageLevel = state.ageLevel;
-        persistStore();
-        updateHeaderAndHome();
-      }));
-
-      document.querySelectorAll('[data-subject]').forEach(btn => btn.addEventListener('click', () => {
-        SFX.tap(); state.subject = btn.dataset.subject; updateHeaderAndHome();
-      }));
-
-      document.querySelectorAll('[data-mathsub]').forEach(btn => btn.addEventListener('click', () => {
-        SFX.tap(); state.mathSub = btn.dataset.mathsub;
-        document.querySelectorAll('[data-mathsub]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        SFX.tap(); state.ageLevel = btn.dataset.age; activePlayer().ageLevel = state.ageLevel; persistStore(); applyLanguageAndUI();
       }));
 
       document.querySelectorAll('[data-gamemode]').forEach(btn => btn.addEventListener('click', () => {
-        SFX.tap(); state.gameMode = btn.dataset.gamemode;
-        document.querySelectorAll('[data-gamemode]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-        updateHeaderAndHome();
+        SFX.tap(); state.gameMode = btn.dataset.gamemode; applyLanguageAndUI();
+      }));
+
+      document.querySelectorAll('[data-qcount]').forEach(btn => btn.addEventListener('click', () => {
+        SFX.tap(); state.questionCount = Number(btn.dataset.qcount); applyLanguageAndUI();
+      }));
+
+      document.querySelectorAll('[data-ctime]').forEach(btn => btn.addEventListener('click', () => {
+        SFX.tap(); state.challengeSeconds = Number(btn.dataset.ctime); applyLanguageAndUI();
+      }));
+
+      document.querySelectorAll('[data-etime]').forEach(btn => btn.addEventListener('click', () => {
+        SFX.tap(); state.examSeconds = Number(btn.dataset.etime); applyLanguageAndUI();
+      }));
+
+      document.querySelectorAll('[data-subject]').forEach(btn => btn.addEventListener('click', () => {
+        SFX.tap();
+        const s = btn.dataset.subject;
+        if (state.gameMode === 'exam') {
+          if (s === 'all') return;
+          if (state.examFields.includes(s)) state.examFields = state.examFields.filter(x => x !== s);
+          else state.examFields.push(s);
+          applyLanguageAndUI();
+        } else {
+          state.subject = s;
+          applyLanguageAndUI();
+        }
+      }));
+
+      els.selectAllExamBtn.addEventListener('click', () => {
+        SFX.tap();
+        state.examFields = state.examFields.length === ALL_SUBJECTS.length ? ['math'] : [...ALL_SUBJECTS];
+        applyLanguageAndUI();
+      });
+
+      document.querySelectorAll('[data-mathsub]').forEach(btn => btn.addEventListener('click', () => {
+        SFX.tap(); state.mathSub = btn.dataset.mathsub; applyLanguageAndUI();
       }));
 
       els.startQuestBtn.addEventListener('click', startSession);
@@ -1944,7 +2112,7 @@
       });
 
       els.hintToggleBtn.addEventListener('click', () => { SFX.tap(); state.showHint = !state.showHint; renderVisualHelper(); });
-      els.soundBtn.addEventListener('click', () => { store.soundOn = !store.soundOn; persistStore(); updateHeaderAndHome(); if (store.soundOn) SFX.tap(); });
+      els.soundBtn.addEventListener('click', () => { store.soundOn = !store.soundOn; persistStore(); applyLanguageAndUI(); if (store.soundOn) SFX.tap(); });
       els.stickersBtn.addEventListener('click', openStickersDialog);
       els.tabLeaderboardBtn.addEventListener('click', () => { SFX.tap(); state.trophyTab = 'leaderboard'; renderTrophiesContent(); });
       els.tabStickersBtn.addEventListener('click', () => { SFX.tap(); state.trophyTab = 'stickers'; renderTrophiesContent(); });
@@ -1990,11 +2158,11 @@
 
       els.resetProgressBtn.addEventListener('click', () => {
         const p = activePlayer();
-        if (!state.resetArmed) { state.resetArmed = true; els.resetProgressBtn.textContent = `Tap again to reset ${p.name}`; return; }
+        if (!state.resetArmed) { state.resetArmed = true; els.resetProgressBtn.textContent = T().resetConfirm(p.name); return; }
         const fresh = createPlayer(p.name, p.avatar, p.ageLevel, p.id);
         const idx = store.players.findIndex(x => x.id === p.id);
         if (idx >= 0) store.players[idx] = fresh;
-        state.streak = 0; state.resetArmed = false; persistStore(); updateHeaderAndHome(); openStickersDialog();
+        state.streak = 0; state.resetArmed = false; persistStore(); applyLanguageAndUI(); openStickersDialog();
       });
 
       window.handleAndroidBack = () => {
@@ -2007,7 +2175,7 @@
 
       els.homeMascot.innerHTML = mascotSVG('happy');
       els.gameMascot.innerHTML = mascotSVG('happy');
-      updateHeaderAndHome();
+      applyLanguageAndUI();
     })();
   </script>
 </body>
