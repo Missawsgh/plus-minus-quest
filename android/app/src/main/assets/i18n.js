@@ -146,6 +146,7 @@ window.QUEST_I18N = {
     strongestLbl: '🌟 Strongest',
     needsPracticeLbl: '🎯 Practice Next',
     parentSettings: 'Family Settings',
+    schoolLbl: '🏫 Pedagogical School System',
     currencyLbl: 'Currency',
     dailyGoalLbl: 'Daily Goal',
     autoReadLbl: 'Auto-Read Aloud (Ages 4–7)',
@@ -208,7 +209,10 @@ window.QUEST_I18N = {
       shopQ: (qty, price, paid, fmt) => `${qty} books at ${fmt(price)} each, paid with ${fmt(paid)}. Change?`,
       tens: 'tens', ones: 'ones', ofWord: 'of',
       codingTitle: '🤖 Robot Coding Grid',
-      codingQ: 'Which arrow path moves 🤖 to ⭐ without hitting 🪨?'
+      codingQ: 'Which arrow path moves 🤖 to ⭐ without hitting 🪨?',
+      tndConvertTitle: '🇹🇳 Dinars & Millimes',
+      tndToMilQ: label => `How many millimes equal ${label}?`,
+      tndToDtQ: m => `How do you write ${m} millimes in Dinars?`
     }
   },
 
@@ -358,6 +362,7 @@ window.QUEST_I18N = {
     strongestLbl: '🌟 الأقوى',
     needsPracticeLbl: '🎯 يحتاج تدريب',
     parentSettings: 'إعدادات العائلة',
+    schoolLbl: '🏫 المنهج الدراسي (النظام التربوي)',
     currencyLbl: 'العملة',
     dailyGoalLbl: 'الهدف اليومي',
     autoReadLbl: 'قراءة صوتية تلقائية (4–7 سنوات)',
@@ -420,7 +425,10 @@ window.QUEST_I18N = {
       shopQ: (qty, price, paid, fmt) => `اشتريت ${qty} كتب بسعر ${fmt(price)} للكتاب ودفعت ${fmt(paid)}. كم الباقي؟`,
       tens: 'عشرات', ones: 'آحاد', ofWord: 'من',
       codingTitle: '🤖 برمجة الروبوت',
-      codingQ: 'أي مسار أسهم يوصل 🤖 إلى ⭐ دون الاصطدام بـ 🪨؟'
+      codingQ: 'أي مسار أسهم يوصل 🤖 إلى ⭐ دون الاصطدام بـ 🪨؟',
+      tndConvertTitle: '🇹🇳 الدينار والمليم التونسي',
+      tndToMilQ: label => `كم مليماً يساوي ${label}؟`,
+      tndToDtQ: m => `كيف نكتب ${m} مليم بالدينار والمليم؟`
     }
   },
 
@@ -570,6 +578,7 @@ window.QUEST_I18N = {
     strongestLbl: '🌟 Point fort',
     needsPracticeLbl: '🎯 À travailler',
     parentSettings: 'Réglages Famille',
+    schoolLbl: '🏫 Système Scolaire (Pédagogie)',
     currencyLbl: 'Monnaie',
     dailyGoalLbl: 'Objectif quotidien',
     autoReadLbl: 'Lecture vocale auto (4–7 ans)',
@@ -632,7 +641,10 @@ window.QUEST_I18N = {
       shopQ: (qty, price, paid, fmt) => `${qty} livres à ${fmt(price)} chacun, payé ${fmt(paid)}. Monnaie rendue ?`,
       tens: 'dizaines', ones: 'unités', ofWord: 'de',
       codingTitle: '🤖 Grille de Code Robot',
-      codingQ: 'Quel chemin de flèches mène 🤖 à ⭐ sans toucher 🪨 ?'
+      codingQ: 'Quel chemin de flèches mène 🤖 à ⭐ sans toucher 🪨 ?',
+      tndConvertTitle: '🇹🇳 Dinars & Millimes',
+      tndToMilQ: label => `Combien de millimes font ${label} ?`,
+      tndToDtQ: m => `Comment écrit-on ${m} millimes en Dinars ?`
     }
   }
 };

@@ -80,13 +80,14 @@ window.GeminiClient = (() => {
     return out.slice(0, 40);
   }
 
-  async function explainQuestion(q, lang, ageKey, apiKey, model) {
-    const sys = `You are a warm, encouraging children's tutor for a ${ageDesc(ageKey)}. Respond ONLY in ${langName(lang)} in 2-3 very short, clear sentences. Use simple words and 1-2 friendly emojis. Do not use markdown asterisks.`;
+  async function explainQuestion(q, lang, ageKey, apiKey, model, schoolNote = '') {
+    const ped = schoolNote ? ` Follow the pedagogical style of: ${schoolNote}` : '';
+    const sys = `You are a warm, encouraging children's tutor for a ${ageDesc(ageKey)}.${ped} Respond ONLY in ${langName(lang)} in 2-3 very short, clear sentences. Use simple words and 1-2 friendly emojis. Do not use markdown asterisks.`;
     const prompt = `Question: "${q.plainPrompt}"\nCorrect answer: "${q.answer}"\nExplain kindly step-by-step why this is the answer so the child really understands!`;
     return callInteractions({ apiKey, model, input: prompt, systemInstruction: sys });
   }
 
-  async function generateTopicQuiz(topic, count, lang, ageKey, apiKey, model) {
+  async function generateTopicQuiz(topic, count, lang, ageKey, apiKey, model, schoolNote = '') {
     const safeCount = Math.max(3, Math.min(12, Number(count) || 5));
     const schema = {
       type: 'object',
@@ -112,7 +113,8 @@ window.GeminiClient = (() => {
       required: ['questions']
     };
 
-    const sys = `You create safe, accurate, joyful educational quizzes for a ${ageDesc(ageKey)}. Write ALL text strictly in ${langName(lang)}. For Islamic topics, adhere to authentic mainstream Sunni teachings respectfully. Every question must have exactly 4 distinct short options and ans must exactly equal one of opts.`;
+    const ped = schoolNote ? ` Align strictly with: ${schoolNote}` : '';
+    const sys = `You create safe, accurate, joyful educational quizzes for a ${ageDesc(ageKey)}.${ped} Write ALL text strictly in ${langName(lang)}. For Islamic topics, adhere to authentic mainstream Sunni teachings respectfully. Every question must have exactly 4 distinct short options and ans must exactly equal one of opts.`;
     const raw = await callInteractions({
       apiKey,
       model,
