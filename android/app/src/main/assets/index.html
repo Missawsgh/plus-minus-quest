@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#38BDF8" />
-  <title>Kids Brain Quest v6.2.0</title>
+  <title>Kids Brain Quest v6.3.0</title>
   <style>
     :root {
       --bg-top: #E0F2FE;
@@ -72,11 +72,14 @@
     html[data-theme="dark"] .lb-row, html[data-theme="space"] .lb-row,
     html[data-theme="dark"] .sticker-item, html[data-theme="space"] .sticker-item,
     html[data-theme="dark"] .dialog-tabs, html[data-theme="space"] .dialog-tabs,
+    html[data-theme="dark"] .subject-pager, html[data-theme="space"] .subject-pager,
+    html[data-theme="dark"] .source-ref-box, html[data-theme="space"] .source-ref-box,
     html[data-theme="dark"] .guide-step, html[data-theme="space"] .guide-step,
     html[data-theme="dark"] .course-card, html[data-theme="space"] .course-card,
     html[data-theme="dark"] .story-box, html[data-theme="space"] .story-box { background: #0F172A; border-color: #334155; color: var(--ink); }
     html[data-theme="dark"] .syllabus-pill, html[data-theme="space"] .syllabus-pill { background: #0F172A; border-color: #3B82F6; color: #93C5FD; }
-    html[data-theme="dark"] .tab-btn[aria-selected="true"], html[data-theme="space"] .tab-btn[aria-selected="true"] { background: #1E293B; color: #7DD3FC; }
+    html[data-theme="dark"] .tab-btn[aria-selected="true"], html[data-theme="space"] .tab-btn[aria-selected="true"],
+    html[data-theme="dark"] .pager-tab[aria-selected="true"], html[data-theme="space"] .pager-tab[aria-selected="true"] { background: #1E293B; color: #7DD3FC; }
     html[data-theme="dark"] .topic-btn[aria-pressed="true"], html[data-theme="space"] .topic-btn[aria-pressed="true"],
     html[data-theme="dark"] .age-btn[aria-pressed="true"], html[data-theme="space"] .age-btn[aria-pressed="true"],
     html[data-theme="dark"] .mode-card-btn[aria-pressed="true"], html[data-theme="space"] .mode-card-btn[aria-pressed="true"],
@@ -207,6 +210,18 @@
     .course-row b { color: var(--ink-muted); font-weight: 900; }
     .course-use-btn { min-block-size: 32px; padding: 0.18rem 0.58rem; border-radius: 999px; background: #DBEAFE; color: #1D4ED8; border: 1.5px solid #93C5FD; font-weight: 900; font-size: 0.72rem; }
     .course-use-btn.active { background: #DCFCE7; color: #15803D; border-color: #4ADE80; }
+    .subject-pager { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.3rem; background: #F1F5F9; padding: 0.24rem; border-radius: 14px; border: 1.5px solid var(--border); margin-bottom: 0.42rem; }
+    .subject-pager[hidden] { display: none; }
+    .pager-tab { min-block-size: 38px; padding: 0.36rem 0.48rem; border-radius: 11px; font-weight: 900; font-size: 0.77rem; color: var(--ink-muted); text-align: center; }
+    .pager-tab[aria-selected="true"] { background: #FFFFFF; color: var(--primary-dark); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.10); }
+    .source-ref-box { display: flex; flex-direction: column; gap: 0.34rem; padding: 0.66rem 0.76rem; border-radius: 15px; background: #EFF6FF; border: 1.5px solid #93C5FD; text-align: start; font-size: 0.78rem; }
+    .source-ref-title { font-weight: 900; color: var(--primary-dark); font-size: 0.82rem; }
+    .source-ref-doc { font-weight: 700; color: var(--ink); line-height: 1.38; }
+    .source-ref-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; }
+    .source-domain-pill { font-family: ui-monospace, monospace; font-size: 0.72rem; font-weight: 800; padding: 0.16rem 0.5rem; border-radius: 999px; background: var(--surface); border: 1px solid #93C5FD; color: var(--primary-dark); }
+    .course-chip-row { display: flex; flex-wrap: wrap; gap: 0.28rem; margin-top: 0.12rem; }
+    .course-chip { display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.18rem 0.48rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; background: #DBEAFE; color: #1E3A8A; border: 1px solid #93C5FD; }
+    .course-chip.other { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
     .auth-badge { padding: 0.46rem 0.66rem; border-radius: 12px; font-size: 0.79rem; font-weight: 900; border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); word-break: break-word; }
     .auth-badge.verified { background: #DCFCE7; border-color: #22C55E; color: #14532D; }
     .auth-badge.pending { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
@@ -768,6 +783,12 @@
               <button id="selectAllExamBtn" type="button" class="select-all-btn" hidden>✓ All</button>
             </div>
 
+            <div id="subjectPager" class="subject-pager" role="tablist" aria-label="Subject Pages">
+              <button id="pageMandatoryBtn" type="button" class="pager-tab" role="tab" aria-selected="true">📘 Mandatory</button>
+              <button id="pageOtherBtn" type="button" class="pager-tab" role="tab" aria-selected="false">🌟 Other Subjects</button>
+            </div>
+            <p id="subjectPageHint" class="hero-sub" style="margin-bottom: 0.48rem; font-weight: 800;"></p>
+
             <div id="topicsGrid" class="topics-grid" role="group" aria-label="Subjects">
               <button type="button" class="topic-btn" data-subject="math" aria-pressed="true">
                 <span class="topic-ico" aria-hidden="true">🔢</span>
@@ -1026,7 +1047,19 @@
         <button type="button" class="mini-chip" data-courseschool="uk" aria-pressed="false">🇬🇧</button>
         <button type="button" class="mini-chip" data-courseschool="us" aria-pressed="false">🇺🇸</button>
       </div>
-      <div id="courseMinistryBanner" class="syllabus-pill" style="margin-top: 0; text-align: start;"></div>
+      <div id="courseSourceBox" class="source-ref-box">
+        <div id="courseSourceHeading" class="source-ref-title">🏛️ Official Pedagogical Source</div>
+        <div id="courseMinistryBanner" style="font-weight: 900;"></div>
+        <div id="courseSourceDoc" class="source-ref-doc"></div>
+        <div class="source-ref-meta">
+          <span id="courseSourceDomain" class="source-domain-pill">edu.gov.qa</span>
+          <button id="courseOpenSourceBtn" type="button" class="course-use-btn">🔗 Open Ministry Portal (Parent)</button>
+        </div>
+      </div>
+      <div class="subject-pager" role="tablist" aria-label="Course Guide Pages" style="margin-bottom: 0;">
+        <button id="courseTabMandatoryBtn" type="button" class="pager-tab" role="tab" aria-selected="true">📘 Page 1: Mandatory Classes</button>
+        <button id="courseTabOtherBtn" type="button" class="pager-tab" role="tab" aria-selected="false">🌟 Page 2: Other &amp; Sources</button>
+      </div>
       <div id="courseClassesList" class="player-list"></div>
     </div>
   </dialog>
@@ -1715,7 +1748,9 @@
         editingPlayerId: null,
         lbFilterAge: 'g1',
         trophyTab: 'leaderboard',
+        subjectPage: 'mandatory',
         courseSchool: store.schoolSystem,
+        courseTab: 'mandatory',
         parentUnlockedInDialog: false,
         unlockPrice: (window.AndroidBridge && typeof window.AndroidBridge.getUnlockPrice === 'function' && window.AndroidBridge.getUnlockPrice()) || '$2.99',
         gateExpected: 0,
@@ -1850,8 +1885,11 @@
         unlockBuyBtn: $('unlockBuyBtn'), unlockRestoreBtn: $('unlockRestoreBtn'), unlockLaterBtn: $('unlockLaterBtn'),
         schoolHomeLbl: $('schoolHomeLbl'), schoolParentLbl: $('schoolParentLbl'), schoolParentSelect: $('schoolParentSelect'),
         syllabusPill: $('syllabusPill'), openCourseGuideBtn: $('openCourseGuideBtn'), parentCourseGuideBtn: $('parentCourseGuideBtn'),
+        subjectPager: $('subjectPager'), pageMandatoryBtn: $('pageMandatoryBtn'), pageOtherBtn: $('pageOtherBtn'), subjectPageHint: $('subjectPageHint'),
         courseGuideDialog: $('courseGuideDialog'), courseGuideTitle: $('courseGuideTitle'), courseGuideSub: $('courseGuideSub'),
-        courseMinistryBanner: $('courseMinistryBanner'), courseClassesList: $('courseClassesList'),
+        courseSourceBox: $('courseSourceBox'), courseSourceHeading: $('courseSourceHeading'), courseMinistryBanner: $('courseMinistryBanner'),
+        courseSourceDoc: $('courseSourceDoc'), courseSourceDomain: $('courseSourceDomain'), courseOpenSourceBtn: $('courseOpenSourceBtn'),
+        courseTabMandatoryBtn: $('courseTabMandatoryBtn'), courseTabOtherBtn: $('courseTabOtherBtn'), courseClassesList: $('courseClassesList'),
         parentAuthTitleLbl: $('parentAuthTitleLbl'), parentAuthDescLbl: $('parentAuthDescLbl'), parentAuthBadge: $('parentAuthBadge'),
         parentAuthFormWrap: $('parentAuthFormWrap'), parentAuthEmail: $('parentAuthEmail'), parentAuthPass: $('parentAuthPass'),
         parentAuthRegisterBtn: $('parentAuthRegisterBtn'), parentAuthSignInBtn: $('parentAuthSignInBtn'), parentAuthResetBtn: $('parentAuthResetBtn'),
@@ -2887,10 +2925,35 @@
 
         els.secSubjectLbl.textContent = isExam ? t.secExamFields : t.secSubject;
         els.selectAllExamBtn.hidden = !isExam;
-        els.allSubjectsBtn.hidden = isExam;
         els.topicsGrid.classList.toggle('exam-mode-active', isExam);
         els.examFieldWarn.textContent = t.selectOneField;
         els.examFieldWarn.hidden = true;
+
+        const mandList = typeof window.getMandatorySubjects === 'function'
+          ? window.getMandatorySubjects(store.schoolSystem, state.ageLevel)
+          : ALL_SUBJECTS;
+        const mandSet = new Set(mandList);
+        const otherList = ALL_SUBJECTS.filter(s => !mandSet.has(s));
+
+        if (!isExam) {
+          if (state.subjectPage === 'mandatory' && !mandSet.has(state.subject)) {
+            state.subject = mandList[0] || 'math';
+          } else if (state.subjectPage === 'other' && mandSet.has(state.subject)) {
+            state.subject = otherList[0] || 'all';
+          }
+        }
+
+        els.subjectPager.hidden = isExam;
+        els.subjectPageHint.hidden = isExam;
+        if (!isExam && t.courseGuide) {
+          els.pageMandatoryBtn.textContent = t.courseGuide.page1Home(mandList.length);
+          els.pageOtherBtn.textContent = t.courseGuide.page2Home(otherList.length + 1);
+          els.pageMandatoryBtn.setAttribute('aria-selected', String(state.subjectPage === 'mandatory'));
+          els.pageOtherBtn.setAttribute('aria-selected', String(state.subjectPage === 'other'));
+          els.subjectPageHint.textContent = state.subjectPage === 'mandatory'
+            ? t.courseGuide.page1HomeHint(gradeLabel(state.ageLevel), sch.name[store.lang] || sch.name.en)
+            : t.courseGuide.page2HomeHint;
+        }
 
         for (const k of [...ALL_SUBJECTS, 'all']) {
           const nEl = document.querySelector(`[data-i18n-subj="${k}"]`);
@@ -2903,10 +2966,13 @@
           const s = btn.dataset.subject;
           btn.classList.toggle('is-pro-locked', !unlocked && PRO_SUBJECTS.includes(s));
           if (isExam) {
+            btn.hidden = (s === 'all');
             const checked = state.examFields.includes(s);
             btn.classList.toggle('exam-checked', checked);
             btn.setAttribute('aria-pressed', String(checked));
           } else {
+            const onPage1 = mandSet.has(s);
+            btn.hidden = state.subjectPage === 'mandatory' ? !onPage1 : onPage1;
             btn.classList.remove('exam-checked');
             btn.setAttribute('aria-pressed', String(s === state.subject));
           }
@@ -3067,10 +3133,23 @@
         });
       }
 
+      function openOfficialSourceUrl(url) {
+        if (!url) return;
+        SFX.tap();
+        openParentGate(() => {
+          if (window.AndroidBridge && typeof window.AndroidBridge.openOfficialSource === 'function') {
+            window.AndroidBridge.openOfficialSource(url);
+          } else {
+            window.open(url, '_blank', 'noopener,noreferrer');
+          }
+        });
+      }
+
       function renderCourseGuide() {
         const sid = VALID_SCHOOLS.includes(state.courseSchool) ? state.courseSchool : store.schoolSystem;
         const sch = window.SCHOOL_SYSTEMS[sid] || window.SCHOOL_SYSTEMS.qa;
-        const cg = T().courseGuide || {};
+        const t = T();
+        const cg = t.courseGuide || {};
         const unlocked = isFullUnlocked();
 
         document.querySelectorAll('[data-courseschool]').forEach(btn => {
@@ -3079,39 +3158,123 @@
           btn.setAttribute('aria-pressed', String(btn.dataset.courseschool === sid));
         });
 
-        const ministry = (sch.ministry && (sch.ministry[store.lang] || sch.ministry.en)) || sch.fullName.en;
-        els.courseMinistryBanner.textContent = `${sch.flag} ${ministry}`;
+        const srcObj = (window.SCHOOL_SOURCES && window.SCHOOL_SOURCES[sid]) || window.SCHOOL_SOURCES.qa;
+        const L = (store.lang === 'ar' || store.lang === 'fr') ? store.lang : 'en';
+        els.courseSourceHeading.textContent = cg.refHeading || '🏛️ Official Pedagogical Source';
+        els.courseMinistryBanner.textContent = `${sch.flag} ${srcObj.authority[L] || srcObj.authority.en}`;
+        els.courseSourceDoc.textContent = srcObj.document[L] || srcObj.document.en;
+        els.courseSourceDomain.textContent = srcObj.domain || '';
+        els.courseOpenSourceBtn.textContent = cg.openSourceBtn || '🔗 Open Ministry Portal';
+        els.courseOpenSourceBtn.dataset.url = srcObj.url || '';
+
+        els.courseTabMandatoryBtn.textContent = cg.tabMandatory || '📘 Page 1: Mandatory Classes';
+        els.courseTabOtherBtn.textContent = cg.tabOther || '🌟 Page 2: Other & Sources';
+        els.courseTabMandatoryBtn.setAttribute('aria-selected', String(state.courseTab === 'mandatory'));
+        els.courseTabOtherBtn.setAttribute('aria-selected', String(state.courseTab === 'other'));
+
         els.courseClassesList.innerHTML = '';
 
-        GRADE_ORDER.forEach(g => {
-          const rep = window.getSchoolCourseReport(sid, g, store.lang);
-          const isCurrent = sid === store.schoolSystem && g === state.ageLevel;
-          const isLocked = !unlocked && PRO_GRADES.includes(g);
-          const card = document.createElement('div');
-          card.className = `course-card${isCurrent ? ' is-current' : ''}`;
-          card.innerHTML = `
-            <div class="course-card-head">
-              <span class="course-card-title">${GRADE_META[g].emoji} ${escapeHtml(rep.gradeName)} <span style="font-size:0.74rem;color:var(--ink-muted);">(${escapeHtml(rep.age)}${escapeHtml(T().ageUnit || 'y')})</span></span>
-              <button type="button" class="course-use-btn${isCurrent ? ' active' : ''}">${isCurrent ? escapeHtml(cg.activeBadge || 'Active ✓') : (isLocked ? '👑 ' : '') + escapeHtml(cg.useClassBtn || '✓ Use')}</button>
-            </div>
-            <div class="course-row"><b>${escapeHtml(cg.mathLbl || 'Math')}:</b> ${escapeHtml(rep.mathRange)}${rep.extrasText ? ' · ' + escapeHtml(rep.extrasText) : ''}</div>
-            <div class="course-row"><b>${escapeHtml(cg.mulDivLbl || '× & ÷')}:</b> ${escapeHtml(rep.mulText)} · ${escapeHtml(rep.divText)}</div>
-            <div class="course-row"><b>${escapeHtml(cg.fracLbl || 'Fractions')}:</b> ${escapeHtml(rep.fracText)}</div>
-            <div class="course-row"><b>${escapeHtml(cg.clockMoneyLbl || 'Time & Money')}:</b> ${escapeHtml(rep.clockText)} · ${escapeHtml(rep.moneyText)}</div>
-            <div class="course-row"><b>${escapeHtml(cg.subjectsLbl || 'Subjects')}:</b> ${escapeHtml(rep.subjectsTrack)}</div>
-          `;
-          card.querySelector('.course-use-btn').addEventListener('click', () => {
-            SFX.tap();
-            if (isLocked) { els.courseGuideDialog.close(); openUnlockModal(); return; }
-            setSchoolSystem(sid);
-            state.ageLevel = g;
-            activePlayer().ageLevel = g;
-            persistStore();
-            applyLanguageAndUI();
-            renderCourseGuide();
+        const renderSubjChips = (list, isOther) => list.map(sub => {
+          const ico = SUBJ_ICONS[sub] || '📘';
+          const nm = (t.subjects[sub] && t.subjects[sub].name) || sub;
+          return `<span class="course-chip${isOther ? ' other' : ''}">${ico} ${escapeHtml(nm)}</span>`;
+        }).join('');
+
+        if (state.courseTab === 'mandatory') {
+          GRADE_ORDER.forEach(g => {
+            const rep = window.getSchoolCourseReport(sid, g, store.lang);
+            const isCurrent = sid === store.schoolSystem && g === state.ageLevel && state.subjectPage === 'mandatory';
+            const isLocked = !unlocked && PRO_GRADES.includes(g);
+            const card = document.createElement('div');
+            card.className = `course-card${isCurrent ? ' is-current' : ''}`;
+            card.innerHTML = `
+              <div class="course-card-head">
+                <span class="course-card-title">${GRADE_META[g].emoji} ${escapeHtml(rep.gradeName)} <span style="font-size:0.74rem;color:var(--ink-muted);">(${escapeHtml(rep.age)}${escapeHtml(t.ageUnit || 'y')})</span></span>
+                <button type="button" class="course-use-btn${isCurrent ? ' active' : ''}">${isCurrent ? escapeHtml(cg.activeBadge || 'Active ✓') : (isLocked ? '👑 ' : '') + escapeHtml(cg.useClassBtn || '✓ Use')}</button>
+              </div>
+              <div class="course-row"><b>${escapeHtml(cg.mandatoryChipsLbl || 'Mandatory')}:</b></div>
+              <div class="course-chip-row">${renderSubjChips(rep.mandatorySubjects, false)}</div>
+              <div class="course-row"><b>${escapeHtml(cg.mathLbl || 'Math')}:</b> ${escapeHtml(rep.mathRange)}${rep.extrasText ? ' · ' + escapeHtml(rep.extrasText) : ''}</div>
+              <div class="course-row"><b>${escapeHtml(cg.mulDivLbl || '× & ÷')}:</b> ${escapeHtml(rep.mulText)} · ${escapeHtml(rep.divText)}</div>
+              <div class="course-row"><b>${escapeHtml(cg.fracLbl || 'Fractions')}:</b> ${escapeHtml(rep.fracText)}</div>
+              <div class="course-row"><b>${escapeHtml(cg.clockMoneyLbl || 'Time & Money')}:</b> ${escapeHtml(rep.clockText)} · ${escapeHtml(rep.moneyText)}</div>
+              <div class="course-row"><b>${escapeHtml(cg.subjectsLbl || 'Subjects')}:</b> ${escapeHtml(rep.subjectsTrack)}</div>
+            `;
+            card.querySelector('.course-use-btn').addEventListener('click', () => {
+              SFX.tap();
+              if (isLocked) { els.courseGuideDialog.close(); openUnlockModal(); return; }
+              state.subjectPage = 'mandatory';
+              setSchoolSystem(sid);
+              state.ageLevel = g;
+              activePlayer().ageLevel = g;
+              persistStore();
+              applyLanguageAndUI();
+              renderCourseGuide();
+            });
+            els.courseClassesList.appendChild(card);
           });
-          els.courseClassesList.appendChild(card);
-        });
+        } else {
+          // Page 2: Other / Enrichment Subjects per Level + All 9 Official Ministry Reference Sources
+          const intro = document.createElement('p');
+          intro.className = 'hero-sub';
+          intro.style.textAlign = 'start';
+          intro.style.fontWeight = '800';
+          intro.textContent = cg.otherIntro || '';
+          els.courseClassesList.appendChild(intro);
+
+          GRADE_ORDER.forEach(g => {
+            const rep = window.getSchoolCourseReport(sid, g, store.lang);
+            const isLocked = !unlocked && PRO_GRADES.includes(g);
+            const extras = [...rep.otherSubjects, 'all'];
+            const card = document.createElement('div');
+            card.className = 'course-card';
+            card.innerHTML = `
+              <div class="course-card-head">
+                <span class="course-card-title">${GRADE_META[g].emoji} ${escapeHtml(rep.gradeName)} <span style="font-size:0.74rem;color:var(--ink-muted);">(${escapeHtml(rep.age)}${escapeHtml(t.ageUnit || 'y')})</span></span>
+                <button type="button" class="course-use-btn">${(isLocked ? '👑 ' : '') + escapeHtml(cg.openOtherBtn || '🌟 Open')}</button>
+              </div>
+              <div class="course-row"><b>${escapeHtml(cg.otherChipsLbl || 'Other Subjects')}:</b></div>
+              <div class="course-chip-row">${renderSubjChips(extras, true)}</div>
+            `;
+            card.querySelector('.course-use-btn').addEventListener('click', () => {
+              SFX.tap();
+              if (isLocked) { els.courseGuideDialog.close(); openUnlockModal(); return; }
+              state.subjectPage = 'other';
+              setSchoolSystem(sid);
+              state.ageLevel = g;
+              activePlayer().ageLevel = g;
+              persistStore();
+              applyLanguageAndUI();
+              els.courseGuideDialog.close();
+            });
+            els.courseClassesList.appendChild(card);
+          });
+
+          const refHead = document.createElement('p');
+          refHead.className = 'report-heading';
+          refHead.style.marginTop = '0.45rem';
+          refHead.style.textAlign = 'start';
+          refHead.textContent = cg.allSourcesTitle || '🏛️ All 9 Official Ministry Reference Sources';
+          els.courseClassesList.appendChild(refHead);
+
+          VALID_SCHOOLS.forEach(code => {
+            const sObj = window.SCHOOL_SYSTEMS[code];
+            const sRef = window.SCHOOL_SOURCES[code];
+            if (!sObj || !sRef) return;
+            const refCard = document.createElement('div');
+            refCard.className = 'source-ref-box';
+            refCard.innerHTML = `
+              <div class="source-ref-title">${sObj.flag} ${escapeHtml(sRef.authority[L] || sRef.authority.en)}</div>
+              <div class="source-ref-doc">${escapeHtml(sRef.document[L] || sRef.document.en)}</div>
+              <div class="source-ref-meta">
+                <span class="source-domain-pill">${escapeHtml(sRef.domain)}</span>
+                <button type="button" class="course-use-btn">${escapeHtml(cg.openSourceBtn || '🔗 Open')}</button>
+              </div>
+            `;
+            refCard.querySelector('.course-use-btn').addEventListener('click', () => openOfficialSourceUrl(sRef.url));
+            els.courseClassesList.appendChild(refCard);
+          });
+        }
       }
 
       function renderParentAuthCard() {
@@ -4262,6 +4425,29 @@
         state.courseSchool = btn.dataset.courseschool;
         renderCourseGuide();
       }));
+      els.pageMandatoryBtn.addEventListener('click', () => {
+        SFX.tap();
+        state.subjectPage = 'mandatory';
+        applyLanguageAndUI();
+      });
+      els.pageOtherBtn.addEventListener('click', () => {
+        SFX.tap();
+        state.subjectPage = 'other';
+        applyLanguageAndUI();
+      });
+      els.courseTabMandatoryBtn.addEventListener('click', () => {
+        SFX.tap();
+        state.courseTab = 'mandatory';
+        renderCourseGuide();
+      });
+      els.courseTabOtherBtn.addEventListener('click', () => {
+        SFX.tap();
+        state.courseTab = 'other';
+        renderCourseGuide();
+      });
+      els.courseOpenSourceBtn.addEventListener('click', () => {
+        openOfficialSourceUrl(els.courseOpenSourceBtn.dataset.url || '');
+      });
 
       els.dictationToggleBtn.addEventListener('click', () => {
         SFX.tap(); state.dictationMode = !state.dictationMode;

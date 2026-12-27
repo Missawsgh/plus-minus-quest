@@ -452,6 +452,36 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         }
 
         @JavascriptInterface
+        public void openOfficialSource(String url) {
+            if (url == null) return;
+            final String trimmed = url.trim();
+            if (!trimmed.startsWith("https://")) return;
+            runOnUiThread(() -> {
+                try {
+                    Uri uri = Uri.parse(trimmed);
+                    String host = uri.getHost();
+                    if (host == null) return;
+                    String h = host.toLowerCase(Locale.ROOT);
+                    boolean allowed = h.endsWith("education.gov.tn")
+                            || h.endsWith("edu.gov.qa")
+                            || h.endsWith("moe.gov.sa")
+                            || h.endsWith("moe.gov.eg")
+                            || h.endsWith("men.gov.ma")
+                            || h.endsWith("education.gov.dz")
+                            || h.endsWith("education.gouv.fr")
+                            || h.equals("www.gov.uk") || h.equals("gov.uk")
+                            || h.endsWith("thecorestandards.org")
+                            || h.endsWith("nextgenscience.org");
+                    if (!allowed) return;
+                    Intent browserIntent = new Intent(Intent.ACTION_VIEW, uri);
+                    MainActivity.this.startActivity(browserIntent);
+                } catch (Exception ignored) {
+                    // Ignore if no browser available
+                }
+            });
+        }
+
+        @JavascriptInterface
         public void vibrate(int durationMs) {
             int clamped = Math.max(5, Math.min(durationMs, 80));
             try {

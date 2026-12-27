@@ -378,6 +378,161 @@ window.SCHOOL_COURSE_TRACKS = {
   }
 };
 
+/* Official Verified Ministry & Curriculum Framework Reference Sources (All 9 Pedagogical Systems) */
+window.SCHOOL_SOURCES = {
+  tn: {
+    authority: { en: 'Ministry of Education — Tunisia (CNP)', ar: 'وزارة التربية التونسية — المركز الوطني البيداغوجي', fr: 'Ministère de l’Éducation — Tunisie (CNP)' },
+    document: { en: 'Official Basic Education Cycle 1 Programs (Grades 1–6) & CNP Textbooks', ar: 'البرامج الرسمية للتعليم الأساسي – المرحلة الابتدائية (السنوات 1–6) والكتب المدرسية', fr: 'Programmes officiels de l’Enseignement de Base (1ère–6ème) & manuels CNP' },
+    url: 'https://www.education.gov.tn',
+    domain: 'education.gov.tn'
+  },
+  qa: {
+    authority: { en: 'Ministry of Education & Higher Education (MOEHE) — Qatar', ar: 'وزارة التربية والتعليم والتعليم العالي — دولة قطر', fr: 'Ministère de l’Éducation et de l’Enseignement Supérieur — Qatar' },
+    document: { en: 'Qatar National Curriculum Framework (QNCF) & Curriculum Standards (KG–Grade 6)', ar: 'الإطار الوطني للمنهج التعليمي لدولة قطر ومعايير المناهج (الروضة – الصف 6)', fr: 'Cadre National du Curriculum du Qatar (QNCF) & Normes (KG–Année 6)' },
+    url: 'https://www.edu.gov.qa/en/Content/CurriculumSection',
+    domain: 'edu.gov.qa'
+  },
+  sa: {
+    authority: { en: 'Ministry of Education — Kingdom of Saudi Arabia', ar: 'وزارة التعليم — المملكة العربية السعودية', fr: 'Ministère de l’Éducation — Arabie Saoudite' },
+    document: { en: 'Developed Study Plans & National Primary Curriculum (Grades 1–6 · IEN)', ar: 'الخطط الدراسية المطوّرة ومناهج المرحلة الابتدائية (الأول – السادس · عين)', fr: 'Plans d’études développés & Programme primaire national (1ère–6ème · IEN)' },
+    url: 'https://www.moe.gov.sa/en/education/general-education/studyplans',
+    domain: 'moe.gov.sa'
+  },
+  eg: {
+    authority: { en: 'Ministry of Education & Technical Education — Egypt', ar: 'وزارة التربية والتعليم والتعليم الفني — مصر', fr: 'Ministère de l’Éducation et de l’Enseignement Technique — Égypte' },
+    document: { en: 'Education 2.0 Primary Curriculum Framework (KG1–Primary 6)', ar: 'إطار منظومة التعليم الجديدة 2.0 للمرحلة الابتدائية (رياض الأطفال – سادسة ابتدائي)', fr: 'Cadre Éducation 2.0 du cycle primaire (KG1–Primaire 6)' },
+    url: 'https://moe.gov.eg/en/educationalplatform',
+    domain: 'moe.gov.eg'
+  },
+  ma: {
+    authority: { en: 'Ministry of National Education, Preschool & Sports — Morocco', ar: 'وزارة التربية الوطنية والتعليم الأولي والرياضة — المغرب', fr: 'Ministère de l’Éducation Nationale, du Préscolaire et des Sports — Maroc' },
+    document: { en: 'Revised Primary Curriculum Document (2020/2021 · 1AEP–6AEP · TelmidTICE)', ar: 'وثيقة مستجدات المنهاج الدراسي للتعليم الابتدائي المنقّح (المستويات 1–6 · TelmidTICE)', fr: 'Curriculum révisé de l’enseignement primaire (1AEP–6AEP · TelmidTICE)' },
+    url: 'https://telmidtice.men.gov.ma',
+    domain: 'telmidtice.men.gov.ma'
+  },
+  dz: {
+    authority: { en: 'Ministry of National Education — Algeria (ONPS)', ar: 'وزارة التربية الوطنية الجزائرية — الديوان الوطني للمطبوعات المدرسية', fr: 'Ministère de l’Éducation Nationale — Algérie (ONPS)' },
+    document: { en: 'Second Generation Primary & Middle Curricula (1AP–5AP & 1AM)', ar: 'مناهج الجيل الثاني للتعليم الابتدائي (1–5 ابتدائي) والأولى متوسط (1AM)', fr: 'Programmes de 2e génération du primaire (1AP–5AP) et 1ère AM' },
+    url: 'https://www.education.gov.dz',
+    domain: 'education.gov.dz'
+  },
+  fr: {
+    authority: { en: 'Ministère de l’Éducation Nationale — France (Éduscol)', ar: 'وزارة التربية الوطنية الفرنسية — بوابة Éduscol الرسمية', fr: 'Ministère de l’Éducation Nationale — France (éduscol)' },
+    document: { en: 'Official Cycle 1, Cycle 2 (CP–CE2) & Cycle 3 (CM1–6ème) Programmes 2025/2026', ar: 'البرامج الرسمية الفرنسية للأطوار 1 و2 (CP–CE2) و3 (CM1–6ème) إصدار 2025/2026', fr: 'Programmes officiels 2025/2026 — Cycles 1, 2 (CP–CE2) et 3 (CM1–6ème)' },
+    url: 'https://eduscol.education.gouv.fr/4347/enseigner-au-cycle-2',
+    domain: 'eduscol.education.gouv.fr'
+  },
+  uk: {
+    authority: { en: 'Department for Education (DfE) — England', ar: 'وزارة التعليم البريطانية (DfE) — إنجلترا', fr: 'Department for Education (DfE) — Angleterre' },
+    document: { en: 'National Curriculum in England: Primary Framework (EYFS, KS1 & KS2, Years 1–6)', ar: 'المنهج الوطني لإنجلترا: إطار التعليم الابتدائي (Reception و KS1–KS2)', fr: 'National Curriculum in England : Programme Primaire (EYFS, KS1 & KS2)' },
+    url: 'https://www.gov.uk/government/publications/national-curriculum-in-england-primary-curriculum',
+    domain: 'gov.uk'
+  },
+  us: {
+    authority: { en: 'Common Core State Standards (CCSS) & NGSS — USA', ar: 'المعايير الأمريكية المشتركة (CCSS) ومعايير العلوم (NGSS)', fr: 'Common Core State Standards (CCSS) & NGSS — États-Unis' },
+    document: { en: 'CCSS Mathematics & ELA + Next Generation Science Standards (Grades K–6)', ar: 'معايير Common Core للرياضيات والإنجليزية ومعايير NGSS للعلوم (K–6)', fr: 'Normes CCSS Maths & Anglais + Sciences NGSS (Kindergarten–Grade 6)' },
+    url: 'https://www.thecorestandards.org/Math/',
+    domain: 'thecorestandards.org'
+  }
+};
+
+/* Official Mandatory Subjects per School System × Grade Level (remaining subjects appear on Page 2: Other / Enrichment) */
+window.ALL_APP_SUBJECTS = ['math', 'islamic', 'english', 'arabic', 'french', 'science', 'world', 'logic', 'timemoney'];
+
+window.SCHOOL_MANDATORY_SUBJECTS = {
+  tn: {
+    kg: ['math', 'arabic', 'islamic', 'timemoney'],
+    g1: ['math', 'arabic', 'science', 'islamic', 'timemoney'],
+    g2: ['math', 'arabic', 'french', 'science', 'islamic', 'timemoney'],
+    g3: ['math', 'arabic', 'french', 'science', 'islamic', 'timemoney'],
+    g4: ['math', 'arabic', 'french', 'english', 'science', 'world', 'islamic', 'timemoney'],
+    g5: ['math', 'arabic', 'french', 'english', 'science', 'world', 'islamic', 'timemoney'],
+    g6: ['math', 'arabic', 'french', 'english', 'science', 'world', 'islamic', 'timemoney']
+  },
+  qa: {
+    kg: ['math', 'arabic', 'english', 'islamic', 'timemoney'],
+    g1: ['math', 'arabic', 'english', 'science', 'islamic', 'timemoney'],
+    g2: ['math', 'arabic', 'english', 'science', 'islamic', 'timemoney'],
+    g3: ['math', 'arabic', 'english', 'science', 'world', 'islamic', 'timemoney'],
+    g4: ['math', 'arabic', 'english', 'science', 'world', 'logic', 'islamic', 'timemoney'],
+    g5: ['math', 'arabic', 'english', 'science', 'world', 'logic', 'islamic', 'timemoney'],
+    g6: ['math', 'arabic', 'english', 'science', 'world', 'logic', 'islamic', 'timemoney']
+  },
+  sa: {
+    kg: ['math', 'arabic', 'english', 'islamic', 'timemoney'],
+    g1: ['math', 'arabic', 'english', 'science', 'islamic', 'timemoney'],
+    g2: ['math', 'arabic', 'english', 'science', 'islamic', 'timemoney'],
+    g3: ['math', 'arabic', 'english', 'science', 'islamic', 'timemoney'],
+    g4: ['math', 'arabic', 'english', 'science', 'world', 'logic', 'islamic', 'timemoney'],
+    g5: ['math', 'arabic', 'english', 'science', 'world', 'logic', 'islamic', 'timemoney'],
+    g6: ['math', 'arabic', 'english', 'science', 'world', 'logic', 'islamic', 'timemoney']
+  },
+  eg: {
+    kg: ['math', 'arabic', 'english', 'islamic', 'timemoney'],
+    g1: ['math', 'arabic', 'english', 'science', 'islamic', 'timemoney'],
+    g2: ['math', 'arabic', 'english', 'science', 'islamic', 'timemoney'],
+    g3: ['math', 'arabic', 'english', 'science', 'islamic', 'timemoney'],
+    g4: ['math', 'arabic', 'english', 'science', 'world', 'logic', 'islamic', 'timemoney'],
+    g5: ['math', 'arabic', 'english', 'science', 'world', 'logic', 'islamic', 'timemoney'],
+    g6: ['math', 'arabic', 'english', 'science', 'world', 'logic', 'islamic', 'timemoney']
+  },
+  ma: {
+    kg: ['math', 'arabic', 'french', 'islamic', 'timemoney'],
+    g1: ['math', 'arabic', 'french', 'science', 'islamic', 'timemoney'],
+    g2: ['math', 'arabic', 'french', 'science', 'islamic', 'timemoney'],
+    g3: ['math', 'arabic', 'french', 'science', 'islamic', 'timemoney'],
+    g4: ['math', 'arabic', 'french', 'science', 'world', 'islamic', 'timemoney'],
+    g5: ['math', 'arabic', 'french', 'science', 'world', 'islamic', 'timemoney'],
+    g6: ['math', 'arabic', 'french', 'science', 'world', 'islamic', 'timemoney']
+  },
+  dz: {
+    kg: ['math', 'arabic', 'islamic', 'timemoney'],
+    g1: ['math', 'arabic', 'science', 'islamic', 'timemoney'],
+    g2: ['math', 'arabic', 'science', 'islamic', 'timemoney'],
+    g3: ['math', 'arabic', 'french', 'english', 'science', 'world', 'islamic', 'timemoney'],
+    g4: ['math', 'arabic', 'french', 'english', 'science', 'world', 'islamic', 'timemoney'],
+    g5: ['math', 'arabic', 'french', 'english', 'science', 'world', 'islamic', 'timemoney'],
+    g6: ['math', 'arabic', 'french', 'english', 'science', 'world', 'islamic', 'timemoney']
+  },
+  fr: {
+    kg: ['math', 'french', 'timemoney'],
+    g1: ['math', 'french', 'english', 'science', 'timemoney'],
+    g2: ['math', 'french', 'english', 'science', 'timemoney'],
+    g3: ['math', 'french', 'english', 'science', 'world', 'timemoney'],
+    g4: ['math', 'french', 'english', 'science', 'world', 'logic', 'timemoney'],
+    g5: ['math', 'french', 'english', 'science', 'world', 'logic', 'timemoney'],
+    g6: ['math', 'french', 'english', 'science', 'world', 'logic', 'timemoney']
+  },
+  uk: {
+    kg: ['math', 'english', 'timemoney'],
+    g1: ['math', 'english', 'science', 'world', 'logic', 'timemoney'],
+    g2: ['math', 'english', 'science', 'world', 'logic', 'timemoney'],
+    g3: ['math', 'english', 'science', 'french', 'world', 'logic', 'timemoney'],
+    g4: ['math', 'english', 'science', 'french', 'world', 'logic', 'timemoney'],
+    g5: ['math', 'english', 'science', 'french', 'world', 'logic', 'timemoney'],
+    g6: ['math', 'english', 'science', 'french', 'world', 'logic', 'timemoney']
+  },
+  us: {
+    kg: ['math', 'english', 'science', 'timemoney'],
+    g1: ['math', 'english', 'science', 'world', 'timemoney'],
+    g2: ['math', 'english', 'science', 'world', 'timemoney'],
+    g3: ['math', 'english', 'science', 'world', 'timemoney'],
+    g4: ['math', 'english', 'science', 'world', 'logic', 'timemoney'],
+    g5: ['math', 'english', 'science', 'world', 'logic', 'timemoney'],
+    g6: ['math', 'english', 'science', 'world', 'logic', 'timemoney']
+  }
+};
+
+window.getMandatorySubjects = function(schoolId, gradeKey) {
+  const s = window.SCHOOL_MANDATORY_SUBJECTS[schoolId] || window.SCHOOL_MANDATORY_SUBJECTS.qa;
+  return (s[gradeKey] && s[gradeKey].length) ? s[gradeKey] : s.g1;
+};
+
+window.getOtherSubjects = function(schoolId, gradeKey) {
+  const mand = new Set(window.getMandatorySubjects(schoolId, gradeKey));
+  return window.ALL_APP_SUBJECTS.filter(sub => !mand.has(sub));
+};
+
 /* Helper: Structured Official Course Verification Report per School × Class (EN / AR / FR) */
 window.getSchoolCourseReport = function(schoolId, gradeKey, lang) {
   const sch = window.SCHOOL_SYSTEMS[schoolId] || window.SCHOOL_SYSTEMS.qa;
@@ -385,6 +540,7 @@ window.getSchoolCourseReport = function(schoolId, gradeKey, lang) {
   const r = sch.rules[g];
   const L = (lang === 'ar' || lang === 'fr') ? lang : 'en';
   const track = (window.SCHOOL_COURSE_TRACKS[sch.id] && window.SCHOOL_COURSE_TRACKS[sch.id][g] && window.SCHOOL_COURSE_TRACKS[sch.id][g][L]) || '';
+  const srcObj = window.SCHOOL_SOURCES[sch.id] || window.SCHOOL_SOURCES.qa;
 
   const mulText = !r.mul
     ? (L === 'ar' ? 'بدون ضرب (تُدرس لاحقاً)' : L === 'fr' ? 'Pas encore de multiplication' : 'No multiplication yet')
@@ -428,6 +584,14 @@ window.getSchoolCourseReport = function(schoolId, gradeKey, lang) {
     gradeName: (sch.grades[g] && (sch.grades[g][L] || sch.grades[g].en)) || g,
     age: (window.GRADE_META[g] && window.GRADE_META[g].age) || '',
     ministry: (sch.ministry && (sch.ministry[L] || sch.ministry.en)) || sch.fullName.en,
+    source: {
+      authority: srcObj.authority[L] || srcObj.authority.en,
+      document: srcObj.document[L] || srcObj.document.en,
+      url: srcObj.url,
+      domain: srcObj.domain
+    },
+    mandatorySubjects: window.getMandatorySubjects(sch.id, g),
+    otherSubjects: window.getOtherSubjects(sch.id, g),
     mathRange: L === 'ar' ? `الجمع والطرح حتى ${r.pmMax}` : L === 'fr' ? `Additions & soustractions ≤ ${r.pmMax}` : `Add & Subtract ≤ ${r.pmMax}`,
     mulText,
     divText,
