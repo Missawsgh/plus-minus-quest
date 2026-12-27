@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#38BDF8" />
-  <title>Kids Brain Quest v6.1.0</title>
+  <title>Kids Brain Quest v6.2.0</title>
   <style>
     :root {
       --bg-top: #E0F2FE;
@@ -73,6 +73,7 @@
     html[data-theme="dark"] .sticker-item, html[data-theme="space"] .sticker-item,
     html[data-theme="dark"] .dialog-tabs, html[data-theme="space"] .dialog-tabs,
     html[data-theme="dark"] .guide-step, html[data-theme="space"] .guide-step,
+    html[data-theme="dark"] .course-card, html[data-theme="space"] .course-card,
     html[data-theme="dark"] .story-box, html[data-theme="space"] .story-box { background: #0F172A; border-color: #334155; color: var(--ink); }
     html[data-theme="dark"] .syllabus-pill, html[data-theme="space"] .syllabus-pill { background: #0F172A; border-color: #3B82F6; color: #93C5FD; }
     html[data-theme="dark"] .tab-btn[aria-selected="true"], html[data-theme="space"] .tab-btn[aria-selected="true"] { background: #1E293B; color: #7DD3FC; }
@@ -196,6 +197,21 @@
     .age-name { font-weight: 900; font-size: 0.78rem; display: block; line-height: 1.18; }
     .age-years { font-size: 0.67rem; font-weight: 800; opacity: 0.78; display: block; margin-top: 0.04rem; }
     .syllabus-pill { margin-top: 0.54rem; padding: 0.44rem 0.64rem; border-radius: 12px; background: #EFF6FF; border: 1.5px solid #BFDBFE; color: #1E40AF; font-size: 0.74rem; font-weight: 800; line-height: 1.38; }
+    .course-launch-btn { width: 100%; margin-top: 0.42rem; padding: 0.5rem 0.75rem; border-radius: 13px; background: linear-gradient(135deg, #EFF6FF, #E0F2FE); border: 2px solid #60A5FA; color: #1E3A8A; font-weight: 900; font-size: 0.8rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.36rem; }
+    html[data-theme="dark"] .course-launch-btn, html[data-theme="space"] .course-launch-btn { background: #1E293B; border-color: #3B82F6; color: #93C5FD; }
+    .course-card { display: flex; flex-direction: column; gap: 0.36rem; padding: 0.72rem 0.78rem; border-radius: 16px; border: 2px solid var(--border); background: #F8FAFC; text-align: start; }
+    .course-card.is-current { border-color: #2563EB; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14); }
+    .course-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; }
+    .course-card-title { font-weight: 900; font-size: 0.9rem; color: var(--primary-dark); }
+    .course-row { font-size: 0.78rem; font-weight: 700; color: var(--ink); line-height: 1.42; }
+    .course-row b { color: var(--ink-muted); font-weight: 900; }
+    .course-use-btn { min-block-size: 32px; padding: 0.18rem 0.58rem; border-radius: 999px; background: #DBEAFE; color: #1D4ED8; border: 1.5px solid #93C5FD; font-weight: 900; font-size: 0.72rem; }
+    .course-use-btn.active { background: #DCFCE7; color: #15803D; border-color: #4ADE80; }
+    .auth-badge { padding: 0.46rem 0.66rem; border-radius: 12px; font-size: 0.79rem; font-weight: 900; border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); word-break: break-word; }
+    .auth-badge.verified { background: #DCFCE7; border-color: #22C55E; color: #14532D; }
+    .auth-badge.pending { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+    .auth-setup-details { border-top: 1.5px dashed var(--border); padding-top: 0.45rem; font-size: 0.78rem; }
+    .auth-setup-details summary { cursor: pointer; font-weight: 900; color: var(--ink-muted); padding: 0.2rem 0; }
     .review-banner-btn.pro-banner { background: linear-gradient(135deg, #FEF3C7, #FDE68A); border-color: #F59E0B; color: #92400E; }
     .is-pro-locked { position: relative; opacity: 0.86; }
     .is-pro-locked::after { content: "👑"; position: absolute; top: 4px; inset-inline-end: 6px; font-size: 0.72rem; line-height: 1; }
@@ -667,6 +683,7 @@
               </button>
             </div>
             <div id="syllabusPill" class="syllabus-pill" aria-live="polite">📘 Grade 1 Syllabus</div>
+            <button id="openCourseGuideBtn" type="button" class="course-launch-btn">📚 Verify Official Course per Class</button>
           </div>
 
           <!-- 2. Mode & Editable Question Count / Timer + Steppers + Dictation/Spelling Toggles -->
@@ -990,6 +1007,30 @@
     </div>
   </dialog>
 
+  <!-- OFFICIAL COURSE & SYLLABUS VERIFIER PER CLASS DIALOG -->
+  <dialog id="courseGuideDialog" aria-labelledby="courseGuideTitle" closedby="any">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <h1 id="courseGuideTitle" class="dialog-title">📚 Official Course &amp; Syllabus by Class</h1>
+        <form method="dialog"><button type="submit" value="close" class="icon-btn" aria-label="Close" autofocus>✕</button></form>
+      </div>
+      <p id="courseGuideSub" class="hero-sub">Compare the verified official curriculum for every class (KG – Grade 6) across all 9 pedagogical systems.</p>
+      <div class="guide-tabs" role="group" aria-label="Select school system to verify">
+        <button type="button" class="mini-chip" data-courseschool="tn" aria-pressed="false">🇹🇳</button>
+        <button type="button" class="mini-chip" data-courseschool="qa" aria-pressed="true">🇶🇦</button>
+        <button type="button" class="mini-chip" data-courseschool="sa" aria-pressed="false">🇸🇦</button>
+        <button type="button" class="mini-chip" data-courseschool="eg" aria-pressed="false">🇪🇬</button>
+        <button type="button" class="mini-chip" data-courseschool="ma" aria-pressed="false">🇲🇦</button>
+        <button type="button" class="mini-chip" data-courseschool="dz" aria-pressed="false">🇩🇿</button>
+        <button type="button" class="mini-chip" data-courseschool="fr" aria-pressed="false">🇫🇷</button>
+        <button type="button" class="mini-chip" data-courseschool="uk" aria-pressed="false">🇬🇧</button>
+        <button type="button" class="mini-chip" data-courseschool="us" aria-pressed="false">🇺🇸</button>
+      </div>
+      <div id="courseMinistryBanner" class="syllabus-pill" style="margin-top: 0; text-align: start;"></div>
+      <div id="courseClassesList" class="player-list"></div>
+    </div>
+  </dialog>
+
   <!-- PAUSE DIALOG -->
   <dialog id="pauseDialog" aria-labelledby="pauseDialogTitle">
     <div class="dialog-body">
@@ -1154,6 +1195,42 @@
           <button id="privacyPolicyBtn" type="button" class="secondary-cta" style="padding: 0.48rem; font-size: 0.8rem;">🔒 Privacy Policy (Kid-Safe, Zero Ads)</button>
         </div>
 
+        <!-- Parent Account & Email Activation (Strictly Parent-Only behind Parent Gate) -->
+        <div id="parentAuthCard" class="parent-box" style="border-color: #38BDF8;">
+          <p id="parentAuthTitleLbl" class="report-heading" style="color: #0369A1;">📧 Parent Account &amp; Email Activation</p>
+          <p id="parentAuthDescLbl" class="hero-sub">Optional · Strictly for parents behind the Parent Gate (kids never enter emails).</p>
+          <div id="parentAuthBadge" class="auth-badge">👤 Offline Local Mode</div>
+
+          <div id="parentAuthFormWrap" style="display: flex; flex-direction: column; gap: 0.42rem;">
+            <input id="parentAuthEmail" class="name-input" type="email" autocomplete="email" placeholder="Parent email (e.g. parent@example.com)" />
+            <input id="parentAuthPass" class="name-input" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" />
+            <div style="display: flex; flex-wrap: wrap; gap: 0.36rem;">
+              <button id="parentAuthRegisterBtn" type="button" class="primary-cta" style="flex: 1.4; padding: 0.56rem; font-size: 0.82rem;">📧 Create &amp; Send Activation Link</button>
+              <button id="parentAuthSignInBtn" type="button" class="secondary-cta" style="flex: 1; padding: 0.52rem; font-size: 0.82rem;">🔑 Sign In</button>
+            </div>
+            <button id="parentAuthResetBtn" type="button" class="danger-link" style="color: var(--primary-dark); align-self: flex-start; min-block-size: 32px; padding: 0.1rem 0.2rem;">Forgot password?</button>
+          </div>
+
+          <div id="parentAuthSignedWrap" style="display: none; flex-direction: column; gap: 0.38rem;">
+            <button id="parentAuthCheckBtn" type="button" class="primary-cta" style="padding: 0.56rem; font-size: 0.84rem;">🔄 I Clicked the Link — Verify Now</button>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.36rem;">
+              <button id="parentAuthResendBtn" type="button" class="secondary-cta" style="flex: 1; padding: 0.48rem; font-size: 0.8rem;">📨 Resend Activation Email</button>
+              <button id="parentAuthSignOutBtn" type="button" class="secondary-cta" style="flex: 0.7; padding: 0.48rem; font-size: 0.8rem; background: #FFF1F2; border-color: #FECDD3; color: #BE123C;">Sign Out</button>
+            </div>
+          </div>
+
+          <p id="parentAuthStatus" class="hero-sub" style="font-weight: 800;"></p>
+
+          <details id="firebaseAuthSetupBox" class="auth-setup-details">
+            <summary id="fbAuthSetupSummary">⚙️ Firebase Email Auth Setup (Developer / Free Spark)</summary>
+            <div style="display: flex; flex-direction: column; gap: 0.38rem; margin-top: 0.36rem;">
+              <p id="fbAuthSetupHint" class="hero-sub">Paste your free Firebase Web API Key to send live activation emails.</p>
+              <input id="fbAuthKeyInput" class="name-input" type="password" autocomplete="off" placeholder="Paste Firebase Web API Key (AIza...)" />
+              <button id="fbAuthKeySaveBtn" type="button" class="secondary-cta" style="padding: 0.46rem; font-size: 0.8rem;">💾 Save Auth Key</button>
+            </div>
+          </details>
+        </div>
+
         <div class="parent-box">
           <p id="parentSettingsLbl" class="report-heading">Family Settings</p>
           <div class="setting-row">
@@ -1170,6 +1247,7 @@
               <option value="us">🇺🇸 American (US)</option>
             </select>
           </div>
+          <button id="parentCourseGuideBtn" type="button" class="course-launch-btn" style="margin-top: 0;">📚 Verify Official Course per Class</button>
           <div class="setting-row">
             <span id="currencyLbl" class="setting-lbl">Currency</span>
             <div class="pill-group">
@@ -1315,6 +1393,7 @@
   <script src="data_v5.js"></script>
   <script src="data_curriculum.js"></script>
   <script src="gemini.js"></script>
+  <script src="auth.js"></script>
   <script>
     (() => {
       'use strict';
@@ -1452,6 +1531,14 @@
                 customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions.slice(0, 60) : [],
                 geminiKey: typeof parsed.geminiKey === 'string' ? parsed.geminiKey : '',
                 geminiModel: typeof parsed.geminiModel === 'string' ? parsed.geminiModel : 'gemini-4-hydrogen',
+                firebaseWebApiKey: typeof parsed.firebaseWebApiKey === 'string' ? parsed.firebaseWebApiKey : '',
+                parentAccount: (parsed.parentAccount && typeof parsed.parentAccount === 'object') ? {
+                  email: String(parsed.parentAccount.email || ''),
+                  uid: String(parsed.parentAccount.uid || ''),
+                  verified: Boolean(parsed.parentAccount.verified),
+                  idToken: String(parsed.parentAccount.idToken || ''),
+                  refreshToken: String(parsed.parentAccount.refreshToken || '')
+                } : { email: '', uid: '', verified: false, idToken: '', refreshToken: '' },
                 activePlayerId: activeId,
                 players
               };
@@ -1463,6 +1550,8 @@
           lang: 'en', soundOn: true, schoolSystem: 'qa', currency: 'QAR', dailyGoal: 15, autoRead: true,
           adaptive: false, darkMode: false, fullUnlocked: false, customQuestions: [],
           geminiKey: '', geminiModel: 'gemini-4-hydrogen',
+          firebaseWebApiKey: '',
+          parentAccount: { email: '', uid: '', verified: false, idToken: '', refreshToken: '' },
           activePlayerId: first.id, players: [first]
         };
       }
@@ -1626,6 +1715,7 @@
         editingPlayerId: null,
         lbFilterAge: 'g1',
         trophyTab: 'leaderboard',
+        courseSchool: store.schoolSystem,
         parentUnlockedInDialog: false,
         unlockPrice: (window.AndroidBridge && typeof window.AndroidBridge.getUnlockPrice === 'function' && window.AndroidBridge.getUnlockPrice()) || '$2.99',
         gateExpected: 0,
@@ -1759,7 +1849,16 @@
         unlockPerksList: $('unlockPerksList'), unlockStatusMsg: $('unlockStatusMsg'),
         unlockBuyBtn: $('unlockBuyBtn'), unlockRestoreBtn: $('unlockRestoreBtn'), unlockLaterBtn: $('unlockLaterBtn'),
         schoolHomeLbl: $('schoolHomeLbl'), schoolParentLbl: $('schoolParentLbl'), schoolParentSelect: $('schoolParentSelect'),
-        syllabusPill: $('syllabusPill'),
+        syllabusPill: $('syllabusPill'), openCourseGuideBtn: $('openCourseGuideBtn'), parentCourseGuideBtn: $('parentCourseGuideBtn'),
+        courseGuideDialog: $('courseGuideDialog'), courseGuideTitle: $('courseGuideTitle'), courseGuideSub: $('courseGuideSub'),
+        courseMinistryBanner: $('courseMinistryBanner'), courseClassesList: $('courseClassesList'),
+        parentAuthTitleLbl: $('parentAuthTitleLbl'), parentAuthDescLbl: $('parentAuthDescLbl'), parentAuthBadge: $('parentAuthBadge'),
+        parentAuthFormWrap: $('parentAuthFormWrap'), parentAuthEmail: $('parentAuthEmail'), parentAuthPass: $('parentAuthPass'),
+        parentAuthRegisterBtn: $('parentAuthRegisterBtn'), parentAuthSignInBtn: $('parentAuthSignInBtn'), parentAuthResetBtn: $('parentAuthResetBtn'),
+        parentAuthSignedWrap: $('parentAuthSignedWrap'), parentAuthCheckBtn: $('parentAuthCheckBtn'), parentAuthResendBtn: $('parentAuthResendBtn'),
+        parentAuthSignOutBtn: $('parentAuthSignOutBtn'), parentAuthStatus: $('parentAuthStatus'),
+        firebaseAuthSetupBox: $('firebaseAuthSetupBox'), fbAuthSetupSummary: $('fbAuthSetupSummary'), fbAuthSetupHint: $('fbAuthSetupHint'),
+        fbAuthKeyInput: $('fbAuthKeyInput'), fbAuthKeySaveBtn: $('fbAuthKeySaveBtn'),
         secAgeLbl: $('secAgeLbl'), secModeLbl: $('secModeLbl'), secSubjectLbl: $('secSubjectLbl'),
         mathFocusLbl: $('mathFocusLbl'), islamicFocusLbl: $('islamicFocusLbl'), openIslamicGuideBtn: $('openIslamicGuideBtn'),
         modeQuestTitle: $('modeQuestTitle'), modeQuestDesc: $('modeQuestDesc'),
@@ -2014,7 +2113,8 @@
             };
           } else {
             const dMax = r.divMax || 9;
-            const divisor = randInt(2, dMax);
+            const divPool = (Array.isArray(r.divTables) && r.divTables.length > 0) ? r.divTables : (r.mul || [2, 3, 4, 5]);
+            const divisor = pick(divPool);
             const quotient = randInt(2, dMax);
             const dividend = divisor * quotient;
             return {
@@ -2914,10 +3014,34 @@
         els.gateTitleLbl.textContent = t.gateTitle;
         els.gateConfirmBtn.textContent = t.gateConfirm;
         els.gateErrLbl.textContent = t.gateWrong;
+
+        if (t.courseGuide) {
+          els.openCourseGuideBtn.textContent = t.courseGuide.btn;
+          els.parentCourseGuideBtn.textContent = t.courseGuide.btn;
+          els.courseGuideTitle.textContent = t.courseGuide.title;
+          els.courseGuideSub.textContent = t.courseGuide.sub;
+        }
+        if (t.parentAuth) {
+          const pa = t.parentAuth;
+          els.parentAuthTitleLbl.textContent = pa.title;
+          els.parentAuthDescLbl.textContent = pa.desc;
+          els.parentAuthEmail.placeholder = pa.emailPh;
+          els.parentAuthPass.placeholder = pa.passPh;
+          els.parentAuthRegisterBtn.textContent = pa.registerBtn;
+          els.parentAuthSignInBtn.textContent = pa.signInBtn;
+          els.parentAuthResetBtn.textContent = pa.resetBtn;
+          els.parentAuthCheckBtn.textContent = pa.checkBtn;
+          els.parentAuthResendBtn.textContent = pa.resendBtn;
+          els.parentAuthSignOutBtn.textContent = pa.signOutBtn;
+          els.fbAuthSetupSummary.textContent = pa.setupSummary;
+          els.fbAuthSetupHint.textContent = pa.setupHint;
+          els.fbAuthKeyInput.placeholder = pa.fbKeyPh;
+          els.fbAuthKeySaveBtn.textContent = pa.fbSaveBtn;
+        }
       }
 
       // ================================================================
-      // 5. ISLAMIC STEP-BY-STEP ILLUSTRATED GUIDE
+      // 5. ISLAMIC STEP-BY-STEP ILLUSTRATED GUIDE & OFFICIAL COURSE VERIFIER
       // ================================================================
       function renderIslamicGuide() {
         const g = window.ISLAMIC_GUIDES[state.guideTab] || window.ISLAMIC_GUIDES.wudu;
@@ -2941,6 +3065,74 @@
           });
           els.guideStepsList.appendChild(card);
         });
+      }
+
+      function renderCourseGuide() {
+        const sid = VALID_SCHOOLS.includes(state.courseSchool) ? state.courseSchool : store.schoolSystem;
+        const sch = window.SCHOOL_SYSTEMS[sid] || window.SCHOOL_SYSTEMS.qa;
+        const cg = T().courseGuide || {};
+        const unlocked = isFullUnlocked();
+
+        document.querySelectorAll('[data-courseschool]').forEach(btn => {
+          const sObj = window.SCHOOL_SYSTEMS[btn.dataset.courseschool];
+          if (sObj) btn.textContent = `${sObj.flag} ${sObj.name[store.lang] || sObj.name.en}`;
+          btn.setAttribute('aria-pressed', String(btn.dataset.courseschool === sid));
+        });
+
+        const ministry = (sch.ministry && (sch.ministry[store.lang] || sch.ministry.en)) || sch.fullName.en;
+        els.courseMinistryBanner.textContent = `${sch.flag} ${ministry}`;
+        els.courseClassesList.innerHTML = '';
+
+        GRADE_ORDER.forEach(g => {
+          const rep = window.getSchoolCourseReport(sid, g, store.lang);
+          const isCurrent = sid === store.schoolSystem && g === state.ageLevel;
+          const isLocked = !unlocked && PRO_GRADES.includes(g);
+          const card = document.createElement('div');
+          card.className = `course-card${isCurrent ? ' is-current' : ''}`;
+          card.innerHTML = `
+            <div class="course-card-head">
+              <span class="course-card-title">${GRADE_META[g].emoji} ${escapeHtml(rep.gradeName)} <span style="font-size:0.74rem;color:var(--ink-muted);">(${escapeHtml(rep.age)}${escapeHtml(T().ageUnit || 'y')})</span></span>
+              <button type="button" class="course-use-btn${isCurrent ? ' active' : ''}">${isCurrent ? escapeHtml(cg.activeBadge || 'Active ✓') : (isLocked ? '👑 ' : '') + escapeHtml(cg.useClassBtn || '✓ Use')}</button>
+            </div>
+            <div class="course-row"><b>${escapeHtml(cg.mathLbl || 'Math')}:</b> ${escapeHtml(rep.mathRange)}${rep.extrasText ? ' · ' + escapeHtml(rep.extrasText) : ''}</div>
+            <div class="course-row"><b>${escapeHtml(cg.mulDivLbl || '× & ÷')}:</b> ${escapeHtml(rep.mulText)} · ${escapeHtml(rep.divText)}</div>
+            <div class="course-row"><b>${escapeHtml(cg.fracLbl || 'Fractions')}:</b> ${escapeHtml(rep.fracText)}</div>
+            <div class="course-row"><b>${escapeHtml(cg.clockMoneyLbl || 'Time & Money')}:</b> ${escapeHtml(rep.clockText)} · ${escapeHtml(rep.moneyText)}</div>
+            <div class="course-row"><b>${escapeHtml(cg.subjectsLbl || 'Subjects')}:</b> ${escapeHtml(rep.subjectsTrack)}</div>
+          `;
+          card.querySelector('.course-use-btn').addEventListener('click', () => {
+            SFX.tap();
+            if (isLocked) { els.courseGuideDialog.close(); openUnlockModal(); return; }
+            setSchoolSystem(sid);
+            state.ageLevel = g;
+            activePlayer().ageLevel = g;
+            persistStore();
+            applyLanguageAndUI();
+            renderCourseGuide();
+          });
+          els.courseClassesList.appendChild(card);
+        });
+      }
+
+      function renderParentAuthCard() {
+        const pa = T().parentAuth;
+        if (!pa) return;
+        const acct = store.parentAccount || { email: '', uid: '', verified: false, idToken: '', refreshToken: '' };
+        const hasAccount = Boolean(acct.email && acct.uid);
+        els.parentAuthBadge.className = `auth-badge${hasAccount ? (acct.verified ? ' verified' : ' pending') : ''}`;
+        els.parentAuthBadge.textContent = hasAccount
+          ? (acct.verified ? pa.badgeVerified(acct.email) : pa.badgePending(acct.email))
+          : pa.badgeGuest;
+
+        els.parentAuthFormWrap.style.display = hasAccount ? 'none' : 'flex';
+        els.parentAuthSignedWrap.style.display = hasAccount ? 'flex' : 'none';
+        els.parentAuthCheckBtn.hidden = Boolean(acct.verified);
+        els.parentAuthResendBtn.hidden = Boolean(acct.verified);
+        els.fbAuthKeyInput.value = store.firebaseWebApiKey || '';
+        const hasKey = Boolean((store.firebaseWebApiKey || '').trim() || (window.ParentAuth && window.ParentAuth.hasDefaultKey()));
+        if (!hasKey && !hasAccount) {
+          els.firebaseAuthSetupBox.open = false;
+        }
       }
 
       // ================================================================
@@ -3976,6 +4168,7 @@
             els.proParentRestoreBtn.textContent = t.pro.restoreBtn;
             els.privacyPolicyBtn.textContent = t.pro.privacyBtn;
           }
+          renderParentAuthCard();
           document.querySelectorAll('[data-curr]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.curr === store.currency)));
           document.querySelectorAll('[data-dgoal]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.dgoal) === store.dailyGoal)));
           els.autoReadToggleBtn.setAttribute('aria-pressed', String(store.autoRead));
@@ -4022,8 +4215,8 @@
             });
           }
 
-          // Exclude API key from export backup for privacy!
-          const safeExport = { ...store, geminiKey: '' };
+          // Exclude API keys & parent auth tokens from export backup for privacy!
+          const safeExport = { ...store, geminiKey: '', firebaseWebApiKey: '', parentAccount: { email: '', uid: '', verified: false, idToken: '', refreshToken: '' } };
           els.backupTextarea.value = JSON.stringify(safeExport);
           els.backupStatus.textContent = '';
           els.resetProgressBtn.textContent = t.resetBtn(p.name);
@@ -4037,6 +4230,8 @@
         SFX.tap(); store.lang = btn.dataset.lang; persistStore(); applyLanguageAndUI();
         if (state.screen === 'game') loadQuestion();
         if (els.islamicGuideDialog.open) renderIslamicGuide();
+        if (els.courseGuideDialog.open) renderCourseGuide();
+        if (els.stickersDialog.open) renderTrophiesContent();
       }));
 
       els.darkQuickBtn.addEventListener('click', () => {
@@ -4052,6 +4247,20 @@
       });
       document.querySelectorAll('[data-guidetab]').forEach(btn => btn.addEventListener('click', () => {
         SFX.tap(); stopSpeak(); state.guideTab = btn.dataset.guidetab; renderIslamicGuide();
+      }));
+
+      function openCourseGuideModal() {
+        SFX.tap();
+        state.courseSchool = store.schoolSystem;
+        renderCourseGuide();
+        els.courseGuideDialog.showModal();
+      }
+      els.openCourseGuideBtn.addEventListener('click', openCourseGuideModal);
+      els.parentCourseGuideBtn.addEventListener('click', openCourseGuideModal);
+      document.querySelectorAll('[data-courseschool]').forEach(btn => btn.addEventListener('click', () => {
+        SFX.tap();
+        state.courseSchool = btn.dataset.courseschool;
+        renderCourseGuide();
       }));
 
       els.dictationToggleBtn.addEventListener('click', () => {
@@ -4346,10 +4555,140 @@
         startSession('custom');
       });
 
+      // Parent Account & Email Activation Handlers (Strictly behind Parent Gate)
+      els.fbAuthKeySaveBtn.addEventListener('click', () => {
+        SFX.tap();
+        store.firebaseWebApiKey = els.fbAuthKeyInput.value.trim();
+        persistStore();
+        els.parentAuthStatus.textContent = store.firebaseWebApiKey ? (T().parentAuth.fbSavedMsg || '✅ Saved') : '';
+        renderParentAuthCard();
+      });
+
+      els.parentAuthRegisterBtn.addEventListener('click', async () => {
+        if (!window.ParentAuth) return;
+        SFX.tap();
+        const email = els.parentAuthEmail.value.trim();
+        const pass = els.parentAuthPass.value;
+        const apiKey = els.fbAuthKeyInput.value.trim() || store.firebaseWebApiKey;
+        els.parentAuthStatus.textContent = '⏳ ...';
+        try {
+          const res = await window.ParentAuth.registerAndSendActivation(email, pass, apiKey, store.lang);
+          if (apiKey && apiKey !== store.firebaseWebApiKey) store.firebaseWebApiKey = apiKey;
+          store.parentAccount = {
+            email: res.email, uid: res.uid, verified: false,
+            idToken: res.idToken, refreshToken: res.refreshToken
+          };
+          els.parentAuthPass.value = '';
+          persistStore();
+          renderParentAuthCard();
+          els.parentAuthStatus.textContent = T().parentAuth.sentMsg(res.email);
+          SFX.correct();
+        } catch (err) {
+          SFX.wrong();
+          els.parentAuthStatus.textContent = `⚠️ ${err.message}`;
+          if (String(err.message || '').includes('Firebase')) els.firebaseAuthSetupBox.open = true;
+        }
+      });
+
+      els.parentAuthSignInBtn.addEventListener('click', async () => {
+        if (!window.ParentAuth) return;
+        SFX.tap();
+        const email = els.parentAuthEmail.value.trim();
+        const pass = els.parentAuthPass.value;
+        const apiKey = els.fbAuthKeyInput.value.trim() || store.firebaseWebApiKey;
+        els.parentAuthStatus.textContent = '⏳ ...';
+        try {
+          const res = await window.ParentAuth.signIn(email, pass, apiKey, store.lang);
+          if (apiKey && apiKey !== store.firebaseWebApiKey) store.firebaseWebApiKey = apiKey;
+          store.parentAccount = {
+            email: res.email, uid: res.uid, verified: Boolean(res.emailVerified),
+            idToken: res.idToken, refreshToken: res.refreshToken
+          };
+          els.parentAuthPass.value = '';
+          persistStore();
+          renderParentAuthCard();
+          els.parentAuthStatus.textContent = res.emailVerified
+            ? T().parentAuth.verifiedMsg
+            : T().parentAuth.stillPendingMsg;
+          if (res.emailVerified) { SFX.fanfare(); spawnConfetti(18); } else { SFX.correct(); }
+        } catch (err) {
+          SFX.wrong();
+          els.parentAuthStatus.textContent = `⚠️ ${err.message}`;
+          if (String(err.message || '').includes('Firebase')) els.firebaseAuthSetupBox.open = true;
+        }
+      });
+
+      els.parentAuthCheckBtn.addEventListener('click', async () => {
+        if (!window.ParentAuth || !store.parentAccount || !store.parentAccount.idToken) return;
+        SFX.tap();
+        const apiKey = els.fbAuthKeyInput.value.trim() || store.firebaseWebApiKey;
+        els.parentAuthStatus.textContent = '⏳ ...';
+        try {
+          const res = await window.ParentAuth.checkVerification(store.parentAccount.idToken, apiKey, store.parentAccount.refreshToken, store.lang);
+          store.parentAccount.verified = Boolean(res.emailVerified);
+          store.parentAccount.idToken = res.idToken;
+          store.parentAccount.refreshToken = res.refreshToken;
+          persistStore();
+          renderParentAuthCard();
+          if (res.emailVerified) {
+            SFX.fanfare(); spawnConfetti(22);
+            els.parentAuthStatus.textContent = T().parentAuth.verifiedMsg;
+          } else {
+            els.parentAuthStatus.textContent = T().parentAuth.stillPendingMsg;
+          }
+        } catch (err) {
+          SFX.wrong();
+          els.parentAuthStatus.textContent = `⚠️ ${err.message}`;
+        }
+      });
+
+      els.parentAuthResendBtn.addEventListener('click', async () => {
+        if (!window.ParentAuth || !store.parentAccount || !store.parentAccount.idToken) return;
+        SFX.tap();
+        const apiKey = els.fbAuthKeyInput.value.trim() || store.firebaseWebApiKey;
+        els.parentAuthStatus.textContent = '⏳ ...';
+        try {
+          const res = await window.ParentAuth.resendActivation(store.parentAccount.idToken, apiKey, store.parentAccount.refreshToken, store.lang);
+          store.parentAccount.idToken = res.idToken;
+          store.parentAccount.refreshToken = res.refreshToken;
+          persistStore();
+          els.parentAuthStatus.textContent = T().parentAuth.sentMsg(store.parentAccount.email);
+          SFX.correct();
+        } catch (err) {
+          SFX.wrong();
+          els.parentAuthStatus.textContent = `⚠️ ${err.message}`;
+        }
+      });
+
+      els.parentAuthResetBtn.addEventListener('click', async () => {
+        if (!window.ParentAuth) return;
+        SFX.tap();
+        const email = els.parentAuthEmail.value.trim();
+        const apiKey = els.fbAuthKeyInput.value.trim() || store.firebaseWebApiKey;
+        els.parentAuthStatus.textContent = '⏳ ...';
+        try {
+          const res = await window.ParentAuth.sendPasswordReset(email, apiKey, store.lang);
+          els.parentAuthStatus.textContent = T().parentAuth.resetSentMsg(res.email);
+          SFX.correct();
+        } catch (err) {
+          SFX.wrong();
+          els.parentAuthStatus.textContent = `⚠️ ${err.message}`;
+          if (String(err.message || '').includes('Firebase')) els.firebaseAuthSetupBox.open = true;
+        }
+      });
+
+      els.parentAuthSignOutBtn.addEventListener('click', () => {
+        SFX.tap();
+        store.parentAccount = { email: '', uid: '', verified: false, idToken: '', refreshToken: '' };
+        persistStore();
+        els.parentAuthStatus.textContent = '';
+        renderParentAuthCard();
+      });
+
       // Backup & Restore
       els.copyBackupBtn.addEventListener('click', async () => {
         SFX.tap();
-        const payload = JSON.stringify({ ...store, geminiKey: '' });
+        const payload = JSON.stringify({ ...store, geminiKey: '', firebaseWebApiKey: '', parentAccount: { email: '', uid: '', verified: false, idToken: '', refreshToken: '' } });
         try { await navigator.clipboard.writeText(payload); els.backupStatus.textContent = T().copiedOk; }
         catch { els.backupTextarea.select(); els.backupStatus.textContent = T().copiedOk; }
       });
@@ -4360,6 +4699,9 @@
           const parsed = JSON.parse(els.backupTextarea.value.trim());
           if (!parsed || !Array.isArray(parsed.players) || parsed.players.length === 0) throw new Error('bad');
           const keepKey = store.geminiKey;
+          const keepFbKey = store.firebaseWebApiKey;
+          const keepAcct = store.parentAccount;
+          const keepUnlock = store.fullUnlocked;
           store = {
             lang: ['en', 'ar', 'fr'].includes(parsed.lang) ? parsed.lang : store.lang,
             soundOn: parsed.soundOn !== false,
@@ -4369,9 +4711,12 @@
             autoRead: parsed.autoRead !== false,
             adaptive: Boolean(parsed.adaptive),
             darkMode: Boolean(parsed.darkMode),
+            fullUnlocked: keepUnlock,
             customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions.slice(0, 60) : [],
             geminiKey: keepKey,
             geminiModel: parsed.geminiModel || store.geminiModel,
+            firebaseWebApiKey: keepFbKey,
+            parentAccount: keepAcct,
             activePlayerId: parsed.players[0].id,
             players: parsed.players.map(normalizePlayer)
           };
@@ -4415,7 +4760,7 @@
       els.checkPadBtn.addEventListener('click', submitPad);
 
       document.addEventListener('keydown', e => {
-        if (state.screen !== 'game' || state.paused || els.roundDialog.open || els.stickersDialog.open || els.playersDialog.open || els.pauseDialog.open || els.islamicGuideDialog.open || els.certDialog.open || state.locked) return;
+        if (state.screen !== 'game' || state.paused || els.roundDialog.open || els.stickersDialog.open || els.playersDialog.open || els.pauseDialog.open || els.islamicGuideDialog.open || els.courseGuideDialog.open || els.certDialog.open || state.locked) return;
         if (state.currentQ && state.currentQ.kind === 'compare') {
           if (e.key === '<' || e.key === '=' || e.key === '>') handleAnswer(e.key, els.compareGrid.querySelector(`[data-cmp="${e.key}"]`));
           return;
@@ -4442,6 +4787,7 @@
       els.playersDialog.addEventListener('close', () => { els.playersDialog.returnValue = ''; state.editingPlayerId = null; });
       els.parentGateDialog.addEventListener('close', () => { els.parentGateDialog.returnValue = ''; state.gateOnPass = null; });
       els.islamicGuideDialog.addEventListener('close', () => { els.islamicGuideDialog.returnValue = ''; stopSpeak(); });
+      els.courseGuideDialog.addEventListener('close', () => { els.courseGuideDialog.returnValue = ''; });
       els.certDialog.addEventListener('close', () => { els.certDialog.returnValue = ''; });
 
       if (!('closedBy' in HTMLDialogElement.prototype)) {
@@ -4457,6 +4803,7 @@
         if (els.parentGateDialog.open) { els.parentGateDialog.close(); return true; }
         if (els.unlockDialog.open) { els.unlockDialog.close(); return true; }
         if (els.certDialog.open) { els.certDialog.close(); return true; }
+        if (els.courseGuideDialog.open) { els.courseGuideDialog.close(); return true; }
         if (els.islamicGuideDialog.open) { els.islamicGuideDialog.close(); return true; }
         if (els.pauseDialog.open) { els.pauseDialog.close('resume'); return true; }
         if (els.playersDialog.open) { els.playersDialog.close(); return true; }

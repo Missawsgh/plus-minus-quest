@@ -1,5 +1,5 @@
-/* Official 9 Pedagogical School Systems × 7 Individual Grade Levels (KG + Grades 1–6) for Kids Brain Quest v6.0.0 */
-/* Schools: tn (Tunisian), qa (Qatari), sa (Saudi), eg (Egyptian), ma (Moroccan), dz (Algerian), fr (French), uk (British), us (American) */
+/* Official 9 Pedagogical School Systems × 7 Individual Grade Levels (KG + Grades 1–6) for Kids Brain Quest v6.2.0 */
+/* Verified against official ministry programmes: tn, qa, sa, eg, ma, dz, fr (Éduscol 2025/2026), uk (DfE KS1–KS2), us (Common Core K–6) */
 
 window.GRADE_ORDER = ['kg', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6'];
 
@@ -26,7 +26,12 @@ window.SCHOOL_SYSTEMS = {
     id: 'tn', flag: '🇹🇳', defaultCurr: 'TND',
     name: { en: 'Tunisian', ar: 'التونسي', fr: 'Tunisien' },
     fullName: { en: 'Tunisian Official Curriculum', ar: 'المنهج التونسي الرسمي', fr: 'Programme Officiel Tunisien' },
-    pedagogyNote: 'Tunisian Ministry of Education primary syllabus (التحضيري to السنة السادسة/السيزيام). Grade 1: add/sub ≤20, coins ≤50 millimes (NO 1 DT, NO ×/÷). Grade 2: add/sub ≤50, gentle ×2/×3/×5, coins <500 millimes (NO 1 DT). Grade 3: 1 DT = 1000 millimes introduced, ×2-9 & intro ÷. Grade 4+: fractions & Dinars.',
+    ministry: {
+      en: 'Ministry of Education — Tunisia (Basic Education, Cycle 1)',
+      ar: 'وزارة التربية التونسية (المرحلة الابتدائية)',
+      fr: 'Ministère de l’Éducation — Tunisie (Enseignement de Base)'
+    },
+    pedagogyNote: 'Tunisian Ministry of Education primary syllabus (التحضيري to السنة 6/السيزيام). Grade 1: add/sub ≤20, millimes ≤50 (NO 1 DT, NO ×/÷). Grade 2: add/sub ≤50, gentle ×2/×3/×5, millimes <500 (NO 1 DT). Grade 3: 1 DT = 1000 millimes introduced, ×2-9 & intro ÷ (2-5), French starts. Grade 4+: fractions, Dinars & English starts.',
     grades: {
       kg: { en: 'Prep (KG)',     ar: 'التحضيري',       fr: 'Préparatoire' },
       g1: { en: '1st Primary',   ar: 'السنة 1 أساسي',   fr: '1ère Primaire' },
@@ -37,13 +42,13 @@ window.SCHOOL_SYSTEMS = {
       g6: { en: '6th (6ème)',    ar: 'السنة 6 (سيزيام)', fr: '6ème (Sixième)' }
     },
     rules: {
-      kg: { pmMax: 10, mul: null, div: false, frac: false, pv: 'none', clock: 'hour',    moneyTier: 'tnd_kg',  ooo: false, pct: false },
-      g1: { pmMax: 20, mul: null, div: false, frac: false, pv: 'tens', clock: 'half',    moneyTier: 'tnd_g1',  ooo: false, pct: false },
+      kg: { pmMax: 10, mul: null, div: false, frac: false, pv: 'none', clock: 'hour', moneyTier: 'tnd_kg', ooo: false, pct: false },
+      g1: { pmMax: 20, mul: null, div: false, frac: false, pv: 'tens', clock: 'half', moneyTier: 'tnd_g1', ooo: false, pct: false },
       g2: { pmMax: 50, mul: [2,3,5], mulMaxB: 5, div: false, frac: false, pv: 'tens', clock: 'quarter', moneyTier: 'tnd_g2', ooo: false, pct: false },
-      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9], mulMaxB: 9, div: true, divMax: 5, frac: false, pv: 'hundreds', clock: 'five', moneyTier: 'tnd_g3', ooo: false, pct: false },
-      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 10, div: true, divMax: 9, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'tnd_g4', ooo: false, pct: false },
-      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 10, div: true, divMax: 10, frac: 'mid', pv: 'hundreds', clock: 'h24', moneyTier: 'tnd_g5', ooo: true, pct: false },
-      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'tnd_g6', ooo: true, pct: true }
+      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9], mulMaxB: 9, div: true, divTables: [2,3,4,5], divMax: 5, frac: false, pv: 'hundreds', clock: 'five', moneyTier: 'tnd_g3', ooo: false, pct: false },
+      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 10, div: true, divTables: [2,3,4,5,6,7,8,9], divMax: 9, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'tnd_g4', ooo: false, pct: false },
+      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 10, div: true, divTables: [2,3,4,5,6,7,8,9,10], divMax: 10, frac: 'mid', pv: 'hundreds', clock: 'h24', moneyTier: 'tnd_g5', ooo: true, pct: false },
+      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'tnd_g6', ooo: true, pct: true }
     }
   },
 
@@ -51,7 +56,12 @@ window.SCHOOL_SYSTEMS = {
     id: 'qa', flag: '🇶🇦', defaultCurr: 'QAR',
     name: { en: 'Qatari', ar: 'القطري', fr: 'Qatari' },
     fullName: { en: 'Qatari Official Curriculum', ar: 'المنهج القطري الرسمي', fr: 'Programme Officiel Qatari' },
-    pedagogyNote: 'Qatar Ministry of Education syllabus (الروضة to الصف السادس). Grade 1: add/sub ≤20, tens/ones, NO ×/÷. Grade 2: add/sub ≤50, simple 1/2 & 1/4, NO ×/÷. Grade 3: × & ÷ start (Unit 1), fractions. Grade 4-6: full 12×12, order of operations, percentages.',
+    ministry: {
+      en: 'Ministry of Education & Higher Education (MEHE) — Qatar',
+      ar: 'وزارة التربية والتعليم والتعليم العالي — قطر',
+      fr: 'Ministère de l’Éducation et de l’Enseignement Supérieur — Qatar'
+    },
+    pedagogyNote: 'Qatar MEHE primary syllabus (الروضة to الصف السادس, QAR). Grade 1: add/sub ≤20, tens/ones, NO ×/÷. Grade 2: add/sub ≤50, simple halves/quarters, NO ×/÷. Grade 3: × & ÷ start (Unit 1), unit fractions. Grade 4–6: multi-digit, equivalent fractions, order of ops (G5), ratios & percentages (G6).',
     grades: {
       kg: { en: 'KG',      ar: 'الروضة',     fr: 'KG (Mat.)' },
       g1: { en: 'Grade 1', ar: 'الصف 1',     fr: 'Année 1' },
@@ -65,10 +75,10 @@ window.SCHOOL_SYSTEMS = {
       kg: { pmMax: 10, mul: null, div: false, frac: false, pv: 'none', clock: 'hour', moneyTier: 'std_kg', ooo: false, pct: false },
       g1: { pmMax: 20, mul: null, div: false, frac: false, pv: 'tens', clock: 'half', moneyTier: 'std_g1', ooo: false, pct: false },
       g2: { pmMax: 50, mul: null, div: false, frac: 'halves', pv: 'tens', clock: 'quarter', moneyTier: 'std_g2', ooo: false, pct: false },
-      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 9, div: true, divMax: 9, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
-      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10,12], mulMaxB: 10, div: true, divMax: 10, frac: 'mid', pv: 'hundreds', clock: 'five', moneyTier: 'std_g4', ooo: false, pct: false },
-      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: false },
-      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
+      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 9, div: true, divTables: [2,3,4,5,6,7,8,9], divMax: 9, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
+      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10,12], mulMaxB: 10, div: true, divTables: [2,3,4,5,6,7,8,9,10], divMax: 10, frac: 'mid', pv: 'hundreds', clock: 'five', moneyTier: 'std_g4', ooo: false, pct: false },
+      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: false },
+      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
     }
   },
 
@@ -76,7 +86,12 @@ window.SCHOOL_SYSTEMS = {
     id: 'sa', flag: '🇸🇦', defaultCurr: 'SAR',
     name: { en: 'Saudi', ar: 'السعودي', fr: 'Saoudien' },
     fullName: { en: 'Saudi Official Curriculum', ar: 'المنهج السعودي الرسمي', fr: 'Programme Officiel Saoudien' },
-    pedagogyNote: 'Saudi Ministry of Education syllabus (الأول إلى السادس الابتدائي, Saudi Riyal SAR). Grade 1: add/sub ≤20, no ×/÷. Grade 2: add/sub ≤50, simple halves/quarters, no ×/÷. Grade 3: × & ÷ introduced. Grade 4-6: fractions, order of operations, percentages.',
+    ministry: {
+      en: 'Ministry of Education — Kingdom of Saudi Arabia',
+      ar: 'وزارة التعليم — المملكة العربية السعودية',
+      fr: 'Ministère de l’Éducation — Arabie Saoudite'
+    },
+    pedagogyNote: 'Saudi Ministry of Education syllabus (الأول إلى السادس الابتدائي, SAR). Grade 1: add/sub ≤20, no ×/÷. Grade 2: add/sub ≤50, simple halves/quarters, no ×/÷. Grade 3: × & ÷ introduced + fractions. Grade 4–6: decimals, order of ops, percentages.',
     grades: {
       kg: { en: 'KG',       ar: 'الروضة',       fr: 'KG (Mat.)' },
       g1: { en: 'Grade 1',  ar: 'الأول ابتدائي',  fr: '1ère Prim.' },
@@ -90,10 +105,10 @@ window.SCHOOL_SYSTEMS = {
       kg: { pmMax: 10, mul: null, div: false, frac: false, pv: 'none', clock: 'hour', moneyTier: 'std_kg', ooo: false, pct: false },
       g1: { pmMax: 20, mul: null, div: false, frac: false, pv: 'tens', clock: 'half', moneyTier: 'std_g1', ooo: false, pct: false },
       g2: { pmMax: 50, mul: null, div: false, frac: 'halves', pv: 'tens', clock: 'quarter', moneyTier: 'std_g2', ooo: false, pct: false },
-      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 9, div: true, divMax: 9, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
-      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10,12], mulMaxB: 10, div: true, divMax: 10, frac: 'mid', pv: 'hundreds', clock: 'five', moneyTier: 'std_g4', ooo: false, pct: false },
-      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: false },
-      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
+      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 9, div: true, divTables: [2,3,4,5,6,7,8,9], divMax: 9, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
+      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10,12], mulMaxB: 10, div: true, divTables: [2,3,4,5,6,7,8,9,10], divMax: 10, frac: 'mid', pv: 'hundreds', clock: 'five', moneyTier: 'std_g4', ooo: false, pct: false },
+      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: false },
+      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
     }
   },
 
@@ -101,7 +116,12 @@ window.SCHOOL_SYSTEMS = {
     id: 'eg', flag: '🇪🇬', defaultCurr: 'EGP',
     name: { en: 'Egyptian', ar: 'المصري', fr: 'Égyptien' },
     fullName: { en: 'Egyptian Education 2.0', ar: 'المنهج المصري الرسمي', fr: 'Programme Officiel Égyptien' },
-    pedagogyNote: 'Egyptian Ministry of Education (Education 2.0) syllabus (KG to Primary 6, EGP). Grade 1: add/sub ≤20, no ×/÷. Grade 2: add/sub ≤50, tens/ones & 1/2, no ×/÷. Grade 3: × & ÷ start, fractions. Grade 4-6: multi-digit ops, order of ops, percentages.',
+    ministry: {
+      en: 'Ministry of Education & Technical Education — Egypt (Education 2.0)',
+      ar: 'وزارة التربية والتعليم المصرية (منظومة التعليم 2.0)',
+      fr: 'Ministère de l’Éducation — Égypte (Éducation 2.0)'
+    },
+    pedagogyNote: 'Egyptian Education 2.0 syllabus (KG to Primary 6, EGP). Primary 1: add/sub ≤20, no ×/÷. Primary 2: add/sub ≤50, tens/ones & simple 1/2 & 1/4, no ×/÷. Primary 3: × & ÷ + fractions. Primary 4: Order of Operations (ترتيب العمليات) officially starts! Primary 5–6: decimals, 24h time, percentages.',
     grades: {
       kg: { en: 'KG1–KG2',    ar: 'رياض أطفال KG', fr: 'KG1–KG2' },
       g1: { en: 'Primary 1',  ar: 'أولى ابتدائي',   fr: 'Primaire 1' },
@@ -115,10 +135,10 @@ window.SCHOOL_SYSTEMS = {
       kg: { pmMax: 10, mul: null, div: false, frac: false, pv: 'none', clock: 'hour', moneyTier: 'std_kg', ooo: false, pct: false },
       g1: { pmMax: 20, mul: null, div: false, frac: false, pv: 'tens', clock: 'half', moneyTier: 'std_g1', ooo: false, pct: false },
       g2: { pmMax: 50, mul: null, div: false, frac: 'halves', pv: 'tens', clock: 'quarter', moneyTier: 'std_g2', ooo: false, pct: false },
-      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 9, div: true, divMax: 9, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
-      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10,12], mulMaxB: 10, div: true, divMax: 10, frac: 'mid', pv: 'hundreds', clock: 'five', moneyTier: 'std_g4', ooo: true, pct: false },
-      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: false },
-      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
+      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 9, div: true, divTables: [2,3,4,5,6,7,8,9], divMax: 9, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
+      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10,12], mulMaxB: 10, div: true, divTables: [2,3,4,5,6,7,8,9,10], divMax: 10, frac: 'mid', pv: 'hundreds', clock: 'five', moneyTier: 'std_g4', ooo: true, pct: false },
+      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: false },
+      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
     }
   },
 
@@ -126,7 +146,12 @@ window.SCHOOL_SYSTEMS = {
     id: 'ma', flag: '🇲🇦', defaultCurr: 'MAD',
     name: { en: 'Moroccan', ar: 'المغربي', fr: 'Marocain' },
     fullName: { en: 'Moroccan Official Curriculum', ar: 'المنهج المغربي الرسمي', fr: 'Programme Officiel Marocain' },
-    pedagogyNote: 'Moroccan Ministry of National Education syllabus (التعليم الأولي to المستوى السادس ابتدائي, Moroccan Dirham MAD). Grade 1: add/sub ≤20, no ×/÷. Grade 2: add/sub ≤50, gentle ×2/×3/×5. Grade 3: ×2-9 & intro ÷. Grade 4-6: fractions, order of ops, percentages.',
+    ministry: {
+      en: 'Ministry of National Education, Preschool & Sports — Morocco',
+      ar: 'وزارة التربية الوطنية والتعليم الأولي والرياضة — المغرب (المنهاج المنقّح)',
+      fr: 'Ministère de l’Éducation Nationale — Maroc (Curriculum Révisé)'
+    },
+    pedagogyNote: 'Moroccan revised primary syllabus (التعليم الأولي to 6ème AEP, MAD). Level 1: add/sub ≤20, no ×/÷. Level 2: add/sub ≤50, tables ×2/×3/×4/×5 (فضاء الرياضيات). Level 3: ×2–9, intro ÷ & intro fractions (الأعداد الكسرية). Level 4–6: decimals, order of ops, proportionality & percentages.',
     grades: {
       kg: { en: 'Preschool', ar: 'التعليم الأولي', fr: 'Préscolaire' },
       g1: { en: 'Level 1',   ar: 'المستوى 1',      fr: '1ère AEP' },
@@ -139,11 +164,11 @@ window.SCHOOL_SYSTEMS = {
     rules: {
       kg: { pmMax: 10, mul: null, div: false, frac: false, pv: 'none', clock: 'hour', moneyTier: 'std_kg', ooo: false, pct: false },
       g1: { pmMax: 20, mul: null, div: false, frac: false, pv: 'tens', clock: 'half', moneyTier: 'std_g1', ooo: false, pct: false },
-      g2: { pmMax: 50, mul: [2,3,5], mulMaxB: 5, div: false, frac: false, pv: 'tens', clock: 'quarter', moneyTier: 'std_g2', ooo: false, pct: false },
-      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9], mulMaxB: 9, div: true, divMax: 6, frac: 'halves', pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
-      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 10, div: true, divMax: 9, frac: 'mid', pv: 'hundreds', clock: 'five', moneyTier: 'std_g4', ooo: false, pct: false },
-      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 10, div: true, divMax: 10, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: false },
-      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
+      g2: { pmMax: 50, mul: [2,3,4,5], mulMaxB: 5, div: false, frac: false, pv: 'tens', clock: 'quarter', moneyTier: 'std_g2', ooo: false, pct: false },
+      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9], mulMaxB: 9, div: true, divTables: [2,3,4,5,6], divMax: 6, frac: 'halves', pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
+      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 10, div: true, divTables: [2,3,4,5,6,7,8,9], divMax: 9, frac: 'mid', pv: 'hundreds', clock: 'five', moneyTier: 'std_g4', ooo: false, pct: false },
+      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 10, div: true, divTables: [2,3,4,5,6,7,8,9,10], divMax: 10, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: false },
+      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
     }
   },
 
@@ -151,7 +176,12 @@ window.SCHOOL_SYSTEMS = {
     id: 'dz', flag: '🇩🇿', defaultCurr: 'DZD',
     name: { en: 'Algerian', ar: 'الجزائري', fr: 'Algérien' },
     fullName: { en: 'Algerian Official Curriculum', ar: 'المنهج الجزائري الرسمي', fr: 'Programme Officiel Algérien' },
-    pedagogyNote: 'Algerian Ministry of National Education syllabus (التحضيري, 1AP–5AP, 1AM, Algerian Dinar DZD). Grade 1: add/sub ≤20, no ×/÷. Grade 2: add/sub ≤50, gentle ×2/×3/×5. Grade 3: × & intro ÷. Grade 4-5 & 1AM: fractions, order of ops, percentages.',
+    ministry: {
+      en: 'Ministry of National Education — Algeria (1AP–5AP & 1AM)',
+      ar: 'وزارة التربية الوطنية الجزائرية (الابتدائي 1–5 + الأولى متوسط)',
+      fr: 'Ministère de l’Éducation Nationale — Algérie (1AP–5AP & 1AM)'
+    },
+    pedagogyNote: 'Algerian Ministry of National Education syllabus (التحضيري, 1AP–5AP, 1AM, DZD). 1AP: add/sub ≤20, no ×/÷. 2AP: add/sub ≤50, gentle ×2/×3/×5. 3AP: ×2–9 (formal division & fractions officially begin in 4AP!). 4AP: division (القسمة) & fractions (الكسور). 5AP: percentages (النسبة المئوية) & decimals. 1AM: middle school arithmetic.',
     grades: {
       kg: { en: 'Prep',      ar: 'التحضيري',      fr: 'Préparatoire' },
       g1: { en: '1st Prim.', ar: 'سنة 1 ابتدائي',  fr: '1ère AP' },
@@ -165,10 +195,10 @@ window.SCHOOL_SYSTEMS = {
       kg: { pmMax: 10, mul: null, div: false, frac: false, pv: 'none', clock: 'hour', moneyTier: 'std_kg', ooo: false, pct: false },
       g1: { pmMax: 20, mul: null, div: false, frac: false, pv: 'tens', clock: 'half', moneyTier: 'std_g1', ooo: false, pct: false },
       g2: { pmMax: 50, mul: [2,3,5], mulMaxB: 5, div: false, frac: false, pv: 'tens', clock: 'quarter', moneyTier: 'std_g2', ooo: false, pct: false },
-      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9], mulMaxB: 9, div: true, divMax: 6, frac: false, pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
-      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 10, div: true, divMax: 9, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'std_g4', ooo: false, pct: false },
-      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 10, div: true, divMax: 10, frac: 'mid', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: false },
-      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
+      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9], mulMaxB: 9, div: false, frac: false, pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
+      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 10, div: true, divTables: [2,3,4,5,6,7,8,9], divMax: 9, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'std_g4', ooo: false, pct: false },
+      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 10, div: true, divTables: [2,3,4,5,6,7,8,9,10], divMax: 10, frac: 'mid', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: true },
+      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
     }
   },
 
@@ -176,7 +206,12 @@ window.SCHOOL_SYSTEMS = {
     id: 'fr', flag: '🇫🇷', defaultCurr: 'EUR',
     name: { en: 'French', ar: 'الفرنسي', fr: 'Français' },
     fullName: { en: 'French Éducation Nationale', ar: 'المنهج الفرنسي الرسمي', fr: 'Éducation Nationale (France)' },
-    pedagogyNote: 'French Éducation Nationale syllabus (Maternelle GS, Cycle 2 CP/CE1/CE2, Cycle 3 CM1/CM2/6ème, Euros €). CP: add/sub ≤20, no ×/÷/fractions. CE1: add/sub ≤50, tables 2-5. CE2: tables 2-9 & intro ÷. CM1: fractions introduced. CM2 & 6ème: order of ops, 24h clock, percentages.',
+    ministry: {
+      en: 'Ministère de l’Éducation Nationale — France (Éduscol 2025/2026)',
+      ar: 'وزارة التربية الوطنية الفرنسية (برامج 2025/2026 الرسمية)',
+      fr: 'Ministère de l’Éducation Nationale — France (Programmes 2025/2026)'
+    },
+    pedagogyNote: 'French Éducation Nationale 2025/2026 revised syllabus (Maternelle GS, Cycle 2 CP/CE1/CE2, Cycle 3 CM1/CM2/6ème, EUR). CP: add/sub ≤20, no ×/÷. CE1: add/sub ≤50, tables 2–5 & intro unit fractions (1/2, 1/4, 1/3). CE2: tables 2–9, intro ÷ & fractions ≤1. CM1: decimals & fractions. CM2 & 6ème: order of ops, 24h clock & percentages.',
     grades: {
       kg: { en: 'Maternelle', ar: 'Maternelle', fr: 'Maternelle GS' },
       g1: { en: 'CP',         ar: 'CP (صف 1)',  fr: 'CP' },
@@ -189,11 +224,11 @@ window.SCHOOL_SYSTEMS = {
     rules: {
       kg: { pmMax: 10, mul: null, div: false, frac: false, pv: 'none', clock: 'hour', moneyTier: 'std_kg', ooo: false, pct: false },
       g1: { pmMax: 20, mul: null, div: false, frac: false, pv: 'tens', clock: 'half', moneyTier: 'std_g1', ooo: false, pct: false },
-      g2: { pmMax: 50, mul: [2,3,4,5], mulMaxB: 6, div: false, frac: false, pv: 'tens', clock: 'quarter', moneyTier: 'std_g2', ooo: false, pct: false },
-      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9], mulMaxB: 9, div: true, divMax: 6, frac: false, pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
-      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 10, div: true, divMax: 9, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'std_g4', ooo: false, pct: false },
-      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 10, div: true, divMax: 10, frac: 'mid', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: false },
-      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
+      g2: { pmMax: 50, mul: [2,3,4,5], mulMaxB: 6, div: false, frac: 'halves', pv: 'tens', clock: 'quarter', moneyTier: 'std_g2', ooo: false, pct: false },
+      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9], mulMaxB: 9, div: true, divTables: [2,3,4,5,6], divMax: 6, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
+      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 10, div: true, divTables: [2,3,4,5,6,7,8,9], divMax: 9, frac: 'mid', pv: 'hundreds', clock: 'five', moneyTier: 'std_g4', ooo: false, pct: false },
+      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 10, div: true, divTables: [2,3,4,5,6,7,8,9,10], divMax: 10, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: false },
+      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
     }
   },
 
@@ -201,7 +236,12 @@ window.SCHOOL_SYSTEMS = {
     id: 'uk', flag: '🇬🇧', defaultCurr: 'GBP',
     name: { en: 'British (UK)', ar: 'البريطاني', fr: 'Britannique' },
     fullName: { en: 'UK National Curriculum', ar: 'المنهج البريطاني (UK)', fr: 'UK National Curriculum' },
-    pedagogyNote: 'UK National Curriculum (Reception EYFS, KS1 Year 1-2, KS2 Year 3-6, Pounds £). Year 1: add/sub ≤20, simple halves, no ×/÷. Year 2: ×2/×5/×10, halves/quarters. Year 3: ×3/×4/×8 & ÷. Year 4: full 12×12 MTC standard! Year 5-6: fractions, order of ops, percentages.',
+    ministry: {
+      en: 'Department for Education (DfE) — England National Curriculum (KS1–KS2)',
+      ar: 'وزارة التعليم البريطانية — المنهج الوطني لإنجلترا (KS1–KS2)',
+      fr: 'Department for Education (DfE) — Programme National Anglais (KS1–KS2)'
+    },
+    pedagogyNote: 'UK National Curriculum (Reception EYFS, KS1 Year 1–2, KS2 Year 3–6, GBP £). Year 1: add/sub ≤20, no ×/÷. Year 2: × & ÷ for 2, 5, 10 tables + halves/quarters. Year 3: × & ÷ for 2, 3, 4, 5, 8, 10 + fractions. Year 4: full 12×12 MTC + 24h clock. Year 5: percentages & advanced fractions. Year 6: BODMAS order of operations & percentages.',
     grades: {
       kg: { en: 'Reception', ar: 'Reception', fr: 'Reception' },
       g1: { en: 'Year 1',    ar: 'Year 1',    fr: 'Year 1' },
@@ -214,11 +254,11 @@ window.SCHOOL_SYSTEMS = {
     rules: {
       kg: { pmMax: 10, mul: null, div: false, frac: false, pv: 'none', clock: 'hour', moneyTier: 'std_kg', ooo: false, pct: false },
       g1: { pmMax: 20, mul: null, div: false, frac: false, pv: 'tens', clock: 'half', moneyTier: 'std_g1', ooo: false, pct: false },
-      g2: { pmMax: 50, mul: [2,5,10], mulMaxB: 6, div: false, frac: 'halves', pv: 'tens', clock: 'quarter', moneyTier: 'std_g2', ooo: false, pct: false },
-      g3: { pmMax: 100, mul: [2,3,4,5,8,10], mulMaxB: 10, div: true, divMax: 8, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
-      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'mid', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g4', ooo: false, pct: false },
-      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: true },
-      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
+      g2: { pmMax: 50, mul: [2,5,10], mulMaxB: 6, div: true, divTables: [2,5,10], divMax: 6, frac: 'halves', pv: 'tens', clock: 'quarter', moneyTier: 'std_g2', ooo: false, pct: false },
+      g3: { pmMax: 100, mul: [2,3,4,5,8,10], mulMaxB: 10, div: true, divTables: [2,3,4,5,8,10], divMax: 10, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
+      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'mid', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g4', ooo: false, pct: false },
+      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: false, pct: true },
+      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
     }
   },
 
@@ -226,7 +266,12 @@ window.SCHOOL_SYSTEMS = {
     id: 'us', flag: '🇺🇸', defaultCurr: 'USD',
     name: { en: 'American (US)', ar: 'الأمريكي', fr: 'Américain' },
     fullName: { en: 'US Common Core K–6', ar: 'المنهج الأمريكي (US)', fr: 'US Common Core K–6' },
-    pedagogyNote: 'US Common Core K-6 syllabus (Kindergarten through Grade 6, Dollars $). Grade 1: add/sub ≤20, no ×/÷. Grade 2: add/sub ≤50, tens/ones, simple halves/quarters, no ×/÷. Grade 3: × & ÷ up to 10×10, fractions. Grade 4-6: multi-digit, order of ops, percentages.',
+    ministry: {
+      en: 'Common Core State Standards (CCSS) & NGSS — United States (K–6)',
+      ar: 'المعايير الأمريكية المشتركة (Common Core K–6 و NGSS)',
+      fr: 'Common Core State Standards (CCSS) — États-Unis (K–6)'
+    },
+    pedagogyNote: 'US Common Core K–6 syllabus (Kindergarten through Grade 6, USD $). Grade 1: add/sub ≤20, tens/ones, no ×/÷. Grade 2: add/sub ≤50, halves/quarters, no ×/÷. Grade 3: × & ÷ up to 10×10, fractions (3.OA & 3.NF). Grade 4: multi-digit & equivalent fractions. Grade 5: order of operations (5.OA). Grade 6: ratios & percentages (6.RP).',
     grades: {
       kg: { en: 'Kinder (K)', ar: 'Kindergarten', fr: 'Kindergarten' },
       g1: { en: 'Grade 1',    ar: 'Grade 1',      fr: 'Grade 1' },
@@ -240,12 +285,158 @@ window.SCHOOL_SYSTEMS = {
       kg: { pmMax: 10, mul: null, div: false, frac: false, pv: 'none', clock: 'hour', moneyTier: 'std_kg', ooo: false, pct: false },
       g1: { pmMax: 20, mul: null, div: false, frac: false, pv: 'tens', clock: 'half', moneyTier: 'std_g1', ooo: false, pct: false },
       g2: { pmMax: 50, mul: null, div: false, frac: 'halves', pv: 'tens', clock: 'quarter', moneyTier: 'std_g2', ooo: false, pct: false },
-      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 10, div: true, divMax: 10, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
-      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10,12], mulMaxB: 12, div: true, divMax: 12, frac: 'mid', pv: 'hundreds', clock: 'five', moneyTier: 'std_g4', ooo: false, pct: false },
-      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: false },
-      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
+      g3: { pmMax: 100, mul: [2,3,4,5,6,7,8,9,10], mulMaxB: 10, div: true, divTables: [2,3,4,5,6,7,8,9,10], divMax: 10, frac: 'basic', pv: 'hundreds', clock: 'five', moneyTier: 'std_g3', ooo: false, pct: false },
+      g4: { pmMax: 200, mul: [2,3,4,5,6,7,8,9,10,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,12], divMax: 12, frac: 'mid', pv: 'hundreds', clock: 'five', moneyTier: 'std_g4', ooo: false, pct: false },
+      g5: { pmMax: 300, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g5', ooo: true, pct: false },
+      g6: { pmMax: 500, mul: [3,4,5,6,7,8,9,10,11,12], mulMaxB: 12, div: true, divTables: [2,3,4,5,6,7,8,9,10,11,12], divMax: 12, frac: 'adv', pv: 'hundreds', clock: 'h24', moneyTier: 'std_g6', ooo: true, pct: true }
     }
   }
+};
+
+/* Official Ministry Subject Tracks per Pedagogical School × Class (KG – Grade 6) for Parent Verification */
+window.SCHOOL_COURSE_TRACKS = {
+  tn: {
+    kg: { en: 'Arabic letters & stories · Scientific awakening (senses, nature) · Short Surahs & manners', ar: 'الحروف العربية والقصص · الإيقاظ العلمي (الحواس والطبيعة) · قصار السور والآداب', fr: 'Lettres arabes & contes · Éveil scientifique (sens, nature) · Courtes sourates & morale' },
+    g1: { en: 'Arabic reading & writing · Scientific awakening (living things) · Islamic education · NO French yet', ar: 'القراءة والكتابة العربية · الإيقاظ العلمي (الكائنات الحية) · التربية الإسلامية (الفرنسية تبدأ في السنة 2/3)', fr: 'Lecture & écriture arabe · Éveil scientifique · Éducation islamique' },
+    g2: { en: 'Arabic comprehension & dictation · French oral intro · Scientific awakening (water, seasons) · Islamic (Wudu & Duas)', ar: 'القراءة والإنتاج الكتابي · مبادئ الفرنسية الشفوية · الإيقاظ العلمي · التربية الإسلامية (الوضوء والأدعية)', fr: 'Arabe & production écrite · Initiation orale au français · Éveil scientifique · Éducation islamique' },
+    g3: { en: 'Arabic grammar · Official French reading/writing starts · Scientific awakening · Islamic (Prayer & pillars) · Tunisia heritage', ar: 'قواعد اللغة العربية · بداية تدريس الفرنسية رسمياً · الإيقاظ العلمي · الصلاة وأركان الإسلام · التراث التونسي', fr: 'Grammaire arabe · Début officiel du français écrit · Éveil scientifique · Prière · Patrimoine tunisien' },
+    g4: { en: 'Arabic syntax · French grammar & stories · English starts (4th Primary) · Science & Tunisia geography · Islamic', ar: 'النحو والصرف · الفرنسية (قواعد وقصص) · بداية اللغة الإنجليزية · الإيقاظ العلمي وجغرافيا تونس · التربية الإسلامية', fr: 'Grammaire arabe & française · Début officiel de l’anglais · Sciences & géographie de Tunisie · Islam' },
+    g5: { en: 'Arabic, French & English · Science (human body, energy) · History & Geography · Islamic (Seerah, fasting, manners)', ar: 'العربية والفرنسية والإنجليزية · الإيقاظ العلمي (جسم الإنسان والطاقة) · التاريخ والجغرافيا · السيرة والصيام', fr: 'Arabe, Français & Anglais · Sciences (corps humain, énergie) · Histoire-Géo · Éducation islamique' },
+    g6: { en: '6ème Concours prep: Arabic, French, English, Science (matter, electricity), World Geography & Islamic Studies', ar: 'التحضير لمناظرة السيزيام: العربية، الفرنسية، الإنجليزية، الإيقاظ العلمي، التاريخ والجغرافيا والتربية الإسلامية', fr: 'Préparation Concours 6ème : Arabe, Français, Anglais, Sciences, Histoire-Géo & Éducation islamique' }
+  },
+  qa: {
+    kg: { en: 'Arabic & English phonics · Nature & animals · Islamic manners & short Surahs', ar: 'الحروف العربية والإنجليزية · الطبيعة والحيوانات · الآداب الإسلامية وقصار السور', fr: 'Alphabet arabe & anglais · Nature & animaux · Morale islamique' },
+    g1: { en: 'Arabic literacy · English phonics & sight words · General Science (senses, plants) · Islamic (Aqidah, Wudu) · Qatar identity', ar: 'اللغة العربية · الإنجليزية (أصوات وكلمات) · العلوم (الحواس والنبات) · التربية الإسلامية · قطر وهويتنا', fr: 'Arabe · Anglais (phonétique) · Sciences · Éducation islamique · Qatar' },
+    g2: { en: 'Arabic reading & dictation · English sentences · Science (habitats, matter) · Islamic (Prayer, Hadith) · Social Studies', ar: 'اللغة العربية والإملاء · اللغة الإنجليزية · العلوم (المواطن والمادة) · الصلاة والحديث · الدراسات الاجتماعية', fr: 'Arabe & dictée · Anglais · Sciences · Prière & Hadith · Études sociales' },
+    g3: { en: 'Arabic grammar · English reading & spelling · Science (forces, life cycles) · Islamic (Pillars, Seerah) · Qatar geography', ar: 'القواعد العربية · الإنجليزية · العلوم (القوى ودورات الحياة) · أركان الإسلام والسيرة · جغرافيا قطر', fr: 'Grammaire arabe · Anglais · Sciences · Islam & Sira · Géographie du Qatar' },
+    g4: { en: 'Arabic syntax · English comprehension · Science (human body, electricity, solar system) · Computing & Logic · Islamic', ar: 'النحو والإملاء · الإنجليزية · العلوم (الجسم والكهرباء والفضاء) · الحوسبة والبرمجة · التربية الإسلامية', fr: 'Arabe · Anglais · Sciences (corps, espace) · Informatique & logique · Islam' },
+    g5: { en: 'Arabic & English grammar · Science (ecosystems, energy) · World & Gulf Geography · Computing · Islamic (Fasting, Umrah)', ar: 'العربية والإنجليزية · العلوم (الأنظمة البيئية والطاقة) · الجغرافيا والتاريخ · الحوسبة · الصيام والعمرة', fr: 'Arabe & Anglais · Sciences · Géographie · Informatique · Jeûne & Omra' },
+    g6: { en: 'Full Primary Mastery: Arabic, English, Science (cells, Earth & space), World Geography, Coding Logic & Islamic (Hajj, Fiqh)', ar: 'إتقان المرحلة الابتدائية: العربية، الإنجليزية، العلوم، الدراسات الاجتماعية، البرمجة والتربية الإسلامية (الحج والفقه)', fr: 'Maîtrise primaire : Arabe, Anglais, Sciences, Monde, Logique & Hajj/Fiqh' }
+  },
+  sa: {
+    kg: { en: 'Arabic letters · Early English · Nature discovery · Short Surahs, Duas & manners', ar: 'الحروف العربية · مبادئ الإنجليزية · اكتشاف الطبيعة · قصار السور والأدعية', fr: 'Lettres arabes · Éveil anglais · Nature · Sourates & Douas' },
+    g1: { en: 'Loghati (Arabic) · Early English · Science (living things, weather) · Islamic Studies (Tawhid, Fiqh of Wudu)', ar: 'لغتي (العربية) · الإنجليزية · العلوم (المخلوقات والطقس) · الدراسات الإسلامية (التوحيد وفقه الوضوء)', fr: 'Arabe (Loghati) · Anglais · Sciences · Études islamiques (Tawhid, Wudu)' },
+    g2: { en: 'Loghati (Arabic reading/dictation) · English · Science (habitats, matter) · Islamic (Prayer steps, Adab)', ar: 'لغتي (قراءة وإملاء) · الإنجليزية · العلوم (المواطن والمادة) · الدراسات الإسلامية (صفة الصلاة والآداب)', fr: 'Arabe · Anglais · Sciences · Prière & comportement' },
+    g3: { en: 'Loghati grammar · English · Science (ecosystems, forces) · Islamic (Quran, Hadith, Pillars)', ar: 'لغتي (قواعد وإملاء) · الإنجليزية · العلوم (الأنظمة البيئية والقوى) · القرآن والحديث والفقه', fr: 'Arabe · Anglais · Sciences · Coran, Hadith & Fiqh' },
+    g4: { en: 'Loghati · English · Science (cells, electricity, space) · Social Studies (Saudi geography) · Digital Skills · Islamic', ar: 'لغتي · الإنجليزية · العلوم (الخلايا والفضاء) · الدراسات الاجتماعية · المهارات الرقمية · الدراسات الإسلامية', fr: 'Arabe · Anglais · Sciences · Géographie saoudienne · Numérique · Islam' },
+    g5: { en: 'Loghati · English · Science (Earth systems, matter) · Social Studies & History · Digital Logic · Islamic (Fasting, Seerah)', ar: 'لغتي · الإنجليزية · العلوم (أنظمة الأرض والمادة) · الاجتماعيات والتاريخ · المهارات الرقمية · الصيام والسيرة', fr: 'Arabe · Anglais · Sciences · Histoire-Géo · Logique numérique · Islam' },
+    g6: { en: 'Loghati · English · Science (body systems, chemistry basics) · World & Islamic Geography · Coding · Islamic (Hajj & Umrah)', ar: 'لغتي · الإنجليزية · العلوم (أجهزة الجسم والمادة) · الاجتماعيات · البرمجة · الحج والعمرة والحديث', fr: 'Arabe · Anglais · Sciences · Géographie · Code · Hajj & Omra' }
+  },
+  eg: {
+    kg: { en: 'Arabic & English (Connect KG) · Discover (اكتشف) · Values & manners', ar: 'العربية والإنجليزية (Connect) · منهج اكتشف · القيم والآداب', fr: 'Arabe & Anglais (Connect) · Découverte · Valeurs' },
+    g1: { en: 'Arabic · Connect English · Discover (body, family, Egypt) · Religious Education', ar: 'اللغة العربية · الإنجليزية (Connect 1) · اكتشف · التربية الدينية', fr: 'Arabe · Anglais Connect 1 · Découverte · Éducation religieuse' },
+    g2: { en: 'Arabic reading & writing · Connect 2 English · Discover (Nile, weather, animals) · Islamic Studies', ar: 'العربية · الإنجليزية (Connect 2) · اكتشف (النيل والطقس والحيوانات) · التربية الدينية', fr: 'Arabe · Anglais Connect 2 · Découverte (Nil, météo) · Éducation religieuse' },
+    g3: { en: 'Arabic grammar · Connect 3 English · Discover (science & health) · Religious Education', ar: 'العربية والأساليب · الإنجليزية (Connect 3) · اكتشف (العلوم والصحة) · التربية الدينية', fr: 'Arabe · Anglais Connect 3 · Découverte (sciences) · Éducation religieuse' },
+    g4: { en: 'Education 2.0: Arabic · Connect 4 · Science · Social Studies (Egypt) · ICT & Logic · Religious Education', ar: 'التعليم 2.0: العربية · Connect 4 · العلوم · الدراسات الاجتماعية · تكنولوجيا المعلومات ICT · التربية الدينية', fr: 'Éducation 2.0 : Arabe · Anglais · Sciences · Histoire-Géo · ICT · Religion' },
+    g5: { en: 'Arabic · Connect 5 · Science (plants, ecosystems, gravity) · Social Studies · ICT · Islamic Studies', ar: 'العربية · Connect 5 · العلوم (النبات والجاذبية) · الدراسات الاجتماعية · تكنولوجيا المعلومات · التربية الدينية', fr: 'Arabe · Anglais · Sciences · Études sociales · ICT · Religion' },
+    g6: { en: 'Arabic · Connect 6 · Science (cells, thermal energy, circuits) · Arab World Geography · ICT · Religious Education', ar: 'العربية · Connect 6 · العلوم (الخلية والكهرباء) · جغرافيا الوطن العربي · ICT · التربية الدينية', fr: 'Arabe · Anglais · Sciences · Géographie arabe · ICT · Religion' }
+  },
+  ma: {
+    kg: { en: 'Arabic & French oral awakening · Nature & hygiene · Short Surahs & manners', ar: 'التعليم الأولي: تفتح لغوي (عربية وفرنسية) · استكشاف الطبيعة · قصار السور والآداب', fr: 'Préscolaire : éveil arabe & français · Nature · Courtes sourates' },
+    g1: { en: 'Arabic reading · French oral discovery (1AEP) · Scientific Activity (النشاط العلمي) · Islamic Education', ar: 'القراءة العربية · التواصل الشفهي بالفرنسية · النشاط العلمي · التربية الإسلامية', fr: 'Lecture arabe · Oral français (1AEP) · Éveil scientifique · Éducation islamique' },
+    g2: { en: 'Arabic reading/writing · French reading intro (2AEP) · Scientific Activity · Islamic Education (Wudu, Prayer)', ar: 'العربية · مبادئ القراءة بالفرنسية · النشاط العلمي · التربية الإسلامية (الوضوء والصلاة)', fr: 'Arabe · Début lecture français (2AEP) · Activité scientifique · Islam' },
+    g3: { en: 'Arabic · French reading & grammar (3AEP) · Scientific Activity (matter, animals) · Islamic Education', ar: 'العربية · الفرنسية (قراءة وتراكيب) · النشاط العلمي (المادة والحيوانات) · التربية الإسلامية', fr: 'Arabe · Français (lecture & grammaire) · Sciences · Éducation islamique' },
+    g4: { en: 'Arabic grammar · French conjugation & stories (4AEP) · Science · Morocco History & Geography · Islamic Education', ar: 'التراكيب والصرف · الفرنسية (صرف وحكايات) · النشاط العلمي · الاجتماعيات (تاريخ وجغرافيا المغرب) · التربية الإسلامية', fr: 'Arabe · Français (conjugaison) · Sciences · Histoire-Géo du Maroc · Islam' },
+    g5: { en: 'Arabic · French (5AEP) · Science (human body, energy, space) · Social Studies · Islamic Education', ar: 'العربية · الفرنسية (5AEP) · النشاط العلمي (جسم الإنسان والطاقة والفضاء) · الاجتماعيات · التربية الإسلامية', fr: 'Arabe · Français (5AEP) · Sciences (corps, espace) · Histoire-Géo · Islam' },
+    g6: { en: 'Certificat 6AEP: Arabic, French, Science (electricity, Earth), World Geography & Islamic Studies', ar: 'التحضير للامتحان الموحّد (6AEP): العربية، الفرنسية، النشاط العلمي، الاجتماعيات والتربية الإسلامية', fr: 'Examen 6ème AEP : Arabe, Français, Sciences, Géographie & Éducation islamique' }
+  },
+  dz: {
+    kg: { en: 'Arabic letters & stories · Scientific awakening · Short Surahs & manners', ar: 'التحضيري: الحروف العربية والقصص · التربية العلمية · قصار السور والآداب', fr: 'Préparatoire : lettres arabes · Éveil scientifique · Sourates & morale' },
+    g1: { en: 'Arabic literacy · Scientific & Technological Ed. · Islamic Education (1AP)', ar: 'اللغة العربية · التربية العلمية والتكنولوجية · التربية الإسلامية (سنة 1 ابتدائي)', fr: 'Arabe · Éducation scientifique · Éducation islamique (1AP)' },
+    g2: { en: 'Arabic reading & expression · Scientific Education (plants, animals, time) · Islamic Education (2AP)', ar: 'اللغة العربية والتعبير · التربية العلمية (النبات والحيوان والزمن) · التربية الإسلامية (سنة 2 ابتدائي)', fr: 'Arabe · Éducation scientifique · Éducation islamique (2AP)' },
+    g3: { en: 'Arabic grammar · French & English officially start in 3AP! · Science · History/Geo · Islamic Education', ar: 'قواعد العربية · بداية الفرنسية والإنجليزية رسمياً في 3AP · التربية العلمية · التاريخ والجغرافيا · الإسلامية', fr: 'Arabe · Début officiel du français & de l’anglais (3AP) · Sciences · Histoire-Géo · Islam' },
+    g4: { en: 'Arabic · French & English · Science (water, electricity, body) · Algeria History & Geography · Islamic (4AP)', ar: 'العربية · الفرنسية والإنجليزية · التربية العلمية (الماء والكهرباء والجسم) · تاريخ وجغرافيا الجزائر · الإسلامية (4AP)', fr: 'Arabe · Français & Anglais · Sciences · Histoire-Géo d’Algérie · Islam (4AP)' },
+    g5: { en: 'Primary Cycle Completion (5AP): Arabic, French, English, Science, History/Geo & Islamic Studies', ar: 'نهاية التعليم الابتدائي (5AP): العربية، الفرنسية، الإنجليزية، التربية العلمية، التاريخ والجغرافيا والإسلامية', fr: 'Fin du primaire (5AP) : Arabe, Français, Anglais, Sciences, Histoire-Géo & Islam' },
+    g6: { en: '1st Year Middle School (1AM): Arabic, French, English, Natural Sciences & Physics, World Geo & Islamic', ar: 'السنة 1 متوسط (1AM): العربية، الفرنسية، الإنجليزية، علوم الطبيعة والفيزياء، الجغرافيا والتربية الإسلامية', fr: '1ère Année Moyenne (1AM) : Arabe, Français, Anglais, Sciences & Physique, Géo & Islam' }
+  },
+  fr: {
+    kg: { en: 'Maternelle GS: French phonics & vocabulary · Exploring the world (time, living things, shapes)', ar: 'Maternelle GS: أصوات وكلمات الفرنسية · استكشاف العالم والزمن والأشكال', fr: 'Maternelle GS : Mobiliser le langage · Explorer le monde (temps, vivant, formes)' },
+    g1: { en: 'Cycle 2 CP: French reading & spelling · Questioning the World (time, space, living things) · Early English', ar: 'Cycle 2 CP: القراءة والإملاء بالفرنسية · استكشاف العالم (الزمن والفضاء والكائنات) · مبادئ الإنجليزية', fr: 'Cycle 2 CP : Lecture, écriture & dictée · Questionner le monde · Éveil anglais' },
+    g2: { en: 'Cycle 2 CE1: French grammar & conjugation · English · Questioning the World (matter, animals, seasons)', ar: 'Cycle 2 CE1: قواعد وتصريف الفرنسية · الإنجليزية · استكشاف العالم (المادة والحيوانات والفصول)', fr: 'Cycle 2 CE1 : Grammaire, conjugaison & orthographe · Anglais · Questionner le monde' },
+    g3: { en: 'Cycle 2 CE2: French reading & verbs · English · Questioning the World (maps, France, life cycles)', ar: 'Cycle 2 CE2: القراءة والأفعال بالفرنسية · الإنجليزية · استكشاف العالم (الخرائط وفرنسا ودورات الحياة)', fr: 'Cycle 2 CE2 : Lecture, verbes & dictée · Anglais · Espace, cartes & vivant' },
+    g4: { en: 'Cycle 3 CM1: French syntax · English · Science & Tech (energy, solar system) · History & Geography', ar: 'Cycle 3 CM1: النحو الفرنسي · الإنجليزية · العلوم والتكنولوجيا (الطاقة والفضاء) · التاريخ والجغرافيا', fr: 'Cycle 3 CM1 : Grammaire & récits · Anglais · Sciences & technologie · Histoire-Géographie' },
+    g5: { en: 'Cycle 3 CM2: French mastery · English · Science (matter, living organisms, coding) · Europe & World Geo', ar: 'Cycle 3 CM2: إتقان الفرنسية · الإنجليزية · العلوم والبرمجة · جغرافيا أوروبا والعالم', fr: 'Cycle 3 CM2 : Maîtrise du français · Anglais · Sciences & initiation code · Géographie' },
+    g6: { en: 'Collège 6ème: French literature & grammar · English · SVT & Physics-Chemistry · World Geography · Algorithms', ar: 'Collège 6ème: الأدب والقواعد الفرنسية · الإنجليزية · علوم الحياة والفيزياء · الجغرافيا والخوارزميات', fr: 'Collège 6ème : Français · Anglais · SVT & Physique-Chimie · Géographie · Algorithmique' }
+  },
+  uk: {
+    kg: { en: 'EYFS Reception: English phonics · Understanding the World (seasons, animals, community)', ar: 'EYFS Reception: أصوات الإنجليزية · فهم العالم (الفصول والحيوانات والمجتمع)', fr: 'EYFS Reception : Phonétique anglaise · Découverte du monde' },
+    g1: { en: 'KS1 Year 1: English phonics & spelling · Science (plants, animals, seasons, materials) · UK Geography', ar: 'KS1 Year 1: الإملاء والقراءة بالإنجليزية · العلوم (النبات والحيوان والمواد) · جغرافيا بريطانيا', fr: 'KS1 Year 1 : Lecture & orthographe anglaise · Sciences (plantes, matériaux) · Géographie UK' },
+    g2: { en: 'KS1 Year 2: English grammar & comprehension · Science (habitats, living things) · Continents & Oceans · Computing', ar: 'KS1 Year 2: قواعد الإنجليزية · العلوم (المواطن والكائنات) · القارات والمحيطات · الحوسبة', fr: 'KS1 Year 2 : Grammaire anglaise · Sciences (habitats) · Continents & océans · Code' },
+    g3: { en: 'KS2 Year 3: English SPaG · Science (rocks, light, forces, skeleton) · French/Languages · Computing', ar: 'KS2 Year 3: قواعد الإنجليزية · العلوم (الصخور والضوء والقوى) · لغة ثانية (فرنسية) · البرمجة', fr: 'KS2 Year 3 : Anglais SPaG · Sciences (roches, lumière, forces) · Français · Informatique' },
+    g4: { en: 'KS2 Year 4: English reading & grammar · Science (states of matter, sound, electricity) · French · Computing', ar: 'KS2 Year 4: الإنجليزية · العلوم (حالات المادة والصوت والكهرباء) · الفرنسية · البرمجة', fr: 'KS2 Year 4 : Anglais · Sciences (matière, son, électricité) · Français · Code' },
+    g5: { en: 'KS2 Year 5: English · Science (Earth & space, forces, life cycles) · World Geography · French · Algorithms', ar: 'KS2 Year 5: الإنجليزية · العلوم (الأرض والفضاء والقوى) · جغرافيا العالم · الفرنسية · الخوارزميات', fr: 'KS2 Year 5 : Anglais · Sciences (Terre & espace, forces) · Géographie · Français · Code' },
+    g6: { en: 'KS2 Year 6 SATs: English SPaG · Science (evolution, light, circulation, circuits) · World Geo · Computing', ar: 'KS2 Year 6 (SATs): إتقان الإنجليزية · العلوم (الدوائر الكهربائية والجسم والضوء) · الجغرافيا والبرمجة', fr: 'KS2 Year 6 (SATs) : Anglais · Sciences (lumière, circuits, corps) · Monde & Code' }
+  },
+  us: {
+    kg: { en: 'Kindergarten (CCSS): ELA phonics & sight words · NGSS Science (weather, plants, pushes/pulls)', ar: 'Kindergarten: أصوات وكلمات الإنجليزية · علوم NGSS (الطقس والنبات والقوى)', fr: 'Kindergarten : Phonétique anglaise · Sciences NGSS (météo, plantes)' },
+    g1: { en: 'Grade 1: ELA reading & spelling · NGSS Science (sound, light, sky patterns) · Community & Maps', ar: 'Grade 1: القراءة والإملاء الإنجليزي · علوم NGSS (الصوت والضوء والسماء) · الخرائط والمجتمع', fr: 'Grade 1 : Lecture anglaise · Sciences NGSS (son, lumière, ciel) · Cartes' },
+    g2: { en: 'Grade 2: ELA stories & grammar · NGSS Science (matter properties, ecosystems, landforms) · US Geography', ar: 'Grade 2: قصص وقواعد الإنجليزية · علوم NGSS (خصائص المادة والبيئة) · جغرافيا أمريكا', fr: 'Grade 2 : Récits & grammaire anglaise · Sciences NGSS (matière, écosystèmes) · Géo US' },
+    g3: { en: 'Grade 3: ELA reading comprehension · NGSS Science (forces, magnetism, weather, fossils) · World Regions', ar: 'Grade 3: فهم المقروء بالإنجليزية · علوم NGSS (القوى والمغناطيس والطقس) · مناطق العالم', fr: 'Grade 3 : Compréhension anglaise · Sciences NGSS (forces, météo) · Monde' },
+    g4: { en: 'Grade 4: ELA writing & grammar · NGSS Science (energy, waves, Earth processes) · US States & Logic', ar: 'Grade 4: الكتابة والقواعد الإنجليزية · علوم NGSS (الطاقة والموجات والأرض) · الولايات والمنطق', fr: 'Grade 4 : Grammaire anglaise · Sciences NGSS (énergie, ondes) · États US & Logique' },
+    g5: { en: 'Grade 5: ELA analysis · NGSS Science (matter structure, gravity, stars & ecosystems) · World Geo & Code', ar: 'Grade 5: تحليل النصوص الإنجليزية · علوم NGSS (المادة والجاذبية والنجوم) · الجغرافيا والبرمجة', fr: 'Grade 5 : Anglais · Sciences NGSS (gravité, étoiles, matière) · Géo & Code' },
+    g6: { en: 'Grade 6 Middle School: ELA · NGSS Science (cells, Earth systems, thermal energy) · World Geography & Coding', ar: 'Grade 6: الإنجليزية · علوم NGSS (الخلايا وأنظمة الأرض والطاقة) · جغرافيا العالم والبرمجة', fr: 'Grade 6 : Anglais · Sciences NGSS (cellules, énergie thermique) · Monde & Code' }
+  }
+};
+
+/* Helper: Structured Official Course Verification Report per School × Class (EN / AR / FR) */
+window.getSchoolCourseReport = function(schoolId, gradeKey, lang) {
+  const sch = window.SCHOOL_SYSTEMS[schoolId] || window.SCHOOL_SYSTEMS.qa;
+  const g = (sch.rules && sch.rules[gradeKey]) ? gradeKey : 'g1';
+  const r = sch.rules[g];
+  const L = (lang === 'ar' || lang === 'fr') ? lang : 'en';
+  const track = (window.SCHOOL_COURSE_TRACKS[sch.id] && window.SCHOOL_COURSE_TRACKS[sch.id][g] && window.SCHOOL_COURSE_TRACKS[sch.id][g][L]) || '';
+
+  const mulText = !r.mul
+    ? (L === 'ar' ? 'بدون ضرب (تُدرس لاحقاً)' : L === 'fr' ? 'Pas encore de multiplication' : 'No multiplication yet')
+    : (L === 'ar' ? `جداول: ${r.mul.join('، ')} (حتى ×${r.mulMaxB || 9})` : L === 'fr' ? `Tables : ${r.mul.join(', ')} (jusqu’à ×${r.mulMaxB || 9})` : `Tables: ${r.mul.join(', ')} (up to ×${r.mulMaxB || 9})`);
+
+  const divText = !r.div
+    ? (L === 'ar' ? 'بدون قسمة' : L === 'fr' ? 'Pas encore de division' : 'No division yet')
+    : (L === 'ar' ? `قسمة على ${(r.divTables || r.mul || []).join('، ')}` : L === 'fr' ? `Division par ${(r.divTables || r.mul || []).join(', ')}` : `Division by ${(r.divTables || r.mul || []).join(', ')}`);
+
+  const fracMap = {
+    false: { en: 'No fractions yet', ar: 'بدون كسور', fr: 'Pas encore de fractions' },
+    halves: { en: 'Simple fractions (1/2, 1/4, 3/4)', ar: 'كسور بسيطة (نصف، ربع، ثلاثة أرباع)', fr: 'Fractions simples (1/2, 1/4, 3/4)' },
+    basic: { en: 'Unit & basic fractions (1/2–3/4, thirds)', ar: 'الكسور الأساسية (نصف، ثلث، ربع)', fr: 'Fractions ≤ 1 (demi, tiers, quart)' },
+    mid: { en: 'Fractions & decimals (thirds, fifths, sixths)', ar: 'الكسور والأعداد العشرية', fr: 'Fractions & nombres décimaux' },
+    adv: { en: 'Advanced fractions & equivalents (fifths, eighths)', ar: 'كسور متقدمة ومكافئة', fr: 'Fractions avancées & équivalentes' }
+  };
+  const clockMap = {
+    hour: { en: 'O’clock hours', ar: 'الساعة التامة', fr: 'Heures piles' },
+    half: { en: 'Hours & half-past', ar: 'الساعة والنصف', fr: 'Heures & demi-heures' },
+    quarter: { en: 'Quarter past / to', ar: 'والربع وإلا ربع', fr: 'Quarts d’heure' },
+    five: { en: '5-minute intervals', ar: 'كل 5 دقائق', fr: 'De 5 en 5 minutes' },
+    h24: { en: '24-hour clock & elapsed time', ar: 'نظام 24 ساعة', fr: 'Format 24 heures' }
+  };
+  let moneyText = '';
+  if (r.moneyTier === 'tnd_kg') moneyText = L === 'ar' ? 'قطع نقدية ≤ 10 مليم (بدون دينار)' : L === 'fr' ? 'Pièces ≤ 10 millimes (sans DT)' : 'Coins ≤ 10 millimes (no DT)';
+  else if (r.moneyTier === 'tnd_g1') moneyText = L === 'ar' ? 'قطع نقدية ≤ 50 مليم (بدون 1 د.ت)' : L === 'fr' ? 'Millimes ≤ 50 (sans 1 DT)' : 'Millimes ≤ 50 (no 1 DT)';
+  else if (r.moneyTier === 'tnd_g2') moneyText = L === 'ar' ? 'مليمات < 500 مليم (بدون 1 د.ت)' : L === 'fr' ? 'Millimes < 500 (sans 1 DT)' : 'Millimes < 500 (no 1 DT)';
+  else if (r.moneyTier && r.moneyTier.startsWith('tnd_')) moneyText = L === 'ar' ? 'الدينار والمليم (1 د.ت = 1000 مليم) وحساب الباقي' : L === 'fr' ? 'Dinars & Millimes (1 DT = 1000 mil) + monnaie rendue' : 'Dinars & Millimes (1 DT = 1000 mil) & making change';
+  else if (g === 'kg' || g === 'g1') moneyText = L === 'ar' ? `عدّ النقود الصغيرة (${sch.defaultCurr})` : L === 'fr' ? `Compter les petites pièces (${sch.defaultCurr})` : `Counting small coins (${sch.defaultCurr})`;
+  else moneyText = L === 'ar' ? `حساب النقود والباقي (${sch.defaultCurr})` : L === 'fr' ? `Monnaie & achats (${sch.defaultCurr})` : `Money & making change (${sch.defaultCurr})`;
+
+  const extras = [];
+  if (r.pv === 'tens') extras.push(L === 'ar' ? 'العشرات والآحاد' : L === 'fr' ? 'Dizaines & Unités' : 'Tens & Ones');
+  if (r.pv === 'hundreds') extras.push(L === 'ar' ? 'المئات والعشرات والآحاد' : L === 'fr' ? 'Centaines, Dizaines & Unités' : 'Hundreds, Tens & Ones');
+  if (r.ooo) extras.push(L === 'ar' ? 'ترتيب العمليات' : L === 'fr' ? 'Priorités de calcul' : 'Order of Operations');
+  if (r.pct) extras.push(L === 'ar' ? 'النسبة المئوية %' : L === 'fr' ? 'Pourcentages %' : 'Percentages %');
+
+  return {
+    schoolId: sch.id,
+    gradeKey: g,
+    gradeName: (sch.grades[g] && (sch.grades[g][L] || sch.grades[g].en)) || g,
+    age: (window.GRADE_META[g] && window.GRADE_META[g].age) || '',
+    ministry: (sch.ministry && (sch.ministry[L] || sch.ministry.en)) || sch.fullName.en,
+    mathRange: L === 'ar' ? `الجمع والطرح حتى ${r.pmMax}` : L === 'fr' ? `Additions & soustractions ≤ ${r.pmMax}` : `Add & Subtract ≤ ${r.pmMax}`,
+    mulText,
+    divText,
+    fracText: (fracMap[r.frac || 'false'] || fracMap.false)[L],
+    extrasText: extras.join(' · '),
+    clockText: (clockMap[r.clock] || clockMap.hour)[L],
+    moneyText,
+    subjectsTrack: track
+  };
 };
 
 /* Helper: Human-readable syllabus badge summarizing exact active grade rules (EN / AR / FR) */
@@ -255,9 +446,10 @@ window.describeGradeRule = function(schoolId, gradeKey, lang) {
   const parts = [];
   if (lang === 'ar') {
     parts.push(`جمع وطرح ≤ ${r.pmMax}`);
-    if (r.mul) parts.push(`ضرب (×${Math.max(...r.mul)})`); else parts.push('بدون ضرب');
+    if (r.mul) parts.push(`ضرب (${r.mul.length <= 4 ? r.mul.map(n => '×' + n).join('/') : '×' + Math.max(...r.mul)})`); else parts.push('بدون ضرب');
     if (r.div) parts.push('قسمة');
     if (r.frac) parts.push('كسور');
+    if (r.pct) parts.push('نسبة %');
     if (r.moneyTier === 'tnd_kg') parts.push('مليمات ≤ 10 مليم');
     else if (r.moneyTier === 'tnd_g1') parts.push('مليمات ≤ 50 مليم (بدون دينار)');
     else if (r.moneyTier === 'tnd_g2') parts.push('مليمات < 500 مليم (بدون دينار)');
@@ -266,9 +458,10 @@ window.describeGradeRule = function(schoolId, gradeKey, lang) {
   }
   if (lang === 'fr') {
     parts.push(`+/− ≤ ${r.pmMax}`);
-    if (r.mul) parts.push(`tables jusqu’à ×${Math.max(...r.mul)}`); else parts.push('sans ×/÷');
+    if (r.mul) parts.push(`tables ${r.mul.length <= 4 ? r.mul.join('/') : 'jusqu’à ×' + Math.max(...r.mul)}`); else parts.push('sans ×/÷');
     if (r.div) parts.push('division');
     if (r.frac) parts.push('fractions');
+    if (r.pct) parts.push('%');
     if (r.moneyTier === 'tnd_kg') parts.push('millimes ≤ 10');
     else if (r.moneyTier === 'tnd_g1') parts.push('millimes ≤ 50 (sans DT)');
     else if (r.moneyTier === 'tnd_g2') parts.push('millimes < 500 (sans DT)');
@@ -276,9 +469,10 @@ window.describeGradeRule = function(schoolId, gradeKey, lang) {
     return `📘 Programme ${sch.grades[gradeKey].fr} : ${parts.join(' · ')}`;
   }
   parts.push(`+/− ≤ ${r.pmMax}`);
-  if (r.mul) parts.push(`× up to ${Math.max(...r.mul)}`); else parts.push('no ×/÷');
+  if (r.mul) parts.push(`× ${r.mul.length <= 4 ? r.mul.join('/') : 'up to ' + Math.max(...r.mul)}`); else parts.push('no ×/÷');
   if (r.div) parts.push('division');
   if (r.frac) parts.push('fractions');
+  if (r.pct) parts.push('%');
   if (r.moneyTier === 'tnd_kg') parts.push('millimes ≤ 10');
   else if (r.moneyTier === 'tnd_g1') parts.push('millimes ≤ 50 (no DT)');
   else if (r.moneyTier === 'tnd_g2') parts.push('millimes < 500 (no DT)');

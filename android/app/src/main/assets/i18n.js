@@ -239,6 +239,42 @@ window.QUEST_I18N = {
       statusPending: '⏳ Payment pending — unlocks automatically once confirmed.',
       statusCanceled: 'Purchase canceled.',
       statusUnavailable: 'Google Play Billing is available when installed from Google Play Store.'
+    },
+    courseGuide: {
+      btn: '📚 Verify Official Course per Class',
+      title: '📚 Official Course & Syllabus by Class',
+      sub: 'Compare the verified official curriculum for every class (KG – Grade 6) across all 9 pedagogical systems.',
+      mathLbl: '🔢 Math',
+      mulDivLbl: '✖️➗ Operations',
+      fracLbl: '🍕 Fractions',
+      clockMoneyLbl: '⏰ Time & Money',
+      subjectsLbl: '📖 Official Class Subjects',
+      useClassBtn: '✓ Use This Class',
+      activeBadge: 'Active ✓'
+    },
+    parentAuth: {
+      title: '📧 Parent Account & Email Activation',
+      desc: 'Optional · Strictly for parents behind the Parent Gate (kids never enter emails). Register your parent email to receive an activation link.',
+      emailPh: 'Parent email (e.g. parent@example.com)',
+      passPh: 'Password (6+ characters)',
+      registerBtn: '📧 Create & Send Activation Link',
+      signInBtn: '🔑 Sign In',
+      resetBtn: 'Forgot password?',
+      checkBtn: '🔄 I Clicked the Link — Verify Now',
+      resendBtn: '📨 Resend Activation Email',
+      signOutBtn: 'Sign Out',
+      badgeVerified: email => `✅ Activated Parent Account: ${email}`,
+      badgePending: email => `⏳ Pending Email Activation: ${email}`,
+      badgeGuest: '👤 Offline Local Mode (No Parent Email Linked)',
+      sentMsg: email => `📨 Activation link sent to ${email}! Open your inbox (or Spam folder), click the link, then tap "Verify Now".`,
+      verifiedMsg: '🎉 Parent email verified & activated!',
+      stillPendingMsg: '⏳ Not verified yet — please click the activation link in your email inbox, then tap "Verify Now" again.',
+      resetSentMsg: email => `📨 Password reset email sent to ${email}.`,
+      setupSummary: '⚙️ Firebase Email Auth Setup (Developer / Free Spark)',
+      setupHint: 'Paste your free Firebase Web API Key (Firebase Console -> Project Settings -> Web API Key, with Email/Password enabled) to send live activation emails.',
+      fbKeyPh: 'Paste Firebase Web API Key (AIza...)',
+      fbSaveBtn: '💾 Save Auth Key',
+      fbSavedMsg: '✅ Firebase Auth Web API Key saved on this device.'
     }
   },
 
@@ -481,6 +517,42 @@ window.QUEST_I18N = {
       statusPending: '⏳ الدفع قيد التأكيد — سيتم التفعيل تلقائياً فور التأكيد.',
       statusCanceled: 'تم إلغاء عملية الشراء.',
       statusUnavailable: 'الدفع عبر Google Play متاح عند تثبيت التطبيق من متجر Google Play.'
+    },
+    courseGuide: {
+      btn: '📚 التحقق من المنهج الرسمي لكل قسم',
+      title: '📚 المنهج الرسمي المعتمد لكل قسم دراسي',
+      sub: 'تحقّق من الدروس والبرنامج الرسمي لكل قسم (التحضيري – السنة 6) في جميع الأنظمة التربوية التسعة.',
+      mathLbl: '🔢 الرياضيات',
+      mulDivLbl: '✖️➗ الضرب والقسمة',
+      fracLbl: '🍕 الكسور',
+      clockMoneyLbl: '⏰ الوقت والنقود',
+      subjectsLbl: '📖 مواد القسم الرسمية',
+      useClassBtn: '✓ اختيار هذا القسم',
+      activeBadge: 'مُفعّل ✓'
+    },
+    parentAuth: {
+      title: '📧 حساب ولي الأمر وتفعيل البريد الإلكتروني',
+      desc: 'اختياري · حصرياً لأولياء الأمور خلف بوابة التحقق (الأطفال لا يدخلون أي بريد). سجّل بريدك لتصلك رسالة التفعيل.',
+      emailPh: 'البريد الإلكتروني لولي الأمر (parent@example.com)',
+      passPh: 'كلمة المرور (6 أحرف فأكثر)',
+      registerBtn: '📧 إنشاء الحساب وإرسال رابط التفعيل',
+      signInBtn: '🔑 تسجيل الدخول',
+      resetBtn: 'نسيت كلمة المرور؟',
+      checkBtn: '🔄 ضغطت على الرابط — تحقّق الآن',
+      resendBtn: '📨 إعادة إرسال رسالة التفعيل',
+      signOutBtn: 'تسجيل الخروج',
+      badgeVerified: email => `✅ حساب ولي أمر مُفعّل: ${email}`,
+      badgePending: email => `⏳ بانتظار تفعيل البريد: ${email}`,
+      badgeGuest: '👤 وضع محلي بدون حساب (بدون بريد مرتبط)',
+      sentMsg: email => `📨 تم إرسال رابط التفعيل إلى ${email}! افتح بريدك (أو الرسائل غير المرغوب فيها)، اضغط الرابط، ثم اضغط "تحقّق الآن".`,
+      verifiedMsg: '🎉 تم تفعيل وتوثيق بريد ولي الأمر بنجاح!',
+      stillPendingMsg: '⏳ لم يتم التفعيل بعد — اضغط على رابط التفعيل في بريدك الإلكتروني ثم أعد المحاولة.',
+      resetSentMsg: email => `📨 تم إرسال رابط إعادة تعيين كلمة المرور إلى ${email}.`,
+      setupSummary: '⚙️ إعداد Firebase لتفعيل البريد (مجاني Spark)',
+      setupHint: 'ألصق مفتاح Firebase Web API المجاني (من Firebase Console -> Project Settings -> Web API Key مع تفعيل Email/Password) لإرسال رسائل التفعيل الفعلية.',
+      fbKeyPh: 'ألصق مفتاح Firebase Web API (AIza...)',
+      fbSaveBtn: '💾 حفظ مفتاح التفعيل',
+      fbSavedMsg: '✅ تم حفظ مفتاح Firebase Auth على هذا الجهاز.'
     }
   },
 
@@ -723,6 +795,42 @@ window.QUEST_I18N = {
       statusPending: '⏳ Paiement en attente — déblocage automatique dès confirmation.',
       statusCanceled: 'Achat annulé.',
       statusUnavailable: 'Google Play Billing est actif lorsque l’app est installée via le Play Store.'
+    },
+    courseGuide: {
+      btn: '📚 Vérifier le programme officiel par classe',
+      title: '📚 Programme Officiel Vérifié par Classe',
+      sub: 'Vérifie les cours officiels de chaque classe (Maternelle – 6ème) pour les 9 systèmes scolaires.',
+      mathLbl: '🔢 Maths',
+      mulDivLbl: '✖️➗ Opérations',
+      fracLbl: '🍕 Fractions',
+      clockMoneyLbl: '⏰ Heure & Monnaie',
+      subjectsLbl: '📖 Matières officielles de la classe',
+      useClassBtn: '✓ Choisir cette classe',
+      activeBadge: 'Actif ✓'
+    },
+    parentAuth: {
+      title: '📧 Compte Parent & Activation par E-mail',
+      desc: 'Optionnel · Réservé aux parents derrière le Contrôle Parental (les enfants ne saisissent jamais d’e-mail). Inscris ton e-mail parent pour recevoir un lien d’activation.',
+      emailPh: 'E-mail du parent (ex: parent@exemple.com)',
+      passPh: 'Mot de passe (6+ caractères)',
+      registerBtn: '📧 Créer & envoyer le lien d’activation',
+      signInBtn: '🔑 Connexion',
+      resetBtn: 'Mot de passe oublié ?',
+      checkBtn: '🔄 J’ai cliqué le lien — Vérifier',
+      resendBtn: '📨 Renvoyer l’e-mail d’activation',
+      signOutBtn: 'Déconnexion',
+      badgeVerified: email => `✅ Compte Parent Activé : ${email}`,
+      badgePending: email => `⏳ Activation e-mail en attente : ${email}`,
+      badgeGuest: '👤 Mode local hors ligne (aucun e-mail lié)',
+      sentMsg: email => `📨 Lien d’activation envoyé à ${email} ! Ouvre ta boîte de réception (ou Spams), clique sur le lien puis touche « Vérifier ».`,
+      verifiedMsg: '🎉 E-mail parent vérifié et activé !',
+      stillPendingMsg: '⏳ Pas encore validé — clique d’abord sur le lien reçu par e-mail puis réessaie.',
+      resetSentMsg: email => `📨 E-mail de réinitialisation envoyé à ${email}.`,
+      setupSummary: '⚙️ Config Firebase Auth (Développeur / Spark gratuit)',
+      setupHint: 'Colle ta clé Web API Firebase gratuite (Firebase Console -> Paramètres du projet -> Clé API Web, avec E-mail/Mot de passe activé) pour envoyer de vrais e-mails d’activation.',
+      fbKeyPh: 'Coller la clé Web API Firebase (AIza...)',
+      fbSaveBtn: '💾 Sauver la clé Auth',
+      fbSavedMsg: '✅ Clé Web API Firebase Auth enregistrée sur cet appareil.'
     }
   }
 };
