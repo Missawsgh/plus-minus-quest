@@ -1,13 +1,103 @@
-/* Optional Gemini AI Tutor & Quiz Generator (BYOK via Official Gemini Interactions REST API) */
+/* Optional Gemini AI Tutor, Quiz Generator & Studio AI Voice (BYOK via Official Gemini Interactions REST API) */
 window.GEMINI_MODELS = [
+  { id: 'gemini-helium', label: 'Gemini Helium (Recommended Default)' },
   { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen (Fast & Smart)' },
   { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite (Ultra-Fast)' },
   { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon (Deep Reasoning)' }
 ];
 
+window.GEMINI_TTS_MODELS = [
+  { id: 'gemini-3.8-flash-lite-tts', label: 'Gemini 3.8 Flash-Lite TTS (Fast & Cost-Efficient)' },
+  { id: 'gemini-3.8-flash-tts', label: 'Gemini 3.8 Flash TTS (Studio Expressive)' }
+];
+
+window.GEMINI_TTS_VOICES = [
+  { id: 'Sulafat', label: 'Sulafat · Warm Teacher (Default)', tone: 'warm' },
+  { id: 'Leda', label: 'Leda · Youthful Storyteller', tone: 'youthful' },
+  { id: 'Achird', label: 'Achird · Friendly Tutor', tone: 'friendly' },
+  { id: 'Puck', label: 'Puck · Upbeat Quiz Host', tone: 'upbeat' },
+  { id: 'Zephyr', label: 'Zephyr · Bright & Crisp', tone: 'bright' },
+  { id: 'Vindemiatrix', label: 'Vindemiatrix · Gentle & Calm', tone: 'gentle' },
+  { id: 'Sadaltager', label: 'Sadaltager · Clear Narrator', tone: 'clear' }
+];
+
 window.GeminiClient = (() => {
   'use strict';
   const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/interactions';
+  const MEM_AUDIO_CACHE = new Map();
+  const MAX_MEM_AUDIO = 40;
+  const MAX_IDB_AUDIO = 80;
+  const IDB_NAME = 'kbq_ai_voice_cache_v1';
+  const IDB_STORE = 'clips';
+
+  function openAudioDb() {
+    return new Promise((resolve) => {
+      if (typeof indexedDB === 'undefined') return resolve(null);
+      try {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: 'key' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+  }
+
+  async function idbGetAudio(key) {
+    const db = await openAudioDb();
+    if (!db) return null;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+  }
+
+  async function idbPutAudio(key, data, mimeType) {
+    const db = await openAudioDb();
+    if (!db) return;
+    try {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      const store = tx.objectStore(IDB_STORE);
+      store.put({ key, data, mimeType, ts: Date.now() });
+      const countReq = store.count();
+      countReq.onsuccess = () => {
+        if (countReq.result > MAX_IDB_AUDIO) {
+          const allReq = store.getAll();
+          allReq.onsuccess = () => {
+            const sorted = (allReq.result || []).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+            const toDel = sorted.slice(0, sorted.length - MAX_IDB_AUDIO);
+            toDel.forEach((entry) => store.delete(entry.key));
+          };
+        }
+      };
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  async function clearVoiceCache() {
+    MEM_AUDIO_CACHE.clear();
+    const db = await openAudioDb();
+    if (!db) return;
+    try {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).clear();
+    } catch {
+      // Ignore
+    }
+  }
 
   function extractText(data) {
     if (!data || typeof data !== 'object') return '';
@@ -31,10 +121,31 @@ window.GeminiClient = (() => {
     return '';
   }
 
+  function extractAudio(data) {
+    if (!data || typeof data !== 'object') return null;
+    if (data.output_audio && typeof data.output_audio.data === 'string' && data.output_audio.data) {
+      return { data: data.output_audio.data, mimeType: data.output_audio.mime_type || 'audio/wav' };
+    }
+    if (Array.isArray(data.steps)) {
+      for (let i = data.steps.length - 1; i >= 0; i--) {
+        const step = data.steps[i];
+        if (step && step.type === 'model_output' && Array.isArray(step.content)) {
+          for (let j = step.content.length - 1; j >= 0; j--) {
+            const item = step.content[j];
+            if (item && item.type === 'audio' && typeof item.data === 'string' && item.data) {
+              return { data: item.data, mimeType: item.mime_type || 'audio/wav' };
+            }
+          }
+        }
+      }
+    }
+    return null;
+  }
+
   async function callInteractions({ apiKey, model, input, systemInstruction, responseFormat }) {
     if (!apiKey || !apiKey.trim()) throw new Error('NO_KEY');
     const body = {
-      model: model || 'gemini-4-hydrogen',
+      model: model || 'gemini-helium',
       input,
       store: false
     };
@@ -58,6 +169,86 @@ window.GeminiClient = (() => {
     const text = extractText(data);
     if (!text) throw new Error('Empty response from Gemini');
     return text;
+  }
+
+  /**
+   * Studio-quality AI Text-to-Speech via Gemini 3.8 TTS (Interactions API, v1beta).
+   * Returns complete 24 kHz WAV base64 audio with in-memory + IndexedDB caching.
+   */
+  async function synthesizeSpeech({ text, lang = 'en', style, voice = 'Sulafat', ttsModel = 'gemini-3.8-flash-lite-tts', apiKey, signal }) {
+    if (!apiKey || !apiKey.trim()) throw new Error('NO_KEY');
+    const cleanText = String(text || '').trim().slice(0, 600);
+    if (!cleanText) throw new Error('EMPTY_TEXT');
+
+    const safeModel = ttsModel === 'gemini-3.8-flash-tts' ? 'gemini-3.8-flash-tts' : 'gemini-3.8-flash-lite-tts';
+    const safeVoice = String(voice || 'Sulafat').trim();
+    const safeStyle = style || (
+      lang === 'ar'
+        ? 'warm, clear, gentle children teacher speaking Modern Standard Arabic clearly and encouragingly'
+        : lang === 'fr'
+          ? 'warm, cheerful, clear children teacher speaking natural French at a gentle easy pace'
+          : 'warm, cheerful, clear children teacher speaking naturally at an easy pace'
+    );
+
+    const cacheKey = `${safeModel}|${safeVoice}|${lang}|${cleanText}`;
+    if (MEM_AUDIO_CACHE.has(cacheKey)) {
+      return MEM_AUDIO_CACHE.get(cacheKey);
+    }
+    const cachedIdb = await idbGetAudio(cacheKey);
+    if (cachedIdb && cachedIdb.data) {
+      const hit = { data: cachedIdb.data, mimeType: cachedIdb.mimeType || 'audio/wav', cached: true };
+      MEM_AUDIO_CACHE.set(cacheKey, hit);
+      return hit;
+    }
+
+    const body = {
+      model: safeModel,
+      store: false,
+      input: [{
+        type: 'user_input',
+        content: [{
+          type: 'text',
+          text: cleanText,
+          annotations: [{
+            type: 'speech_metadata',
+            style: safeStyle
+          }]
+        }]
+      }],
+      response_format: {
+        type: 'audio',
+        mime_type: 'audio/wav'
+      },
+      generation_config: {
+        speech_config: [{ voice: safeVoice }]
+      }
+    };
+
+    const resp = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey.trim()
+      },
+      body: JSON.stringify(body),
+      signal
+    });
+
+    const payload = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      const msg = (payload && payload.error && payload.error.message) || `HTTP ${resp.status}`;
+      throw new Error(msg);
+    }
+    const audio = extractAudio(payload);
+    if (!audio || !audio.data) throw new Error('No audio returned by Gemini TTS');
+
+    if (MEM_AUDIO_CACHE.size >= MAX_MEM_AUDIO) {
+      const firstKey = MEM_AUDIO_CACHE.keys().next().value;
+      if (firstKey) MEM_AUDIO_CACHE.delete(firstKey);
+    }
+    MEM_AUDIO_CACHE.set(cacheKey, audio);
+    idbPutAudio(cacheKey, audio.data, audio.mimeType);
+    return audio;
   }
 
   function langName(code) {
@@ -168,5 +359,5 @@ window.GeminiClient = (() => {
     });
   }
 
-  return { testConnection, explainQuestion, generateTopicQuiz, generateParentPlan };
+  return { testConnection, explainQuestion, generateTopicQuiz, generateParentPlan, synthesizeSpeech, clearVoiceCache };
 })();

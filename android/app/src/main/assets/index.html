@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#38BDF8" />
-  <title>Kids Brain Quest v6.4.0</title>
+  <title>Kids Brain Quest v6.5.0</title>
   <style>
     :root {
       --bg-top: #E0F2FE;
@@ -1314,12 +1314,59 @@
           </div>
         </div>
 
+        <!-- Voice Studio (Refined HD Offline Voice + Optional Gemini 3.8 AI Studio Voice) -->
+        <div class="parent-box" style="border-color: #93C5FD;">
+          <p id="voiceStudioTitleLbl" class="report-heading" style="color: #1D4ED8;">🎙️ Voice Studio (HD &amp; AI Voice)</p>
+          <p id="voiceStudioDescLbl" class="hero-sub">Uses your phone's clearest HD neural voice offline, or warm Gemini 3.8 AI Studio Voice when a Gemini API key is saved.</p>
+          <div class="toggle-row">
+            <span id="voiceEngineLbl">Voice Engine</span>
+            <div class="pill-group">
+              <button type="button" class="opt-pill" data-vengine="auto" aria-pressed="true">✨ Smart AI</button>
+              <button type="button" class="opt-pill" data-vengine="device" aria-pressed="false">📱 Device HD</button>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <span id="voiceRateLbl">Speaking Speed</span>
+            <div class="pill-group">
+              <button type="button" class="opt-pill" data-vrate="0.82" aria-pressed="false">🐢 Slow</button>
+              <button type="button" class="opt-pill" data-vrate="0.94" aria-pressed="true">🎯 Natural</button>
+              <button type="button" class="opt-pill" data-vrate="1.06" aria-pressed="false">⚡ Brisk</button>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+            <label for="aiVoiceSelect" id="aiVoiceLbl" class="hero-sub" style="font-weight: 800; color: var(--text);">✨ Gemini 3.8 AI Voice Persona</label>
+            <select id="aiVoiceSelect" class="select-input" aria-label="AI Voice Persona">
+              <option value="Sulafat">Sulafat · Warm Teacher (Default)</option>
+              <option value="Leda">Leda · Youthful Storyteller</option>
+              <option value="Achird">Achird · Friendly Tutor</option>
+              <option value="Puck">Puck · Upbeat Quiz Host</option>
+              <option value="Zephyr">Zephyr · Bright &amp; Crisp</option>
+              <option value="Vindemiatrix">Vindemiatrix · Gentle &amp; Calm</option>
+              <option value="Sadaltager">Sadaltager · Clear Narrator</option>
+            </select>
+            <select id="aiTtsModelSelect" class="select-input" aria-label="AI Voice Model">
+              <option value="gemini-3.8-flash-lite-tts">Gemini 3.8 Flash-Lite TTS (Fast &amp; Cost-Efficient)</option>
+              <option value="gemini-3.8-flash-tts">Gemini 3.8 Flash TTS (Studio Expressive)</option>
+            </select>
+            <label for="deviceVoiceSelect" id="deviceVoiceLbl" class="hero-sub" style="font-weight: 800; color: var(--text); margin-top: 0.2rem;">📱 Offline Phone Voice</label>
+            <select id="deviceVoiceSelect" class="select-input" aria-label="Offline Device Voice">
+              <option value="auto">Auto · Best HD Neural Voice on Device</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 0.36rem; flex-wrap: wrap;">
+            <button id="voiceTestBtn" type="button" class="primary-cta" style="flex: 1; padding: 0.52rem; font-size: 0.84rem;">🔊 Test Voice</button>
+            <button id="openPhoneTtsBtn" type="button" class="secondary-cta" style="flex: 1; padding: 0.52rem; font-size: 0.8rem;">⚙️ Phone HD Voices</button>
+          </div>
+          <p id="voiceStudioStatus" class="hero-sub" style="font-weight: 800;"></p>
+        </div>
+
         <!-- Optional Gemini AI Tutor & Generator (BYOK) -->
         <div class="parent-box" style="border-color: #C4B5FD;">
           <p id="geminiTitleLbl" class="report-heading" style="color: #6D28D9;">✨ Optional Gemini AI Tutor (BYOK)</p>
-          <p id="geminiDescLbl" class="hero-sub">App works 100% offline. Optionally add your Gemini API key for AI explanations, custom topic quizzes, and parent study plans.</p>
+          <p id="geminiDescLbl" class="hero-sub">App works 100% offline. Optionally add your Gemini API key for AI Studio Voice, AI explanations, custom topic quizzes, and parent study plans.</p>
           <input id="geminiKeyInput" class="name-input" type="password" autocomplete="off" placeholder="Paste Gemini API Key (AIza...)" />
           <select id="geminiModelSelect" class="select-input" aria-label="Gemini Model">
+            <option value="gemini-helium">Gemini Helium (Recommended Default)</option>
             <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Fast &amp; Smart)</option>
             <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Ultra-Fast)</option>
             <option value="gemini-4-carbon">Gemini 4 Carbon (Deep Reasoning)</option>
@@ -1564,7 +1611,17 @@
                 fullUnlocked: Boolean(parsed.fullUnlocked),
                 customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions.slice(0, 60) : [],
                 geminiKey: typeof parsed.geminiKey === 'string' ? parsed.geminiKey : '',
-                geminiModel: typeof parsed.geminiModel === 'string' ? parsed.geminiModel : 'gemini-4-hydrogen',
+                geminiModel: typeof parsed.geminiModel === 'string' ? parsed.geminiModel : 'gemini-helium',
+                voiceEngine: ['auto', 'device'].includes(parsed.voiceEngine) ? parsed.voiceEngine : 'auto',
+                aiVoice: typeof parsed.aiVoice === 'string' && parsed.aiVoice ? parsed.aiVoice : 'Sulafat',
+                aiTtsModel: parsed.aiTtsModel === 'gemini-3.8-flash-tts' ? 'gemini-3.8-flash-tts' : 'gemini-3.8-flash-lite-tts',
+                voiceRate: [0.82, 0.94, 1.06].includes(Number(parsed.voiceRate)) ? Number(parsed.voiceRate) : 0.94,
+                voicePitch: Number(parsed.voicePitch) >= 0.85 && Number(parsed.voicePitch) <= 1.2 ? Number(parsed.voicePitch) : 1.03,
+                deviceVoices: (parsed.deviceVoices && typeof parsed.deviceVoices === 'object') ? {
+                  en: String(parsed.deviceVoices.en || 'auto'),
+                  ar: String(parsed.deviceVoices.ar || 'auto'),
+                  fr: String(parsed.deviceVoices.fr || 'auto')
+                } : { en: 'auto', ar: 'auto', fr: 'auto' },
                 firebaseWebApiKey: typeof parsed.firebaseWebApiKey === 'string' ? parsed.firebaseWebApiKey : '',
                 parentAccount: (parsed.parentAccount && typeof parsed.parentAccount === 'object') ? {
                   email: String(parsed.parentAccount.email || ''),
@@ -1583,7 +1640,9 @@
         return {
           lang: 'en', soundOn: true, schoolSystem: 'qa', currency: 'QAR', dailyGoal: 15, autoRead: true,
           adaptive: false, darkMode: false, fullUnlocked: false, customQuestions: [],
-          geminiKey: '', geminiModel: 'gemini-4-hydrogen',
+          geminiKey: '', geminiModel: 'gemini-helium',
+          voiceEngine: 'auto', aiVoice: 'Sulafat', aiTtsModel: 'gemini-3.8-flash-lite-tts',
+          voiceRate: 0.94, voicePitch: 1.03, deviceVoices: { en: 'auto', ar: 'auto', fr: 'auto' },
           firebaseWebApiKey: '',
           parentAccount: { email: '', uid: '', verified: false, idToken: '', refreshToken: '' },
           activePlayerId: first.id, players: [first]
@@ -1790,42 +1849,203 @@
         fanfare() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, i * 0.1, 'triangle', 0.18)); }
       };
 
-      function speakTextRaw(rawText, langCode = 'en') {
-        if (!rawText) return;
-        const text = String(rawText)
-          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
-          .replace(/___+/g, ' ... ')
-          .replace(/\[?\?\]?/g, langCode === 'ar' ? ' كم ' : langCode === 'fr' ? ' combien ' : ' what ')
-          .replace(/×/g, langCode === 'ar' ? ' ضرب ' : langCode === 'fr' ? ' fois ' : ' times ')
-          .replace(/÷/g, langCode === 'ar' ? ' تقسيم ' : langCode === 'fr' ? ' divisé par ' : ' divided by ')
-          .replace(/−/g, langCode === 'ar' ? ' ناقص ' : langCode === 'fr' ? ' moins ' : ' minus ')
-          .replace(/\+/g, langCode === 'ar' ? ' زائد ' : langCode === 'fr' ? ' plus ' : ' plus ')
+      // --- Refined Hybrid Voice Engine (Gemini 3.8 AI Studio Voice + HD Neural Offline Fallback) ---
+      let activeAiAudio = null;
+      let activeAiAbort = null;
+      let speakSeq = 0;
+
+      function cleanTextForSpeech(rawText, langCode = 'en') {
+        if (!rawText) return '';
+        const lang = langCode === 'ar' ? 'ar' : (langCode === 'fr' ? 'fr' : 'en');
+        const blankWord = lang === 'ar' ? ' كم ' : lang === 'fr' ? ' combien ' : ' what number ';
+        const eqWord = lang === 'ar' ? ' يساوي ' : lang === 'fr' ? ' égale ' : ' equals ';
+        const plusWord = lang === 'ar' ? ' زائد ' : lang === 'fr' ? ' plus ' : ' plus ';
+        const minusWord = lang === 'ar' ? ' ناقص ' : lang === 'fr' ? ' moins ' : ' minus ';
+        const timesWord = lang === 'ar' ? ' ضرب ' : lang === 'fr' ? ' fois ' : ' times ';
+        const divWord = lang === 'ar' ? ' تقسيم ' : lang === 'fr' ? ' divisé par ' : ' divided by ';
+        const pbuh = lang === 'ar' ? ' صلى الله عليه وسلم ' : lang === 'fr' ? ' paix et bénédictions sur lui ' : ' peace be upon him ';
+
+        let text = String(rawText)
+          // Strip ALL emojis, regional flag pairs, variation selectors, ZWJ, keycaps
+          .replace(/[\u{1F1E6}-\u{1F1FF}]/gu, ' ')
+          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}\uFE0F\u200D\u20E3]/gu, ' ')
+          // Spoken blessings & common science/unit notation
+          .replace(/ﷺ/g, pbuh)
+          .replace(/\(AS\)/g, lang === 'ar' ? ' عليه السلام ' : '')
+          .replace(/\(RA\)/g, lang === 'ar' ? ' رضي الله عنه ' : '')
+          .replace(/°C/g, lang === 'ar' ? ' درجة مئوية ' : lang === 'fr' ? ' degrés Celsius ' : ' degrees Celsius ')
+          .replace(/H₂O/g, 'H 2 O')
+          .replace(/CO₂/g, 'C O 2')
+          .replace(/O₂/g, 'O 2')
+          .replace(/\b1\/2\b/g, lang === 'ar' ? ' نصف ' : lang === 'fr' ? ' un demi ' : ' one half ')
+          .replace(/\b1\/4\b/g, lang === 'ar' ? ' ربع ' : lang === 'fr' ? ' un quart ' : ' one quarter ')
+          .replace(/\b3\/4\b/g, lang === 'ar' ? ' ثلاثة أرباع ' : lang === 'fr' ? ' trois quarts ' : ' three quarters ')
+          // ONLY turn math blanks ([?], = ?, ___) into spoken blank words — NEVER real sentence question marks!
+          .replace(/\[\s*\?\s*\]/g, blankWord)
+          .replace(/=\s*\?/g, eqWord + blankWord)
+          .replace(/___+/g, lang === 'ar' ? ' ... فراغ ... ' : lang === 'fr' ? ' ... blanc ... ' : ' ... blank ... ')
+          // Math operators (only convert hyphen minus when between digits/spaces)
+          .replace(/=/g, eqWord)
+          .replace(/×/g, timesWord)
+          .replace(/÷/g, divWord)
+          .replace(/−/g, minusWord)
+          .replace(/(\d)\s*-\s*(\d)/g, `$1${minusWord}$2`)
+          .replace(/\+/g, plusWord)
+          .replace(/%/g, lang === 'ar' ? ' بالمئة ' : lang === 'fr' ? ' pour cent ' : ' percent ')
+          .replace(/\s+/g, ' ')
+          .replace(/\s+([?!.,؟])/g, '$1')
           .trim();
-        if (!text) return;
+
+        return text;
+      }
+
+      function syncAndroidTtsPrefs(langCode = store.lang) {
+        try {
+          if (window.AndroidBridge && typeof window.AndroidBridge.setTtsPrefs === 'function') {
+            const lang = langCode === 'ar' ? 'ar' : (langCode === 'fr' ? 'fr' : 'en');
+            const prefVoice = (store.deviceVoices && store.deviceVoices[lang]) || 'auto';
+            window.AndroidBridge.setTtsPrefs(Number(store.voiceRate) || 0.94, Number(store.voicePitch) || 1.03, lang, prefVoice);
+          }
+        } catch {}
+      }
+
+      function pickBestWebVoice(langCode) {
+        if (!window.speechSynthesis || typeof window.speechSynthesis.getVoices !== 'function') return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const lang = langCode === 'ar' ? 'ar' : (langCode === 'fr' ? 'fr' : 'en');
+        const matches = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(lang));
+        if (!matches.length) return null;
+        const score = (v) => {
+          let s = 0;
+          const n = (v.name || '').toLowerCase();
+          if (n.includes('natural') || n.includes('neural') || n.includes('google') || n.includes('wavenet') || n.includes('enhanced') || n.includes('premium')) s += 40;
+          if (n.includes('samantha') || n.includes('amélie') || n.includes('thomas') || n.includes('maged') || n.includes('tarik')) s += 20;
+          if (lang === 'en' && /en[-_](us|gb)/i.test(v.lang)) s += 10;
+          if (lang === 'fr' && /fr[-_]fr/i.test(v.lang)) s += 10;
+          if (lang === 'ar' && /ar[-_](sa|eg|xa)/i.test(v.lang)) s += 10;
+          if (n.includes('espeak')) s -= 30;
+          return s;
+        };
+        return matches.sort((a, b) => score(b) - score(a))[0];
+      }
+
+      function speakDeviceFallback(cleanText, langCode) {
+        if (!cleanText) return;
         try {
           if (window.AndroidBridge && typeof window.AndroidBridge.speak === 'function') {
-            window.AndroidBridge.speak(text, langCode);
+            syncAndroidTtsPrefs(langCode);
+            window.AndroidBridge.speak(cleanText, langCode);
           } else if (window.speechSynthesis) {
             window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(text);
+            const u = new SpeechSynthesisUtterance(cleanText);
+            const best = pickBestWebVoice(langCode);
+            if (best) u.voice = best;
             u.lang = langCode === 'ar' ? 'ar-SA' : langCode === 'fr' ? 'fr-FR' : 'en-US';
-            u.rate = 0.92;
+            u.rate = Number(store.voiceRate) || 0.94;
+            u.pitch = langCode === 'ar' ? 1.0 : (Number(store.voicePitch) || 1.03);
             window.speechSynthesis.speak(u);
           }
         } catch {}
       }
 
-      function speakQuestion(q) {
-        if (!q || !q.plainPrompt) return;
-        const langCode = q.speakLang || (q.subject === 'arabic' ? 'ar' : q.subject === 'french' ? 'fr' : q.subject === 'english' ? 'en' : store.lang);
-        speakTextRaw(q.speakText || q.plainPrompt, langCode);
+      function aiVoiceStyleFor(langCode, ctxType = 'question') {
+        const langHint = langCode === 'ar'
+          ? 'speaking clear Modern Standard Arabic'
+          : langCode === 'fr'
+            ? 'speaking clear natural French'
+            : 'speaking clear natural English';
+        if (ctxType === 'islamic') return `calm, gentle, respectful children's teacher voice, ${langHint} at a clear unhurried pace`;
+        if (ctxType === 'spelling') return `warm, crisp, articulated children's teacher voice pronouncing clearly, ${langHint}`;
+        if (ctxType === 'story') return `warm, expressive children's storyteller voice, ${langHint} with gentle emotion`;
+        return `warm, cheerful, encouraging children's teacher voice, ${langHint} at a natural easy pace`;
+      }
+
+      function setListenBtnBusy(busy) {
+        if (!els || !els.readAloudBtn) return;
+        if (busy) {
+          els.readAloudBtn.dataset.prevLabel = els.readAloudBtn.textContent;
+          els.readAloudBtn.textContent = '✨ ...';
+        } else if (els.readAloudBtn.dataset.prevLabel) {
+          els.readAloudBtn.textContent = els.readAloudBtn.dataset.prevLabel;
+          delete els.readAloudBtn.dataset.prevLabel;
+        }
       }
 
       function stopSpeak() {
+        speakSeq++;
+        if (activeAiAbort) {
+          try { activeAiAbort.abort(); } catch {}
+          activeAiAbort = null;
+        }
+        if (activeAiAudio) {
+          try { activeAiAudio.pause(); activeAiAudio.src = ''; } catch {}
+          activeAiAudio = null;
+        }
+        setListenBtnBusy(false);
         try {
           if (window.AndroidBridge && typeof window.AndroidBridge.stopSpeak === 'function') window.AndroidBridge.stopSpeak();
           else if (window.speechSynthesis) window.speechSynthesis.cancel();
         } catch {}
+      }
+
+      async function speakTextRaw(rawText, langCode = 'en', ctxType = 'question') {
+        const cleanText = cleanTextForSpeech(rawText, langCode);
+        if (!cleanText) return { engine: 'none' };
+
+        stopSpeak();
+        const mySeq = speakSeq;
+        const canUseAi = store.voiceEngine !== 'device'
+          && Boolean(store.geminiKey && store.geminiKey.trim())
+          && window.GeminiClient
+          && typeof window.GeminiClient.synthesizeSpeech === 'function';
+
+        if (canUseAi) {
+          const ctrl = new AbortController();
+          activeAiAbort = ctrl;
+          const timer = setTimeout(() => ctrl.abort(), 7500);
+          setListenBtnBusy(true);
+          try {
+            const res = await window.GeminiClient.synthesizeSpeech({
+              text: cleanText,
+              lang: langCode,
+              style: aiVoiceStyleFor(langCode, ctxType),
+              voice: store.aiVoice || 'Sulafat',
+              ttsModel: store.aiTtsModel || 'gemini-3.8-flash-lite-tts',
+              apiKey: store.geminiKey,
+              signal: ctrl.signal
+            });
+            clearTimeout(timer);
+            if (mySeq !== speakSeq) return { engine: 'cancelled' };
+            setListenBtnBusy(false);
+
+            const audio = new Audio(`data:${res.mimeType || 'audio/wav'};base64,${res.data}`);
+            const rate = Number(store.voiceRate) || 0.94;
+            audio.playbackRate = rate < 0.88 ? 0.9 : (rate > 1.0 ? 1.08 : 1.0);
+            activeAiAudio = audio;
+            await audio.play();
+            return { engine: 'ai', cached: Boolean(res.cached) };
+          } catch (err) {
+            clearTimeout(timer);
+            if (mySeq !== speakSeq) return { engine: 'cancelled' };
+            setListenBtnBusy(false);
+            // Seamless automatic fallback to refined HD offline device voice
+            speakDeviceFallback(cleanText, langCode);
+            return { engine: 'device-fallback', error: err && err.message ? err.message : 'fallback' };
+          }
+        }
+
+        speakDeviceFallback(cleanText, langCode);
+        return { engine: 'device' };
+      }
+
+      function speakQuestion(q) {
+        if (!q || !q.plainPrompt) return;
+        const langCode = q.speakLang || (q.subject === 'arabic' ? 'ar' : q.subject === 'french' ? 'fr' : q.subject === 'english' ? 'en' : store.lang);
+        const ctxType = q.subject === 'islamic' ? 'islamic'
+          : q.kind === 'spelling' ? 'spelling'
+            : q.kind === 'story' ? 'story'
+              : 'question';
+        speakTextRaw(q.speakText || q.plainPrompt, langCode, ctxType);
       }
 
       function haptic(ms) {
@@ -1954,6 +2174,10 @@
         shopThemesGrid: $('shopThemesGrid'), shopAvatarsTitle: $('shopAvatarsTitle'), shopAvatarsGrid: $('shopAvatarsGrid'), shopStatus: $('shopStatus'),
         parentSettingsLbl: $('parentSettingsLbl'), currencyLbl: $('currencyLbl'), dailyGoalLbl: $('dailyGoalLbl'),
         autoReadLbl: $('autoReadLbl'), autoReadToggleBtn: $('autoReadToggleBtn'), adaptiveLbl: $('adaptiveLbl'), adaptiveToggleBtn: $('adaptiveToggleBtn'),
+        voiceStudioTitleLbl: $('voiceStudioTitleLbl'), voiceStudioDescLbl: $('voiceStudioDescLbl'), voiceEngineLbl: $('voiceEngineLbl'),
+        voiceRateLbl: $('voiceRateLbl'), aiVoiceLbl: $('aiVoiceLbl'), aiVoiceSelect: $('aiVoiceSelect'), aiTtsModelSelect: $('aiTtsModelSelect'),
+        deviceVoiceLbl: $('deviceVoiceLbl'), deviceVoiceSelect: $('deviceVoiceSelect'), voiceTestBtn: $('voiceTestBtn'),
+        openPhoneTtsBtn: $('openPhoneTtsBtn'), voiceStudioStatus: $('voiceStudioStatus'),
         geminiTitleLbl: $('geminiTitleLbl'), geminiDescLbl: $('geminiDescLbl'), geminiKeyInput: $('geminiKeyInput'),
         geminiModelSelect: $('geminiModelSelect'), geminiSaveBtn: $('geminiSaveBtn'), geminiTestBtn: $('geminiTestBtn'),
         geminiClearBtn: $('geminiClearBtn'), geminiKeyStatus: $('geminiKeyStatus'), geminiTopicInput: $('geminiTopicInput'),
@@ -3131,7 +3355,7 @@
             <div class="guide-desc">${escapeHtml(desc)}</div>
           `;
           card.querySelector('.tts-btn').addEventListener('click', () => {
-            speakTextRaw(store.lang === 'ar' ? `${st.ar}. ${st.arDesc}` : st.ar, 'ar');
+            speakTextRaw(store.lang === 'ar' ? `${st.ar}. ${st.arDesc}` : st.ar, 'ar', 'islamic');
           });
           els.guideStepsList.appendChild(card);
         });
@@ -4346,8 +4570,10 @@
           els.adaptiveToggleBtn.setAttribute('aria-pressed', String(store.adaptive));
           els.adaptiveToggleBtn.textContent = store.adaptive ? 'ON' : 'OFF';
 
+          renderVoiceStudioCard();
+
           els.geminiKeyInput.value = store.geminiKey || '';
-          els.geminiModelSelect.value = store.geminiModel || 'gemini-4-hydrogen';
+          els.geminiModelSelect.value = store.geminiModel || 'gemini-helium';
           els.geminiKeyStatus.textContent = store.geminiKey ? '✅ Gemini API key saved locally on this device.' : '';
 
           renderCustomBankList();
@@ -4666,17 +4892,150 @@
       els.autoReadToggleBtn.addEventListener('click', () => { SFX.tap(); store.autoRead = !store.autoRead; persistStore(); renderTrophiesContent(); });
       els.adaptiveToggleBtn.addEventListener('click', () => { SFX.tap(); store.adaptive = !store.adaptive; persistStore(); renderTrophiesContent(); });
 
+      function renderVoiceStudioCard() {
+        const isAr = store.lang === 'ar', isFr = store.lang === 'fr';
+        if (els.voiceStudioTitleLbl) {
+          els.voiceStudioTitleLbl.textContent = isAr ? '🎙️ استوديو الصوت (صوت ذكاء اصطناعي و HD)' : isFr ? '🎙️ Studio Vocal (Voix IA & HD)' : '🎙️ Voice Studio (HD & AI Voice)';
+        }
+        if (els.voiceStudioDescLbl) {
+          els.voiceStudioDescLbl.textContent = isAr
+            ? 'يستخدم أوضح صوت HD عصبي على هاتفك بدون إنترنت، أو صوت Gemini 3.8 AI الطبيعي والدافئ عند حفظ مفتاح Gemini.'
+            : isFr
+              ? 'Utilise la voix neurale HD la plus claire hors ligne, ou la voix naturelle Gemini 3.8 AI dès qu’une clé Gemini est enregistrée.'
+              : 'Uses your phone’s clearest HD neural voice offline, or warm studio Gemini 3.8 AI Voice whenever a Gemini API key is saved.';
+        }
+        if (els.voiceEngineLbl) els.voiceEngineLbl.textContent = isAr ? 'محرك الصوت' : isFr ? 'Moteur vocal' : 'Voice Engine';
+        if (els.voiceRateLbl) els.voiceRateLbl.textContent = isAr ? 'سرعة النطق' : isFr ? 'Vitesse de lecture' : 'Speaking Speed';
+        if (els.aiVoiceLbl) els.aiVoiceLbl.textContent = isAr ? '✨ شخصية صوت Gemini 3.8 AI' : isFr ? '✨ Voix IA Gemini 3.8' : '✨ Gemini 3.8 AI Voice Persona';
+        if (els.deviceVoiceLbl) els.deviceVoiceLbl.textContent = isAr ? '📱 صوت الجهاز (بدون إنترنت)' : isFr ? '📱 Voix hors ligne du téléphone' : '📱 Offline Phone Voice';
+        if (els.voiceTestBtn) els.voiceTestBtn.textContent = isAr ? '🔊 جرّب الصوت الآن' : isFr ? '🔊 Tester la voix' : '🔊 Test Voice';
+        if (els.openPhoneTtsBtn) {
+          els.openPhoneTtsBtn.textContent = isAr ? '⚙️ تنزيل أصوات HD بالهاتف' : isFr ? '⚙️ Voix HD du téléphone' : '⚙️ Phone HD Voices';
+          els.openPhoneTtsBtn.hidden = !(window.AndroidBridge && typeof window.AndroidBridge.openTtsSettings === 'function');
+        }
+        document.querySelectorAll('[data-vengine]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vengine === (store.voiceEngine || 'auto'))));
+        document.querySelectorAll('[data-vrate]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.vrate) === Number(store.voiceRate || 0.94))));
+        if (els.aiVoiceSelect) els.aiVoiceSelect.value = store.aiVoice || 'Sulafat';
+        if (els.aiTtsModelSelect) els.aiTtsModelSelect.value = store.aiTtsModel || 'gemini-3.8-flash-lite-tts';
+
+        // Populate installed Android voices for the current language
+        if (els.deviceVoiceSelect) {
+          const lang = store.lang;
+          const savedPref = (store.deviceVoices && store.deviceVoices[lang]) || 'auto';
+          let items = [];
+          try {
+            if (window.AndroidBridge && typeof window.AndroidBridge.listTtsVoices === 'function') {
+              items = JSON.parse(window.AndroidBridge.listTtsVoices(lang) || '[]');
+            }
+          } catch {}
+          els.deviceVoiceSelect.innerHTML = '';
+          const autoOpt = document.createElement('option');
+          autoOpt.value = 'auto';
+          autoOpt.textContent = isAr ? 'تلقائي · أفضل صوت HD عصبي على الجهاز' : isFr ? 'Auto · Meilleure voix HD neurale' : 'Auto · Best HD Neural Voice on Device';
+          els.deviceVoiceSelect.appendChild(autoOpt);
+          if (Array.isArray(items)) {
+            for (const it of items) {
+              const opt = document.createElement('option');
+              opt.value = it.name;
+              opt.textContent = it.label || it.name;
+              els.deviceVoiceSelect.appendChild(opt);
+            }
+          }
+          els.deviceVoiceSelect.value = savedPref;
+          if (els.deviceVoiceSelect.value !== savedPref) els.deviceVoiceSelect.value = 'auto';
+        }
+
+        if (els.voiceStudioStatus) {
+          const hasKey = Boolean(store.geminiKey && store.geminiKey.trim());
+          if (store.voiceEngine === 'device') {
+            els.voiceStudioStatus.textContent = isAr
+              ? '📱 يعمل الآن بصوت الجهاز HD بدون إنترنت.'
+              : isFr ? '📱 Mode Voix HD hors ligne actif.' : '📱 Active: Refined Offline Device HD Voice.';
+          } else if (hasKey) {
+            els.voiceStudioStatus.textContent = isAr
+              ? `✨ صوت Gemini 3.8 AI مفعّل (${store.aiVoice || 'Sulafat'}) مع حفظ مؤقت لتشغيل فوري!`
+              : isFr ? `✨ Voix IA Gemini 3.8 active (${store.aiVoice || 'Sulafat'}) avec cache instantané !`
+                : `✨ Active: Gemini 3.8 AI Voice (${store.aiVoice || 'Sulafat'}) with instant audio cache!`;
+          } else {
+            els.voiceStudioStatus.textContent = isAr
+              ? '📱 يعمل بصوت الهاتف HD تلقائياً. أضف مفتاح Gemini أدناه لتفعيل صوت الذكاء الاصطناعي الاستوديو!'
+              : isFr ? '📱 Voix HD du téléphone active. Ajoutez une clé Gemini ci-dessous pour activer la voix studio IA !'
+                : '📱 Using Refined Device HD Voice now. Add a Gemini API key below to unlock Studio AI Voice!';
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-vengine]').forEach(btn => btn.addEventListener('click', () => {
+        SFX.tap();
+        store.voiceEngine = btn.dataset.vengine;
+        persistStore();
+        renderVoiceStudioCard();
+      }));
+      document.querySelectorAll('[data-vrate]').forEach(btn => btn.addEventListener('click', () => {
+        SFX.tap();
+        store.voiceRate = Number(btn.dataset.vrate);
+        persistStore();
+        syncAndroidTtsPrefs(store.lang);
+        renderVoiceStudioCard();
+      }));
+      if (els.aiVoiceSelect) els.aiVoiceSelect.addEventListener('change', () => {
+        store.aiVoice = els.aiVoiceSelect.value;
+        persistStore();
+        renderVoiceStudioCard();
+      });
+      if (els.aiTtsModelSelect) els.aiTtsModelSelect.addEventListener('change', () => {
+        store.aiTtsModel = els.aiTtsModelSelect.value;
+        persistStore();
+        renderVoiceStudioCard();
+      });
+      if (els.deviceVoiceSelect) els.deviceVoiceSelect.addEventListener('change', () => {
+        if (!store.deviceVoices) store.deviceVoices = { en: 'auto', ar: 'auto', fr: 'auto' };
+        store.deviceVoices[store.lang] = els.deviceVoiceSelect.value;
+        persistStore();
+        syncAndroidTtsPrefs(store.lang);
+        renderVoiceStudioCard();
+      });
+      if (els.openPhoneTtsBtn) els.openPhoneTtsBtn.addEventListener('click', () => {
+        SFX.tap();
+        if (window.AndroidBridge && typeof window.AndroidBridge.openTtsSettings === 'function') {
+          window.AndroidBridge.openTtsSettings();
+        }
+      });
+      if (els.voiceTestBtn) els.voiceTestBtn.addEventListener('click', async () => {
+        SFX.tap();
+        const sample = store.lang === 'ar'
+          ? 'مرحباً يا بطل! كم يساوي خمسة زائد ثلاثة؟ أحسنت!'
+          : store.lang === 'fr'
+            ? 'Bonjour champion ! Combien font cinq plus trois ? Bravo !'
+            : 'Hello superstar! What is five plus three? You are doing great!';
+        if (els.voiceStudioStatus) {
+          els.voiceStudioStatus.textContent = store.lang === 'ar' ? '🎙️ جاري تشغيل الصوت...' : store.lang === 'fr' ? '🎙️ Lecture de la voix...' : '🎙️ Speaking sample...';
+        }
+        const res = await speakTextRaw(sample, store.lang, 'question');
+        if (els.voiceStudioStatus && res) {
+          if (res.engine === 'ai') {
+            els.voiceStudioStatus.textContent = `✨ Played with Gemini 3.8 AI Voice (${store.aiVoice})${res.cached ? ' · Cached' : ''}!`;
+          } else if (res.engine === 'device-fallback') {
+            els.voiceStudioStatus.textContent = `📱 AI fallback (${res.error || 'offline'}) → Played with Device HD Voice.`;
+          } else {
+            els.voiceStudioStatus.textContent = '📱 Played with Refined Device HD Voice!';
+          }
+        }
+      });
+
       // Gemini API Key & Generators in Parent Hub
       els.geminiSaveBtn.addEventListener('click', () => {
         SFX.tap();
         store.geminiKey = els.geminiKeyInput.value.trim();
         store.geminiModel = els.geminiModelSelect.value;
         persistStore();
-        els.geminiKeyStatus.textContent = store.geminiKey ? '✅ Saved locally! ✨ AI Tutor is now active.' : 'Cleared.';
+        renderVoiceStudioCard();
+        els.geminiKeyStatus.textContent = store.geminiKey ? '✅ Saved locally! ✨ AI Tutor & AI Studio Voice are now active.' : 'Cleared.';
       });
       els.geminiClearBtn.addEventListener('click', () => {
         SFX.tap(); store.geminiKey = ''; els.geminiKeyInput.value = ''; persistStore();
-        els.geminiKeyStatus.textContent = 'Key removed. App runs 100% offline.';
+        renderVoiceStudioCard();
+        els.geminiKeyStatus.textContent = 'Key removed. App runs 100% offline with Device HD Voice.';
       });
       els.geminiTestBtn.addEventListener('click', async () => {
         const key = els.geminiKeyInput.value.trim() || store.geminiKey;

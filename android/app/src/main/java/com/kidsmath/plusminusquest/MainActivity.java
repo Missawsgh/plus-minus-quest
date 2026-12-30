@@ -7,13 +7,18 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Insets;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.os.VibratorManager;
+import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.Voice;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowManager;
@@ -40,11 +45,17 @@ import com.android.billingclient.api.PurchasesUpdatedListener;
 import com.android.billingclient.api.QueryProductDetailsParams;
 import com.android.billingclient.api.QueryPurchasesParams;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
 public class MainActivity extends Activity implements TextToSpeech.OnInitListener, PurchasesUpdatedListener {
 
@@ -56,6 +67,10 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private WebView webView;
     private TextToSpeech tts;
     private boolean ttsReady = false;
+    private volatile float ttsRate = 0.94f;
+    private volatile float ttsPitch = 1.03f;
+    private final Map<String, String> preferredVoiceByLang = new HashMap<>();
+    private final Map<String, Voice> bestVoiceCache = new HashMap<>();
     private OnBackInvokedCallback backCallback;
 
     private BillingClient billingClient;
@@ -313,9 +328,94 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     public void onInit(int status) {
         if (status == TextToSpeech.SUCCESS) {
             ttsReady = true;
+            bestVoiceCache.clear();
             if (tts != null) {
-                tts.setSpeechRate(0.92f);
+                tts.setSpeechRate(ttsRate);
+                tts.setPitch(ttsPitch);
             }
+        }
+    }
+
+    private boolean isNetworkAvailable() {
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm == null) return false;
+            Network active = cm.getActiveNetwork();
+            if (active == null) return false;
+            NetworkCapabilities caps = cm.getNetworkCapabilities(active);
+            return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    private int scoreAndroidVoice(Voice v, String lang, boolean online) {
+        if (v == null || v.getLocale() == null) return -1000;
+        String vLang = v.getLocale().getLanguage();
+        if (!lang.equalsIgnoreCase(vLang)) return -1000;
+        Set<String> feats = v.getFeatures();
+        if (feats != null && feats.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) return -1000;
+        if (v.isNetworkConnectionRequired() && !online) return -500;
+
+        int score = 0;
+        int q = v.getQuality();
+        if (q >= Voice.QUALITY_VERY_HIGH) score += 50;
+        else if (q >= Voice.QUALITY_HIGH) score += 34;
+        else if (q >= Voice.QUALITY_NORMAL) score += 16;
+        else if (q >= Voice.QUALITY_LOW) score -= 12;
+        else score -= 30;
+
+        String name = v.getName() != null ? v.getName().toLowerCase(Locale.ROOT) : "";
+        String country = v.getLocale().getCountry() != null ? v.getLocale().getCountry().toUpperCase(Locale.ROOT) : "";
+
+        // Prefer clear standard regional accents
+        if ("en".equals(lang) && ("US".equals(country) || "GB".equals(country))) score += 14;
+        else if ("fr".equals(lang) && "FR".equals(country)) score += 14;
+        else if ("ar".equals(lang) && ("SA".equals(country) || "EG".equals(country) || "XA".equals(country) || country.isEmpty())) score += 14;
+
+        // Prefer Google Neural / WaveNet / HD / Studio voices over older concatenative engines
+        if (name.contains("studio") || name.contains("neural") || name.contains("wavenet") || name.contains("hd")) score += 26;
+        if (name.contains("-network") && online) score += 20;
+        if (name.contains("-x-")) score += 14; // Google Speech Services high-fidelity voices
+        if (name.contains("-local") && !online) score += 12;
+        if (name.contains("espeak") || name.contains("pico") || name.contains("compact")) score -= 35;
+        return score;
+    }
+
+    private Voice pickBestVoiceForLang(String langCode) {
+        if (tts == null) return null;
+        String lang = "ar".equalsIgnoreCase(langCode) ? "ar" : ("fr".equalsIgnoreCase(langCode) ? "fr" : "en");
+        boolean online = isNetworkAvailable();
+        try {
+            Set<Voice> voices = tts.getVoices();
+            if (voices == null || voices.isEmpty()) return null;
+
+            String preferredName = preferredVoiceByLang.get(lang);
+            if (preferredName != null && !preferredName.isEmpty()) {
+                for (Voice v : voices) {
+                    if (preferredName.equals(v.getName())) {
+                        if (!v.isNetworkConnectionRequired() || online) return v;
+                    }
+                }
+            }
+
+            String cacheKey = lang + "_" + (online ? "on" : "off");
+            Voice cached = bestVoiceCache.get(cacheKey);
+            if (cached != null) return cached;
+
+            Voice best = null;
+            int bestScore = -900;
+            for (Voice v : voices) {
+                int s = scoreAndroidVoice(v, lang, online);
+                if (s > bestScore) {
+                    bestScore = s;
+                    best = v;
+                }
+            }
+            if (best != null) bestVoiceCache.put(cacheKey, best);
+            return best;
+        } catch (Exception ignored) {
+            return null;
         }
     }
 
@@ -512,14 +612,95 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
             if (!ttsReady || tts == null || text == null || text.trim().isEmpty()) return;
             runOnUiThread(() -> {
                 if (tts == null) return;
-                Locale loc = Locale.US;
-                if ("ar".equalsIgnoreCase(langCode)) {
-                    loc = new Locale("ar");
-                } else if ("fr".equalsIgnoreCase(langCode)) {
-                    loc = Locale.FRENCH;
+                try {
+                    String lang = "ar".equalsIgnoreCase(langCode) ? "ar" : ("fr".equalsIgnoreCase(langCode) ? "fr" : "en");
+                    Voice best = pickBestVoiceForLang(lang);
+                    if (best != null) {
+                        tts.setVoice(best);
+                    } else {
+                        Locale loc = Locale.US;
+                        if ("ar".equals(lang)) loc = new Locale("ar", "SA");
+                        else if ("fr".equals(lang)) loc = Locale.FRANCE;
+                        tts.setLanguage(loc);
+                    }
+                    tts.setSpeechRate(Math.max(0.6f, Math.min(1.4f, ttsRate)));
+                    float pitchToUse = "ar".equals(lang) ? Math.min(ttsPitch, 1.01f) : ttsPitch;
+                    tts.setPitch(Math.max(0.75f, Math.min(1.3f, pitchToUse)));
+                    tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "kbq_" + System.currentTimeMillis());
+                } catch (Exception ignored) {
+                    // Fallback gracefully
                 }
-                tts.setLanguage(loc);
-                tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "kbq_" + System.currentTimeMillis());
+            });
+        }
+
+        @JavascriptInterface
+        public void setTtsPrefs(float rate, float pitch, String langCode, String voiceName) {
+            ttsRate = Math.max(0.65f, Math.min(1.35f, rate));
+            ttsPitch = Math.max(0.8f, Math.min(1.25f, pitch));
+            if (langCode != null && !langCode.isEmpty()) {
+                String lang = "ar".equalsIgnoreCase(langCode) ? "ar" : ("fr".equalsIgnoreCase(langCode) ? "fr" : "en");
+                if (voiceName == null || voiceName.trim().isEmpty() || "auto".equalsIgnoreCase(voiceName)) {
+                    preferredVoiceByLang.remove(lang);
+                } else {
+                    preferredVoiceByLang.put(lang, voiceName.trim());
+                }
+            }
+            bestVoiceCache.clear();
+        }
+
+        @JavascriptInterface
+        public String listTtsVoices(String langCode) {
+            JSONArray out = new JSONArray();
+            if (!ttsReady || tts == null) return out.toString();
+            String lang = "ar".equalsIgnoreCase(langCode) ? "ar" : ("fr".equalsIgnoreCase(langCode) ? "fr" : "en");
+            boolean online = isNetworkAvailable();
+            try {
+                Set<Voice> voices = tts.getVoices();
+                if (voices == null) return out.toString();
+                List<Voice> matches = new ArrayList<>();
+                for (Voice v : voices) {
+                    if (scoreAndroidVoice(v, lang, online) > -400) matches.add(v);
+                }
+                Collections.sort(matches, (a, b) -> Integer.compare(
+                        scoreAndroidVoice(b, lang, online),
+                        scoreAndroidVoice(a, lang, online)
+                ));
+                int max = Math.min(matches.size(), 12);
+                for (int i = 0; i < max; i++) {
+                    Voice v = matches.get(i);
+                    JSONObject o = new JSONObject();
+                    String qTag = v.getQuality() >= Voice.QUALITY_VERY_HIGH ? "HD+"
+                            : (v.getQuality() >= Voice.QUALITY_HIGH ? "HD" : "Std");
+                    String netTag = v.isNetworkConnectionRequired() ? " · Neural" : " · Offline";
+                    String region = v.getLocale().getDisplayCountry(Locale.ENGLISH);
+                    String nice = (region != null && !region.isEmpty() ? region : lang.toUpperCase(Locale.ROOT))
+                            + " (" + qTag + netTag + ")";
+                    o.put("name", v.getName());
+                    o.put("label", nice);
+                    out.put(o);
+                }
+            } catch (Exception ignored) {
+                // Return empty list if voices cannot be enumerated
+            }
+            return out.toString();
+        }
+
+        @JavascriptInterface
+        public void openTtsSettings() {
+            runOnUiThread(() -> {
+                try {
+                    Intent intent = new Intent("com.android.settings.TTS_SETTINGS");
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    MainActivity.this.startActivity(intent);
+                } catch (Exception e) {
+                    try {
+                        Intent fallback = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
+                        fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        MainActivity.this.startActivity(fallback);
+                    } catch (Exception ignored) {
+                        // Device blocks settings launch
+                    }
+                }
             });
         }
 
