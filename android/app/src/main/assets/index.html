@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#38BDF8" />
-  <title>Kids Brain Quest v7.0.0</title>
+  <title>Kids Brain Quest v7.1.0</title>
   <style>
     :root {
       --bg-top: #E0F2FE;
@@ -222,6 +222,37 @@
     html[data-theme="dark"] .trimester-class-top, html[data-theme="space"] .trimester-class-top { color: #F1F5F9; }
     html[data-theme="dark"] .trimester-class-topics, html[data-theme="space"] .trimester-class-topics { color: #94A3B8; }
     html[data-theme="dark"] .trimester-classes-head, html[data-theme="space"] .trimester-classes-head { color: #93C5FD; }
+    .level-clear-box { margin-top: 0.46rem; padding: 0.48rem 0.62rem; border-radius: 12px; background: linear-gradient(135deg, #FEFCE8, #ECFDF5); border: 1.5px solid #86EFAC; display: flex; flex-direction: column; gap: 0.3rem; }
+    .level-clear-head { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; flex-wrap: wrap; font-size: 0.74rem; font-weight: 900; color: #166534; }
+    .level-clear-track { width: 100%; height: 9px; border-radius: 999px; background: rgba(15, 23, 42, 0.10); overflow: hidden; }
+    .level-clear-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #22C55E, #F59E0B); transition: width 0.35s ease; }
+    .trimester-class-card.is-cleared { border-color: #22C55E; background: linear-gradient(135deg, #F0FDF4, #FFFBEB); }
+    .medal-case-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.36rem; }
+    .medal-pill { padding: 0.44rem 0.25rem; border-radius: 13px; border: 1.5px solid var(--border); background: #F8FAFC; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.08rem; }
+    .medal-pill.gold { background: #FFFBEB; border-color: #F59E0B; }
+    .medal-pill.silver { background: #F8FAFC; border-color: #94A3B8; }
+    .medal-pill.bronze { background: #FFF7ED; border-color: #EA580C; }
+    .medal-pill.cleared { background: #F0FDF4; border-color: #22C55E; }
+    .medal-pill-val { font-weight: 900; font-size: 0.96rem; color: #1E293B; }
+    .medal-pill-lbl { font-size: 0.64rem; font-weight: 800; color: #64748B; }
+    .level-map-list { display: flex; flex-direction: column; gap: 0.32rem; }
+    .level-map-row { display: flex; flex-direction: column; gap: 0.22rem; padding: 0.46rem 0.6rem; border-radius: 12px; border: 1.5px solid var(--border); background: #FFFFFF; }
+    .level-map-row.is-cleared { border-color: #22C55E; background: #F0FDF4; }
+    .level-map-top { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; font-size: 0.78rem; font-weight: 900; color: #1E293B; }
+    .sticker-tier { display: inline-block; font-size: 0.62rem; font-weight: 900; padding: 0.06rem 0.34rem; border-radius: 999px; margin-inline-start: 0.22rem; vertical-align: middle; }
+    .sticker-tier.bronze { background: #FFEDD5; color: #9A3412; }
+    .sticker-tier.silver { background: #E2E8F0; color: #334155; }
+    .sticker-tier.gold { background: #FEF3C7; color: #92400E; }
+    .sticker-tier.crown { background: #F3E8FF; color: #6B21A8; }
+    html[data-theme="dark"] .level-clear-box, html[data-theme="space"] .level-clear-box { background: #0F291E; border-color: #22C55E; }
+    html[data-theme="dark"] .level-clear-head, html[data-theme="space"] .level-clear-head { color: #86EFAC; }
+    html[data-theme="dark"] .trimester-class-card.is-cleared, html[data-theme="space"] .trimester-class-card.is-cleared { background: #0F291E; border-color: #22C55E; }
+    html[data-theme="dark"] .medal-pill, html[data-theme="space"] .medal-pill,
+    html[data-theme="dark"] .level-map-row, html[data-theme="space"] .level-map-row { background: #1E293B; border-color: #334155; }
+    html[data-theme="dark"] .level-map-row.is-cleared, html[data-theme="space"] .level-map-row.is-cleared { background: #0F291E; border-color: #22C55E; }
+    html[data-theme="dark"] .medal-pill-val, html[data-theme="space"] .medal-pill-val,
+    html[data-theme="dark"] .level-map-top, html[data-theme="space"] .level-map-top { color: #F1F5F9; }
+    html[data-theme="dark"] .medal-pill-lbl, html[data-theme="space"] .medal-pill-lbl { color: #94A3B8; }
     .course-card { display: flex; flex-direction: column; gap: 0.36rem; padding: 0.72rem 0.78rem; border-radius: 16px; border: 2px solid var(--border); background: #F8FAFC; text-align: start; }
     .course-card.is-current { border-color: #2563EB; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14); }
     .course-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; }
@@ -725,6 +756,13 @@
               <button type="button" class="trimester-btn" data-trimester="t3" aria-pressed="false">🌸 T3</button>
             </div>
             <div id="syllabusPill" class="syllabus-pill" aria-live="polite">📘 Grade 1 Syllabus</div>
+            <div id="levelClearBox" class="level-clear-box" aria-live="polite">
+              <div class="level-clear-head">
+                <span id="levelClearTitle">🎯 Level Clearing: 0/5</span>
+                <span id="levelClearMedals">🥇 0 · 🥈 0 · 🥉 0</span>
+              </div>
+              <div class="level-clear-track"><div id="levelClearFill" class="level-clear-fill"></div></div>
+            </div>
             <div id="trimesterClassesWrap" class="trimester-classes-box" hidden>
               <div class="trimester-classes-head">
                 <span id="trimesterClassesTitle">📚 Dedicated Classes in this Trimester</span>
@@ -1232,13 +1270,24 @@
         <div id="leaderboardList" class="leaderboard-list"></div>
       </div>
 
-      <!-- Stickers Panel -->
+      <!-- Stickers & Medals Panel -->
       <div id="stickersPanel" style="display: none; flex-direction: column; gap: 0.65rem;">
         <div class="summary-stats">
           <div class="mini-stat"><div id="statTotalSolved" class="mini-stat-val">0</div><div id="statSolvedLbl" class="mini-stat-lbl">Solved</div></div>
           <div class="mini-stat"><div id="statAccuracy" class="mini-stat-val">0%</div><div id="statAccLbl" class="mini-stat-lbl">Accuracy</div></div>
           <div class="mini-stat"><div id="statBestStreak" class="mini-stat-val">0</div><div id="statStreakLbl" class="mini-stat-lbl">Best Streak</div></div>
         </div>
+        <div class="medal-case-grid" aria-label="Medal totals">
+          <div class="medal-pill gold"><div id="medalGoldVal" class="medal-pill-val">🥇 0</div><div id="medalGoldLbl" class="medal-pill-lbl">Gold</div></div>
+          <div class="medal-pill silver"><div id="medalSilverVal" class="medal-pill-val">🥈 0</div><div id="medalSilverLbl" class="medal-pill-lbl">Silver</div></div>
+          <div class="medal-pill bronze"><div id="medalBronzeVal" class="medal-pill-val">🥉 0</div><div id="medalBronzeLbl" class="medal-pill-lbl">Bronze</div></div>
+          <div class="medal-pill cleared"><div id="medalClearedVal" class="medal-pill-val">🎓 0/7</div><div id="medalClearedLbl" class="medal-pill-lbl">Cleared</div></div>
+        </div>
+        <div class="parent-box" style="border-color: #86EFAC;">
+          <p id="levelMapTitle" class="report-heading" style="color: #166534;">🗺️ Level Clearing Map (KG – Grade 6)</p>
+          <div id="levelMapList" class="level-map-list"></div>
+        </div>
+        <p id="achievementsHeading" class="report-heading" style="text-align: start;">🏅 Achievement Medals (0 / 30)</p>
         <div id="stickersGrid" class="stickers-grid"></div>
       </div>
 
@@ -1468,6 +1517,7 @@
           <p id="backupStatus" class="hero-sub" style="font-weight: 800;"></p>
         </div>
 
+        <button id="cleanLevelProgressBtn" type="button" class="secondary-cta" style="padding: 0.56rem; font-size: 0.84rem; border-color: #F59E0B; color: #92400E;">🧹 Clean Current Level Medals</button>
         <button id="resetProgressBtn" type="button" class="danger-link">Reset Progress</button>
       </div>
     </div>
@@ -1550,25 +1600,144 @@
       const ALL_SUBJECTS = ['math', 'islamic', 'english', 'arabic', 'french', 'science', 'world', 'logic', 'timemoney'];
       const ALL_MATH_SUBS = ['plusminus', 'missing', 'compare', 'muldiv', 'patterns', 'place'];
 
+      const MEDAL_RANK = { none: 0, bronze: 1, silver: 2, gold: 3 };
+      const MEDAL_EMOJI = { none: '', bronze: '🥉', silver: '🥈', gold: '🥇' };
+      const MEDAL_COIN_BONUS = { bronze: 5, silver: 10, gold: 20 };
+
+      function medalFromPct(pct) {
+        const n = Number(pct) || 0;
+        if (n >= 95) return 'gold';
+        if (n >= 80) return 'silver';
+        if (n >= 60) return 'bronze';
+        return 'none';
+      }
+      function classClearKey(schoolId, gradeKey, tri, subject) {
+        return `${schoolId || 'qa'}|${normalizeGrade(gradeKey)}|${tri || 'all'}|${subject}`;
+      }
+      function getBestClassRecord(player, schoolId, gradeKey, tri, subject) {
+        const map = (player && player.clearedClasses) || {};
+        const g = normalizeGrade(gradeKey);
+        const keys = tri === 'all'
+          ? ['all', 't1', 't2', 't3'].map(k => classClearKey(schoolId, g, k, subject))
+          : [classClearKey(schoolId, g, tri, subject), classClearKey(schoolId, g, 'all', subject)];
+        let best = null;
+        for (const k of keys) {
+          const rec = map[k];
+          if (!rec) continue;
+          if (!best || (MEDAL_RANK[rec.medal] || 0) > (MEDAL_RANK[best.medal] || 0)
+            || ((MEDAL_RANK[rec.medal] || 0) === (MEDAL_RANK[best.medal] || 0) && (rec.bestPct || 0) > (best.bestPct || 0))) {
+            best = rec;
+          }
+        }
+        return best;
+      }
+      function recordClassClear(player, schoolId, gradeKey, tri, subject, pct) {
+        if (!player || !subject || subject === 'all' || subject === 'custom' || subject === 'ai') {
+          return { cleared: false, upgraded: false, medal: 'none', bonusCoins: 0 };
+        }
+        const medal = medalFromPct(pct);
+        if (medal === 'none') return { cleared: false, upgraded: false, medal: 'none', bonusCoins: 0 };
+        if (!player.clearedClasses || typeof player.clearedClasses !== 'object') player.clearedClasses = {};
+        const key = classClearKey(schoolId, gradeKey, tri, subject);
+        const prev = player.clearedClasses[key];
+        const prevRank = prev ? (MEDAL_RANK[prev.medal] || 0) : 0;
+        const newRank = MEDAL_RANK[medal] || 0;
+        const upgraded = newRank > prevRank;
+        const bestMedal = upgraded ? medal : (prev ? prev.medal : medal);
+        const bestPct = Math.max(prev ? (prev.bestPct || 0) : 0, Math.round(pct));
+        player.clearedClasses[key] = {
+          medal: bestMedal,
+          bestPct,
+          clears: (prev ? (prev.clears || 0) : 0) + 1,
+          lastCleared: todayISO()
+        };
+        let bonusCoins = 0;
+        if (upgraded) {
+          bonusCoins = MEDAL_COIN_BONUS[medal] || 5;
+          player.starCoins = (player.starCoins || 0) + bonusCoins;
+        }
+        return { cleared: true, upgraded, medal: bestMedal, bonusCoins };
+      }
+      function getTrimesterClearProgress(player, schoolId, gradeKey, tri = 'all') {
+        const g = normalizeGrade(gradeKey);
+        const mand = typeof window.getTrimesterMandatorySubjects === 'function'
+          ? window.getTrimesterMandatorySubjects(schoolId, g, tri)
+          : (typeof window.getMandatorySubjects === 'function' ? window.getMandatorySubjects(schoolId, g) : ALL_SUBJECTS);
+        let cleared = 0, minRank = 3, gold = 0, silver = 0, bronze = 0;
+        for (const sub of mand) {
+          const rec = getBestClassRecord(player, schoolId, g, tri, sub);
+          if (rec && (MEDAL_RANK[rec.medal] || 0) > 0) {
+            cleared++;
+            const rk = MEDAL_RANK[rec.medal] || 1;
+            if (rk < minRank) minRank = rk;
+            if (rec.medal === 'gold') gold++;
+            else if (rec.medal === 'silver') silver++;
+            else bronze++;
+          } else {
+            minRank = 0;
+          }
+        }
+        const total = mand.length || 1;
+        const isCleared = cleared >= total;
+        const medal = !isCleared ? 'none' : (minRank >= 3 ? 'gold' : minRank >= 2 ? 'silver' : 'bronze');
+        return { cleared, total, pct: Math.round((cleared / total) * 100), isCleared, medal, gold, silver, bronze };
+      }
+      function getPlayerMedalTotals(player, schoolId = (typeof store !== 'undefined' && store.schoolSystem) || 'qa') {
+        const map = (player && player.clearedClasses) || {};
+        let gold = 0, silver = 0, bronze = 0;
+        for (const rec of Object.values(map)) {
+          if (!rec) continue;
+          if (rec.medal === 'gold') gold++;
+          else if (rec.medal === 'silver') silver++;
+          else if (rec.medal === 'bronze') bronze++;
+        }
+        let clearedTrimesters = 0, clearedFullYearGrades = 0, clearedGrades = 0;
+        for (const g of GRADE_ORDER) {
+          const gProg = getTrimesterClearProgress(player, schoolId, g, 'all');
+          if (gProg.isCleared) clearedGrades++;
+          let triCount = 0;
+          for (const tKey of ['t1', 't2', 't3']) {
+            if (getTrimesterClearProgress(player, schoolId, g, tKey).isCleared) {
+              clearedTrimesters++;
+              triCount++;
+            }
+          }
+          if (triCount === 3) clearedFullYearGrades++;
+        }
+        return { gold, silver, bronze, totalClears: gold + silver + bronze, clearedTrimesters, clearedFullYearGrades, clearedGrades };
+      }
+
       const STICKERS = [
-        { id: 'first_star',  emoji: '⭐', check: p => p.totalSolved >= 1 },
-        { id: 'streak_5',    emoji: '🔥', check: p => p.bestStreak >= 5 },
-        { id: 'streak_10',   emoji: '⚡', check: p => p.bestStreak >= 10 },
-        { id: 'exam_ace',    emoji: '📝', check: p => (p.bestExamPct || 0) >= 90 },
-        { id: 'daily_champ', emoji: '📅', check: p => (p.dailyCompletedCount || 0) >= 1 },
-        { id: 'speed_120',   emoji: '⏱️', check: p => Math.max(...Object.values(p.bestChallenge)) >= 120 },
-        { id: 'champ_260',   emoji: '🥇', check: p => Math.max(...Object.values(p.bestChallenge)) >= 260 },
-        { id: 'math_pro',    emoji: '🔢', check: p => (p.subjectSolved.math || 0) >= 15 },
-        { id: 'islamic_pro', emoji: '☪️', check: p => (p.subjectSolved.islamic || 0) >= 10 },
-        { id: 'eng_pro',     emoji: '📚', check: p => (p.subjectSolved.english || 0) >= 10 },
-        { id: 'ar_pro',      emoji: '🕌', check: p => (p.subjectSolved.arabic || 0) >= 10 },
-        { id: 'fr_pro',      emoji: '🥖', check: p => (p.subjectSolved.french || 0) >= 10 },
-        { id: 'sci_pro',     emoji: '🔬', check: p => (p.subjectSolved.science || 0) >= 10 },
-        { id: 'world_pro',   emoji: '🌍', check: p => (p.subjectSolved.world || 0) >= 10 },
-        { id: 'logic_pro',   emoji: '🤖', check: p => (p.subjectSolved.logic || 0) >= 10 },
-        { id: 'time_pro',    emoji: '⏰', check: p => (p.subjectSolved.timemoney || 0) >= 10 },
-        { id: 'polyglot',    emoji: '🌐', check: p => (p.subjectSolved.english || 0) >= 1 && (p.subjectSolved.arabic || 0) >= 1 && (p.subjectSolved.french || 0) >= 1 },
-        { id: 'star_50',     emoji: '🌈', check: p => p.totalStars >= 50 }
+        { id: 'first_star',      emoji: '⭐', tier: 'bronze', check: p => p.totalSolved >= 1 },
+        { id: 'first_clear',     emoji: '🥉', tier: 'bronze', check: p => getPlayerMedalTotals(p).totalClears >= 1 },
+        { id: 'gold_first',      emoji: '🥇', tier: 'gold',   check: p => getPlayerMedalTotals(p).gold >= 1 },
+        { id: 'gold_5',          emoji: '🏅', tier: 'gold',   check: p => getPlayerMedalTotals(p).gold >= 5 },
+        { id: 'gold_15',         emoji: '👑', tier: 'crown',  check: p => getPlayerMedalTotals(p).gold >= 15 },
+        { id: 'trimester_clear', emoji: '🍂', tier: 'silver', check: p => getPlayerMedalTotals(p).clearedTrimesters >= 1 },
+        { id: 'trimester_3',     emoji: '🌸', tier: 'gold',   check: p => getPlayerMedalTotals(p).clearedFullYearGrades >= 1 },
+        { id: 'level_clear_1',   emoji: '🎓', tier: 'gold',   check: p => getPlayerMedalTotals(p).clearedGrades >= 1 },
+        { id: 'level_clear_3',   emoji: '🚀', tier: 'crown',  check: p => getPlayerMedalTotals(p).clearedGrades >= 3 },
+        { id: 'perfect_3',       emoji: '💎', tier: 'gold',   check: p => (p.perfectRounds || 0) >= 3 },
+        { id: 'streak_5',        emoji: '🔥', tier: 'bronze', check: p => p.bestStreak >= 5 },
+        { id: 'streak_10',       emoji: '⚡', tier: 'silver', check: p => p.bestStreak >= 10 },
+        { id: 'day_streak_3',    emoji: '📆', tier: 'bronze', check: p => (p.dayStreak || 0) >= 3 },
+        { id: 'day_streak_7',    emoji: '🗓️', tier: 'gold',   check: p => (p.dayStreak || 0) >= 7 },
+        { id: 'exam_ace',        emoji: '📝', tier: 'gold',   check: p => (p.bestExamPct || 0) >= 90 },
+        { id: 'daily_champ',     emoji: '📅', tier: 'bronze', check: p => (p.dailyCompletedCount || 0) >= 1 },
+        { id: 'speed_120',       emoji: '⏱️', tier: 'silver', check: p => Math.max(...Object.values(p.bestChallenge)) >= 120 },
+        { id: 'champ_260',       emoji: '🏆', tier: 'crown',  check: p => Math.max(...Object.values(p.bestChallenge)) >= 260 },
+        { id: 'math_pro',        emoji: '🔢', tier: 'silver', check: p => (p.subjectSolved.math || 0) >= 15 },
+        { id: 'islamic_pro',     emoji: '☪️', tier: 'silver', check: p => (p.subjectSolved.islamic || 0) >= 10 },
+        { id: 'eng_pro',         emoji: '📚', tier: 'silver', check: p => (p.subjectSolved.english || 0) >= 10 },
+        { id: 'ar_pro',          emoji: '🕌', tier: 'silver', check: p => (p.subjectSolved.arabic || 0) >= 10 },
+        { id: 'fr_pro',          emoji: '🥖', tier: 'silver', check: p => (p.subjectSolved.french || 0) >= 10 },
+        { id: 'sci_pro',         emoji: '🔬', tier: 'silver', check: p => (p.subjectSolved.science || 0) >= 10 },
+        { id: 'world_pro',       emoji: '🌍', tier: 'silver', check: p => (p.subjectSolved.world || 0) >= 10 },
+        { id: 'logic_pro',       emoji: '🤖', tier: 'silver', check: p => (p.subjectSolved.logic || 0) >= 10 },
+        { id: 'time_pro',        emoji: '⏰', tier: 'silver', check: p => (p.subjectSolved.timemoney || 0) >= 10 },
+        { id: 'polyglot',        emoji: '🌐', tier: 'gold',   check: p => (p.subjectSolved.english || 0) >= 1 && (p.subjectSolved.arabic || 0) >= 1 && (p.subjectSolved.french || 0) >= 1 },
+        { id: 'star_50',         emoji: '🌈', tier: 'silver', check: p => p.totalStars >= 50 },
+        { id: 'star_200',        emoji: '🌟', tier: 'crown',  check: p => p.totalStars >= 200 }
       ];
 
       function todayISO() {
@@ -1590,6 +1759,7 @@
           perfectRounds: 0, bestExamPct: 0, dailyCompletedCount: 0,
           lastActiveDate: '', todaySolved: 0, dayStreak: 0,
           subjectSolved: {}, subjectAttempts: {},
+          clearedClasses: {},
           wrongBank: [],
           examHistory: [],
           bestChallenge: { kg: 0, g1: 0, g2: 0, g3: 0, g4: 0, g5: 0, g6: 0 },
@@ -1610,6 +1780,7 @@
           starCoins: typeof p.starCoins === 'number' ? p.starCoins : (Number(p.totalStars) || 0),
           subjectSolved: (p.subjectSolved && typeof p.subjectSolved === 'object') ? { ...p.subjectSolved } : {},
           subjectAttempts: (p.subjectAttempts && typeof p.subjectAttempts === 'object') ? { ...p.subjectAttempts } : {},
+          clearedClasses: (p.clearedClasses && typeof p.clearedClasses === 'object') ? { ...p.clearedClasses } : {},
           wrongBank: Array.isArray(p.wrongBank) ? p.wrongBank.slice(0, 30) : [],
           examHistory: Array.isArray(p.examHistory) ? p.examHistory.slice(0, 10) : [],
           bestChallenge: {
@@ -2156,6 +2327,7 @@
         unlockBuyBtn: $('unlockBuyBtn'), unlockRestoreBtn: $('unlockRestoreBtn'), unlockLaterBtn: $('unlockLaterBtn'),
         schoolHomeLbl: $('schoolHomeLbl'), schoolParentLbl: $('schoolParentLbl'), schoolParentSelect: $('schoolParentSelect'),
         syllabusPill: $('syllabusPill'), openCourseGuideBtn: $('openCourseGuideBtn'), parentCourseGuideBtn: $('parentCourseGuideBtn'),
+        levelClearBox: $('levelClearBox'), levelClearTitle: $('levelClearTitle'), levelClearMedals: $('levelClearMedals'), levelClearFill: $('levelClearFill'),
         trimesterClassesWrap: $('trimesterClassesWrap'), trimesterClassesTitle: $('trimesterClassesTitle'),
         trimesterTermNote: $('trimesterTermNote'), trimesterClassesGrid: $('trimesterClassesGrid'),
         subjectPager: $('subjectPager'), pageMandatoryBtn: $('pageMandatoryBtn'), pageOtherBtn: $('pageOtherBtn'), subjectPageHint: $('subjectPageHint'),
@@ -2219,7 +2391,11 @@
         leaderboardPanel: $('leaderboardPanel'), stickersPanel: $('stickersPanel'), shopPanel: $('shopPanel'), parentPanel: $('parentPanel'),
         leaderboardList: $('leaderboardList'), statTotalSolved: $('statTotalSolved'), statSolvedLbl: $('statSolvedLbl'),
         statAccuracy: $('statAccuracy'), statAccLbl: $('statAccLbl'), statBestStreak: $('statBestStreak'), statStreakLbl: $('statStreakLbl'),
-        stickersGrid: $('stickersGrid'), shopCoinsBanner: $('shopCoinsBanner'), shopThemesTitle: $('shopThemesTitle'),
+        stickersGrid: $('stickersGrid'), medalGoldVal: $('medalGoldVal'), medalGoldLbl: $('medalGoldLbl'),
+        medalSilverVal: $('medalSilverVal'), medalSilverLbl: $('medalSilverLbl'), medalBronzeVal: $('medalBronzeVal'),
+        medalBronzeLbl: $('medalBronzeLbl'), medalClearedVal: $('medalClearedVal'), medalClearedLbl: $('medalClearedLbl'),
+        levelMapTitle: $('levelMapTitle'), levelMapList: $('levelMapList'), achievementsHeading: $('achievementsHeading'),
+        shopCoinsBanner: $('shopCoinsBanner'), shopThemesTitle: $('shopThemesTitle'),
         shopThemesGrid: $('shopThemesGrid'), shopAvatarsTitle: $('shopAvatarsTitle'), shopAvatarsGrid: $('shopAvatarsGrid'), shopStatus: $('shopStatus'),
         parentSettingsLbl: $('parentSettingsLbl'), currencyLbl: $('currencyLbl'), dailyGoalLbl: $('dailyGoalLbl'),
         autoReadLbl: $('autoReadLbl'), autoReadToggleBtn: $('autoReadToggleBtn'), adaptiveLbl: $('adaptiveLbl'), adaptiveToggleBtn: $('adaptiveToggleBtn'),
@@ -2237,7 +2413,7 @@
         needsPracticeLbl: $('needsPracticeLbl'), needsPracticeVal: $('needsPracticeVal'), masteryList: $('masteryList'),
         parentHistoryLbl: $('parentHistoryLbl'), examHistoryList: $('examHistoryList'),
         backupTitleLbl: $('backupTitleLbl'), backupTextarea: $('backupTextarea'), copyBackupBtn: $('copyBackupBtn'),
-        restoreBackupBtn: $('restoreBackupBtn'), backupStatus: $('backupStatus'), resetProgressBtn: $('resetProgressBtn'),
+        restoreBackupBtn: $('restoreBackupBtn'), backupStatus: $('backupStatus'), cleanLevelProgressBtn: $('cleanLevelProgressBtn'), resetProgressBtn: $('resetProgressBtn'),
         parentGateDialog: $('parentGateDialog'), gateTitleLbl: $('gateTitleLbl'), gatePromptLbl: $('gatePromptLbl'),
         gateAnswerInput: $('gateAnswerInput'), gateErrLbl: $('gateErrLbl'), gateConfirmBtn: $('gateConfirmBtn'),
         confettiLayer: $('confettiLayer')
@@ -3173,8 +3349,10 @@
         for (const k of GRADE_ORDER) {
           const nEl = document.querySelector(`[data-i18n-age="${k}"]`);
           const sEl = document.querySelector(`[data-i18n-agesub="${k}"]`);
-          if (nEl) nEl.textContent = gradeLabel(k);
-          if (sEl) sEl.textContent = gradeAgeTag(k);
+          const gProg = getTrimesterClearProgress(p, store.schoolSystem, k, 'all');
+          const gBadge = gProg.isCleared ? ` ${MEDAL_EMOJI[gProg.medal]}` : (gProg.cleared > 0 ? ` · ${gProg.cleared}/${gProg.total}` : '');
+          if (nEl) nEl.textContent = `${gradeLabel(k)}${gProg.isCleared ? ' ' + MEDAL_EMOJI[gProg.medal] : ''}`;
+          if (sEl) sEl.textContent = `${gradeAgeTag(k)}${!gProg.isCleared && gProg.cleared > 0 ? ' · ' + gProg.cleared + '/' + gProg.total : (gProg.isCleared ? ' ✓' : '')}`;
         }
         document.querySelectorAll('[data-age]').forEach(b => {
           b.setAttribute('aria-pressed', String(b.dataset.age === state.ageLevel));
@@ -3182,9 +3360,11 @@
         });
         document.querySelectorAll('[data-trimester]').forEach(b => {
           const tri = b.dataset.trimester;
+          const triProg = getTrimesterClearProgress(p, store.schoolSystem, state.ageLevel, tri);
+          const triMed = triProg.isCleared ? ` ${MEDAL_EMOJI[triProg.medal]}` : '';
           if (typeof window.getTermMeta === 'function') {
             const tm = window.getTermMeta(store.schoolSystem, tri, store.lang);
-            b.textContent = `${tm.icon} ${tm.short}`;
+            b.textContent = `${tm.icon} ${tm.short}${triMed}`;
           }
           b.setAttribute('aria-pressed', String(tri === state.trimester));
         });
@@ -3194,6 +3374,18 @@
           } else if (typeof window.describeGradeRule === 'function') {
             els.syllabusPill.textContent = window.describeGradeRule(store.schoolSystem, state.ageLevel, store.lang);
           }
+        }
+        if (els.levelClearBox && els.levelClearTitle && els.levelClearMedals && els.levelClearFill) {
+          const prog = getTrimesterClearProgress(p, store.schoolSystem, state.ageLevel, state.trimester);
+          const isAr = store.lang === 'ar', isFr = store.lang === 'fr';
+          const clearedTag = prog.isCleared
+            ? (isAr ? `🏆 المستوى مكتمل! ${MEDAL_EMOJI[prog.medal]}` : isFr ? `🏆 Niveau validé ! ${MEDAL_EMOJI[prog.medal]}` : `🏆 Level Cleared! ${MEDAL_EMOJI[prog.medal]}`)
+            : (isAr ? `🎯 تقدّم الاجتياز: ${prog.cleared}/${prog.total} حصص (${prog.pct}%)`
+              : isFr ? `🎯 Progression : ${prog.cleared}/${prog.total} cours validés (${prog.pct} %)`
+                : `🎯 Level Clearing: ${prog.cleared}/${prog.total} classes (${prog.pct}%)`);
+          els.levelClearTitle.textContent = clearedTag;
+          els.levelClearMedals.textContent = `🥇 ${prog.gold} · 🥈 ${prog.silver} · 🥉 ${prog.bronze}`;
+          els.levelClearFill.style.width = `${prog.pct}%`;
         }
         if (els.trimesterClassesWrap && els.trimesterClassesGrid && typeof window.getTrimesterClasses === 'function') {
           const showTriClasses = state.trimester === 't1' || state.trimester === 't2' || state.trimester === 't3';
@@ -3211,11 +3403,14 @@
             classes.forEach(cls => {
               const isSelected = state.subject === cls.subject
                 && (!cls.subFocus || (cls.subject === 'math' && state.mathSub === cls.subFocus) || (cls.subject === 'islamic' && state.islamicSub === cls.subFocus));
+              const rec = getBestClassRecord(p, store.schoolSystem, state.ageLevel, state.trimester, cls.subject);
+              const isCleared = Boolean(rec && (MEDAL_RANK[rec.medal] || 0) > 0);
+              const rightBadge = isCleared ? `${MEDAL_EMOJI[rec.medal]} ${rec.bestPct}%` : (isSelected ? '✓' : '▶');
               const btn = document.createElement('button');
               btn.type = 'button';
-              btn.className = `trimester-class-card${isSelected ? ' is-selected' : ''}`;
+              btn.className = `trimester-class-card${isSelected ? ' is-selected' : ''}${isCleared ? ' is-cleared' : ''}`;
               btn.innerHTML = `
-                <div class="trimester-class-top"><span>${cls.icon} ${escapeHtml(cls.title)}</span><span aria-hidden="true">${isSelected ? '✓' : '▶'}</span></div>
+                <div class="trimester-class-top"><span>${cls.icon} ${escapeHtml(cls.title)}</span><span aria-hidden="true">${escapeHtml(rightBadge)}</span></div>
                 <div class="trimester-class-topics">${escapeHtml(cls.topics)}</div>
               `;
               btn.addEventListener('click', () => {
@@ -4334,6 +4529,55 @@
           };
         }
 
+        const prevTriCleared = getTrimesterClearProgress(p, store.schoolSystem, state.ageLevel, state.trimester).isCleared;
+        const prevGradeCleared = getTrimesterClearProgress(p, store.schoolSystem, state.ageLevel, 'all').isCleared;
+        const clearNotices = [];
+        let medalBonusTotal = 0;
+
+        if (mode === 'quest' && totalQ >= 5) {
+          const pct = Math.round((state.roundFirstTry / totalQ) * 100);
+          const res = recordClassClear(p, store.schoolSystem, state.ageLevel, state.trimester, state.subject, pct);
+          if (res.cleared) {
+            medalBonusTotal += res.bonusCoins;
+            const mLbl = res.medal === 'gold' ? '🥇 Gold' : res.medal === 'silver' ? '🥈 Silver' : '🥉 Bronze';
+            clearNotices.push(res.upgraded ? `${mLbl} Medal! (+${res.bonusCoins} 🪙)` : `${mLbl} Cleared (${pct}%)`);
+          }
+        } else if (mode === 'challenge' && state.roundSolvedCount >= 5) {
+          const synthPct = state.roundSolvedCount >= 15 ? 98 : state.roundSolvedCount >= 10 ? 85 : 68;
+          const res = recordClassClear(p, store.schoolSystem, state.ageLevel, state.trimester, state.subject, synthPct);
+          if (res.cleared && res.upgraded) {
+            medalBonusTotal += res.bonusCoins;
+            const mLbl = res.medal === 'gold' ? '🥇 Gold' : res.medal === 'silver' ? '🥈 Silver' : '🥉 Bronze';
+            clearNotices.push(`${mLbl} Medal! (+${res.bonusCoins} 🪙)`);
+          }
+        } else if (mode === 'exam') {
+          let upgradedCount = 0;
+          let bestMed = 'none';
+          for (const [subj, rec] of Object.entries(state.examBySubject)) {
+            const spct = rec.total > 0 ? Math.round((rec.correct / rec.total) * 100) : 0;
+            const effPct = Math.max(spct, examPct >= 60 ? 60 : 0);
+            const res = recordClassClear(p, store.schoolSystem, state.ageLevel, state.trimester, subj, effPct);
+            if (res.cleared) {
+              medalBonusTotal += res.bonusCoins;
+              if (res.upgraded) upgradedCount++;
+              if ((MEDAL_RANK[res.medal] || 0) > (MEDAL_RANK[bestMed] || 0)) bestMed = res.medal;
+            }
+          }
+          if (upgradedCount > 0 && bestMed !== 'none') {
+            clearNotices.push(`${MEDAL_EMOJI[bestMed]} ${upgradedCount} Class Medal${upgradedCount > 1 ? 's' : ''} Earned! (+${medalBonusTotal} 🪙)`);
+          }
+        }
+
+        const nowTriProg = getTrimesterClearProgress(p, store.schoolSystem, state.ageLevel, state.trimester);
+        const nowGradeProg = getTrimesterClearProgress(p, store.schoolSystem, state.ageLevel, 'all');
+        if (!prevTriCleared && nowTriProg.isCleared && state.trimester !== 'all') {
+          const tm = window.getTermMeta ? window.getTermMeta(store.schoolSystem, state.trimester, store.lang) : { short: state.trimester.toUpperCase() };
+          clearNotices.push(`🎊 ${tm.short} Cleared! ${MEDAL_EMOJI[nowTriProg.medal]}`);
+        }
+        if (!prevGradeCleared && nowGradeProg.isCleared) {
+          clearNotices.push(`👑 ${gradeLabel(state.ageLevel)} Level Cleared! ${MEDAL_EMOJI[nowGradeProg.medal]}`);
+        }
+
         const newly = checkNewStickers(p); persistStore(); applyLanguageAndUI();
 
         els.examGradeBadge.hidden = mode !== 'exam';
@@ -4356,8 +4600,9 @@
           els.examBreakdownList.innerHTML = '';
           for (const [subj, rec] of Object.entries(state.examBySubject)) {
             const pct = Math.round((rec.correct / rec.total) * 100);
+            const mEmoji = MEDAL_EMOJI[medalFromPct(pct)];
             const row = document.createElement('div'); row.className = 'subj-bar-row';
-            row.innerHTML = `<span>${SUBJ_ICONS[subj] || ''} ${escapeHtml(t.subjects[subj].name)}</span><span>${rec.correct}/${rec.total} (${pct}%)</span>`;
+            row.innerHTML = `<span>${SUBJ_ICONS[subj] || ''} ${escapeHtml(t.subjects[subj].name)}</span><span>${mEmoji ? mEmoji + ' ' : ''}${rec.correct}/${rec.total} (${pct}%)</span>`;
             els.examBreakdownList.appendChild(row);
           }
 
@@ -4402,6 +4647,7 @@
         }
 
         const banners = [];
+        if (clearNotices.length > 0) banners.push(...clearNotices);
         if (isNewRecord) banners.push(t.newRecord(state.challengeScore));
         if (newly.length > 0) banners.push(`${t.unlockedPrefix} ${newly.map(s => `${s.emoji} ${t.stickers[s.id][0]}`).join(', ')}`);
         if (banners.length > 0) { els.newBadgeBanner.textContent = banners.join(' · '); els.newBadgeBanner.hidden = false; }
@@ -4702,12 +4948,72 @@
           els.statTotalSolved.textContent = String(p.totalSolved);
           els.statAccuracy.textContent = `${p.totalAttempts > 0 ? Math.round((p.totalSolved / p.totalAttempts) * 100) : 0}%`;
           els.statBestStreak.textContent = String(p.bestStreak);
+
+          const isAr = store.lang === 'ar', isFr = store.lang === 'fr';
+          const totals = getPlayerMedalTotals(p, store.schoolSystem);
+          if (els.medalGoldVal) els.medalGoldVal.textContent = `🥇 ${totals.gold}`;
+          if (els.medalSilverVal) els.medalSilverVal.textContent = `🥈 ${totals.silver}`;
+          if (els.medalBronzeVal) els.medalBronzeVal.textContent = `🥉 ${totals.bronze}`;
+          if (els.medalClearedVal) els.medalClearedVal.textContent = `🎓 ${totals.clearedGrades}/${GRADE_ORDER.length}`;
+          if (els.medalGoldLbl) els.medalGoldLbl.textContent = isAr ? 'ذهبية' : isFr ? 'Or' : 'Gold';
+          if (els.medalSilverLbl) els.medalSilverLbl.textContent = isAr ? 'فضية' : isFr ? 'Argent' : 'Silver';
+          if (els.medalBronzeLbl) els.medalBronzeLbl.textContent = isAr ? 'برونزية' : isFr ? 'Bronze' : 'Bronze';
+          if (els.medalClearedLbl) els.medalClearedLbl.textContent = isAr ? 'أقسام مجتازة' : isFr ? 'Niveaux validés' : 'Cleared';
+
+          if (els.levelMapTitle) {
+            els.levelMapTitle.textContent = isAr
+              ? '🗺️ خريطة اجتياز المستويات (التحضيري – السنة 6)'
+              : isFr ? '🗺️ Carte de progression des niveaux (Mat. – 6ème)'
+                : '🗺️ Level Clearing Map (KG – Grade 6)';
+          }
+          if (els.levelMapList) {
+            els.levelMapList.innerHTML = '';
+            for (const g of GRADE_ORDER) {
+              const prog = getTrimesterClearProgress(p, store.schoolSystem, g, 'all');
+              const triTags = ['t1', 't2', 't3'].map((tk, idx) => {
+                const tp = getTrimesterClearProgress(p, store.schoolSystem, g, tk);
+                const tLbl = isAr ? `ث${idx + 1}` : `T${idx + 1}`;
+                return tp.isCleared ? `${tLbl} ${MEDAL_EMOJI[tp.medal]}` : `${tLbl} ${tp.cleared}/${tp.total}`;
+              }).join(' · ');
+              const row = document.createElement('div');
+              row.className = `level-map-row${prog.isCleared ? ' is-cleared' : ''}`;
+              const medalBadge = prog.isCleared ? `${MEDAL_EMOJI[prog.medal]} ${prog.cleared}/${prog.total}` : `${prog.cleared}/${prog.total} (${prog.pct}%)`;
+              row.innerHTML = `
+                <div class="level-map-top">
+                  <span>${escapeHtml(gradeLabel(g))} <span style="font-weight:700;opacity:0.75;">(${escapeHtml(gradeAgeTag(g))})</span></span>
+                  <span>${escapeHtml(medalBadge)}</span>
+                </div>
+                <div class="level-clear-track"><div class="level-clear-fill" style="width:${prog.pct}%;"></div></div>
+                <div style="font-size:0.68rem;font-weight:800;color:var(--ink-muted);display:flex;justify-content:space-between;gap:0.3rem;flex-wrap:wrap;">
+                  <span>${escapeHtml(triTags)}</span>
+                  <span>🥇${prog.gold} 🥈${prog.silver} 🥉${prog.bronze}</span>
+                </div>`;
+              els.levelMapList.appendChild(row);
+            }
+          }
+
+          const tierLabels = {
+            bronze: isAr ? 'برونزي' : isFr ? 'Bronze' : 'Bronze',
+            silver: isAr ? 'فضي' : isFr ? 'Argent' : 'Silver',
+            gold: isAr ? 'ذهبي' : isFr ? 'Or' : 'Gold',
+            crown: isAr ? 'تاج' : isFr ? 'Couronne' : 'Crown'
+          };
+          const unlockedCount = STICKERS.filter(st => p.unlockedStickers.includes(st.id)).length;
+          if (els.achievementsHeading) {
+            els.achievementsHeading.textContent = isAr
+              ? `🏅 أوسمة وميداليات الإنجاز (${unlockedCount} / ${STICKERS.length})`
+              : isFr ? `🏅 Médailles & Badges de réussite (${unlockedCount} / ${STICKERS.length})`
+                : `🏅 Achievement Medals (${unlockedCount} / ${STICKERS.length})`;
+          }
+
           els.stickersGrid.innerHTML = '';
           for (const st of STICKERS) {
             const unlocked = p.unlockedStickers.includes(st.id);
             const [sName, sGoal] = t.stickers[st.id] || [st.id, ''];
+            const tier = st.tier || 'bronze';
+            const tierTxt = tierLabels[tier] || tier;
             const item = document.createElement('div'); item.className = `sticker-item ${unlocked ? 'unlocked' : 'locked'}`;
-            item.innerHTML = `<span class="sticker-emoji" aria-hidden="true">${unlocked ? st.emoji : '🔒'}</span><div><div class="sticker-name">${escapeHtml(sName)}</div><div class="sticker-goal">${escapeHtml(sGoal)}</div></div>`;
+            item.innerHTML = `<span class="sticker-emoji" aria-hidden="true">${unlocked ? st.emoji : '🔒'}</span><div><div class="sticker-name">${escapeHtml(sName)}<span class="sticker-tier ${tier}">${escapeHtml(tierTxt)}</span></div><div class="sticker-goal">${escapeHtml(sGoal)}</div></div>`;
             els.stickersGrid.appendChild(item);
           }
         } else if (tab === 'shop') {
@@ -4778,6 +5084,13 @@
           const safeExport = { ...store, geminiKey: '', firebaseWebApiKey: '', parentAccount: { email: '', uid: '', verified: false, idToken: '', refreshToken: '' } };
           els.backupTextarea.value = JSON.stringify(safeExport);
           els.backupStatus.textContent = '';
+          if (els.cleanLevelProgressBtn) {
+            const gLbl = gradeLabel(state.ageLevel);
+            els.cleanLevelProgressBtn.textContent = store.lang === 'ar'
+              ? `🧹 مسح ميداليات القسم الحالي (${gLbl})`
+              : store.lang === 'fr' ? `🧹 Nettoyer les médailles du niveau (${gLbl})`
+                : `🧹 Clean Current Level Medals (${gLbl})`;
+          }
           els.resetProgressBtn.textContent = t.resetBtn(p.name);
         }
       }
@@ -5455,6 +5768,36 @@
           els.backupStatus.textContent = T().restoreOk;
         } catch { els.backupStatus.textContent = T().restoreBad; }
       });
+
+      if (els.cleanLevelProgressBtn) {
+        els.cleanLevelProgressBtn.addEventListener('click', () => {
+          SFX.tap();
+          openParentGate(() => {
+            const p = activePlayer();
+            const prefix = `${store.schoolSystem || 'qa'}|${normalizeGrade(state.ageLevel)}|`;
+            let removed = 0;
+            if (p.clearedClasses && typeof p.clearedClasses === 'object') {
+              for (const k of Object.keys(p.clearedClasses)) {
+                if (k.startsWith(prefix)) {
+                  delete p.clearedClasses[k];
+                  removed++;
+                }
+              }
+            }
+            persistStore();
+            applyLanguageAndUI();
+            renderTrophiesContent();
+            const gLbl = gradeLabel(state.ageLevel);
+            if (els.backupStatus) {
+              els.backupStatus.textContent = store.lang === 'ar'
+                ? `🧹 تم مسح ${removed} ميدالية من قسم ${gLbl} (مع الحفاظ على النجوم والأوسمة وبقية الأقسام).`
+                : store.lang === 'fr'
+                  ? `🧹 ${removed} médaille(s) nettoyée(s) pour ${gLbl} (étoiles, badges et autres niveaux conservés).`
+                  : `🧹 Cleaned ${removed} medal(s) from ${gLbl} (stars, achievement badges & other levels kept).`;
+            }
+          });
+        });
+      }
 
       els.resetProgressBtn.addEventListener('click', () => {
         SFX.tap();

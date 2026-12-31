@@ -193,7 +193,19 @@ window.QUEST_I18N = {
       logic_pro: ['Code & Logic Pro', 'Solve 10 Logic'],
       time_pro: ['Clock & Coin Pro', 'Solve 10 Time/Money'],
       polyglot: ['Trilingual Star', 'EN + AR + FR'],
-      star_50: ['Rainbow Genius', 'Collect 50 stars']
+      star_50: ['Rainbow Genius', 'Collect 50 stars'],
+      first_clear: ['First Class Cleared', 'Clear any class at 60%+'],
+      gold_first: ['First Gold Medal', 'Clear any class at 95%+'],
+      gold_5: ['Gold Collector', 'Earn 5 Gold Medals'],
+      gold_15: ['Gold Legend', 'Earn 15 Gold Medals'],
+      trimester_clear: ['Trimester Champion', 'Clear all classes in a Trimester'],
+      trimester_3: ['Full Year Scholar', 'Clear T1, T2 & T3 in a grade'],
+      level_clear_1: ['Level Cleared!', 'Clear every mandatory class of a grade'],
+      level_clear_3: ['3 Grades Master', 'Clear 3 full Grade Levels'],
+      perfect_3: ['Flawless Trio', 'Complete 3 perfect 100% rounds'],
+      day_streak_3: ['3-Day Learner', 'Practice 3 days in a row'],
+      day_streak_7: ['7-Day Hero', 'Practice 7 days in a row'],
+      star_200: ['200-Star Legend', 'Collect 200 total stars']
     },
     mathLabels: {
       add: 'Addition', sub: 'Subtraction', missing: 'Missing Number', compare: 'Compare (<, =, >)',
@@ -484,7 +496,19 @@ window.QUEST_I18N = {
       logic_pro: ['مبرمج ذكي', '10 ألغاز ذكاء وبرمجة'],
       time_pro: ['خبير الساعة', '10 وقت ومال'],
       polyglot: ['ثلاثي اللغات', 'عربي + إنجليزي + فرنسي'],
-      star_50: ['عبقري قوس قزح', 'جمع 50 نجمة']
+      star_50: ['عبقري قوس قزح', 'جمع 50 نجمة'],
+      first_clear: ['أول حصة مكتملة', 'اجتياز أي حصة بنسبة 60%+'],
+      gold_first: ['أول ميدالية ذهبية', 'اجتياز حصة بنسبة 95%+'],
+      gold_5: ['جامع الذهب', 'حصد 5 ميداليات ذهبية'],
+      gold_15: ['أسطورة الذهب', 'حصد 15 ميدالية ذهبية'],
+      trimester_clear: ['بطل الثلاثي', 'إتمام جميع حصص ثلاثي كامل'],
+      trimester_3: ['نجم السنة الكاملة', 'إتمام الثلاثيات 1 و2 و3 لقسم'],
+      level_clear_1: ['اجتياز المستوى!', 'إتمام جميع مواد قسم كامل'],
+      level_clear_3: ['بطل 3 مستويات', 'اجتياز 3 أقسام دراسية كاملة'],
+      perfect_3: ['ثلاثية مثالية', 'إتمام 3 جولات بنسبة 100%'],
+      day_streak_3: ['مثابرة 3 أيام', 'التدريب 3 أيام متتالية'],
+      day_streak_7: ['بطل الأسبوع', 'التدريب 7 أيام متتالية'],
+      star_200: ['أسطورة 200 نجمة', 'جمع 200 نجمة إجمالاً']
     },
     mathLabels: {
       add: 'الجمع', sub: 'الطرح', missing: 'العدد المفقود', compare: 'المقارنة (< ، = ، >)',
@@ -775,7 +799,19 @@ window.QUEST_I18N = {
       logic_pro: ['Pro Code & Logique', '10 Logique réussies'],
       time_pro: ['Pro Horloge', '10 Heure/Monnaie'],
       polyglot: ['Trilingue', 'EN + AR + FR'],
-      star_50: ['Génie Arc-en-ciel', '50 étoiles gagnées']
+      star_50: ['Génie Arc-en-ciel', '50 étoiles gagnées'],
+      first_clear: ['1er Cours Validé', 'Valider un cours à 60 %+'],
+      gold_first: ['1re Médaille d’Or', 'Valider un cours à 95 %+'],
+      gold_5: ['Collectionneur d’Or', 'Gagner 5 médailles d’or'],
+      gold_15: ['Légende d’Or', 'Gagner 15 médailles d’or'],
+      trimester_clear: ['Champion Trimestre', 'Valider tous les cours d’un trimestre'],
+      trimester_3: ['As de l’Année', 'Valider T1, T2 et T3 d’une classe'],
+      level_clear_1: ['Niveau Validé !', 'Valider toutes les matières d’une classe'],
+      level_clear_3: ['Maître 3 Niveaux', 'Valider 3 classes complètes'],
+      perfect_3: ['Trio Parfait', 'Réussir 3 séries à 100 %'],
+      day_streak_3: ['Assidu 3 Jours', 'Pratiquer 3 jours de suite'],
+      day_streak_7: ['Héros 7 Jours', 'Pratiquer 7 jours de suite'],
+      star_200: ['Légende 200 Étoiles', 'Gagner 200 étoiles au total']
     },
     mathLabels: {
       add: 'Addition', sub: 'Soustraction', missing: 'Nombre manquant', compare: 'Comparer (<, =, >)',
