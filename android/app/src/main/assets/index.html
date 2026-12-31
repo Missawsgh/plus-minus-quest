@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#38BDF8" />
-  <title>Kids Brain Quest v6.5.0</title>
+  <title>Kids Brain Quest v7.0.0</title>
   <style>
     :root {
       --bg-top: #E0F2FE;
@@ -202,6 +202,26 @@
     .syllabus-pill { margin-top: 0.54rem; padding: 0.44rem 0.64rem; border-radius: 12px; background: #EFF6FF; border: 1.5px solid #BFDBFE; color: #1E40AF; font-size: 0.74rem; font-weight: 800; line-height: 1.38; }
     .course-launch-btn { width: 100%; margin-top: 0.42rem; padding: 0.5rem 0.75rem; border-radius: 13px; background: linear-gradient(135deg, #EFF6FF, #E0F2FE); border: 2px solid #60A5FA; color: #1E3A8A; font-weight: 900; font-size: 0.8rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.36rem; }
     html[data-theme="dark"] .course-launch-btn, html[data-theme="space"] .course-launch-btn { background: #1E293B; border-color: #3B82F6; color: #93C5FD; }
+    .trimester-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.28rem; margin-top: 0.56rem; background: #F1F5F9; padding: 0.22rem; border-radius: 13px; border: 1.5px solid var(--border); }
+    .trimester-btn { min-block-size: 36px; padding: 0.28rem 0.24rem; border-radius: 10px; font-weight: 900; font-size: 0.72rem; color: var(--ink-muted); text-align: center; line-height: 1.2; transition: transform 0.1s ease, background 0.15s ease; }
+    .trimester-btn[aria-pressed="true"] { background: #FFFFFF; color: #1D4ED8; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.16); border: 1.5px solid #93C5FD; }
+    .trimester-classes-box { margin-top: 0.52rem; display: flex; flex-direction: column; gap: 0.34rem; }
+    .trimester-classes-box[hidden] { display: none; }
+    .trimester-classes-head { display: flex; align-items: center; justify-content: space-between; gap: 0.3rem; font-size: 0.73rem; font-weight: 900; color: #1E3A8A; }
+    .trimester-classes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.34rem; }
+    .trimester-class-card { display: flex; flex-direction: column; gap: 0.14rem; padding: 0.46rem 0.56rem; border-radius: 12px; border: 1.5px solid #BFDBFE; background: #FFFFFF; text-align: start; transition: transform 0.1s ease, border-color 0.15s ease; }
+    .trimester-class-card:active { transform: scale(0.98); }
+    .trimester-class-card.is-selected { border-color: #2563EB; background: #EFF6FF; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.14); }
+    .trimester-class-top { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; font-weight: 900; font-size: 0.75rem; color: #1E293B; }
+    .trimester-class-topics { font-size: 0.67rem; font-weight: 700; color: #475569; line-height: 1.3; }
+    .trimester-roadmap-row { padding: 0.36rem 0.48rem; border-radius: 10px; background: #FFFFFF; border: 1px solid #CBD5E1; font-size: 0.73rem; line-height: 1.36; }
+    html[data-theme="dark"] .trimester-bar, html[data-theme="space"] .trimester-bar { background: #0F172A; border-color: #334155; }
+    html[data-theme="dark"] .trimester-btn[aria-pressed="true"], html[data-theme="space"] .trimester-btn[aria-pressed="true"] { background: #1E293B; color: #93C5FD; border-color: #3B82F6; }
+    html[data-theme="dark"] .trimester-class-card, html[data-theme="space"] .trimester-class-card,
+    html[data-theme="dark"] .trimester-roadmap-row, html[data-theme="space"] .trimester-roadmap-row { background: #1E293B; border-color: #334155; color: #E2E8F0; }
+    html[data-theme="dark"] .trimester-class-top, html[data-theme="space"] .trimester-class-top { color: #F1F5F9; }
+    html[data-theme="dark"] .trimester-class-topics, html[data-theme="space"] .trimester-class-topics { color: #94A3B8; }
+    html[data-theme="dark"] .trimester-classes-head, html[data-theme="space"] .trimester-classes-head { color: #93C5FD; }
     .course-card { display: flex; flex-direction: column; gap: 0.36rem; padding: 0.72rem 0.78rem; border-radius: 16px; border: 2px solid var(--border); background: #F8FAFC; text-align: start; }
     .course-card.is-current { border-color: #2563EB; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14); }
     .course-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; }
@@ -697,7 +717,21 @@
                 <span><span class="age-name" data-i18n-age="g6">Grade 6</span><span class="age-years" data-i18n-agesub="g6">11–12y</span></span>
               </button>
             </div>
+
+            <div class="trimester-bar" role="group" aria-label="Academic trimester">
+              <button type="button" class="trimester-btn" data-trimester="all" aria-pressed="true">📅 Full Year</button>
+              <button type="button" class="trimester-btn" data-trimester="t1" aria-pressed="false">🍂 T1</button>
+              <button type="button" class="trimester-btn" data-trimester="t2" aria-pressed="false">❄️ T2</button>
+              <button type="button" class="trimester-btn" data-trimester="t3" aria-pressed="false">🌸 T3</button>
+            </div>
             <div id="syllabusPill" class="syllabus-pill" aria-live="polite">📘 Grade 1 Syllabus</div>
+            <div id="trimesterClassesWrap" class="trimester-classes-box" hidden>
+              <div class="trimester-classes-head">
+                <span id="trimesterClassesTitle">📚 Dedicated Classes in this Trimester</span>
+                <span id="trimesterTermNote" style="font-size: 0.67rem; opacity: 0.8;"></span>
+              </div>
+              <div id="trimesterClassesGrid" class="trimester-classes-grid"></div>
+            </div>
             <button id="openCourseGuideBtn" type="button" class="course-launch-btn">📚 Verify Official Course per Class</button>
           </div>
 
@@ -1055,6 +1089,12 @@
           <span id="courseSourceDomain" class="source-domain-pill">edu.gov.qa</span>
           <button id="courseOpenSourceBtn" type="button" class="course-use-btn">🔗 Open Ministry Portal (Parent)</button>
         </div>
+      </div>
+      <div class="trimester-bar" role="group" aria-label="Filter courses by trimester" style="margin-top: 0;">
+        <button type="button" class="trimester-btn" data-coursetri="all" aria-pressed="true">📅 Full Year</button>
+        <button type="button" class="trimester-btn" data-coursetri="t1" aria-pressed="false">🍂 T1</button>
+        <button type="button" class="trimester-btn" data-coursetri="t2" aria-pressed="false">❄️ T2</button>
+        <button type="button" class="trimester-btn" data-coursetri="t3" aria-pressed="false">🌸 T3</button>
       </div>
       <div class="subject-pager" role="tablist" aria-label="Course Guide Pages" style="margin-bottom: 0;">
         <button id="courseTabMandatoryBtn" type="button" class="pager-tab" role="tab" aria-selected="true">📘 Page 1: Mandatory Classes</button>
@@ -1472,6 +1512,7 @@
   <script src="data_islamic.js"></script>
   <script src="data_v5.js"></script>
   <script src="data_curriculum.js"></script>
+  <script src="data_trimesters.js"></script>
   <script src="data_expanded_v6.js"></script>
   <script src="gemini.js"></script>
   <script src="auth.js"></script>
@@ -1603,6 +1644,7 @@
                 lang: ['en', 'ar', 'fr'].includes(parsed.lang) ? parsed.lang : 'en',
                 soundOn: parsed.soundOn !== false,
                 schoolSystem: VALID_SCHOOLS.includes(parsed.schoolSystem) ? parsed.schoolSystem : 'qa',
+                trimester: ['all', 't1', 't2', 't3'].includes(parsed.trimester) ? parsed.trimester : 'all',
                 currency: VALID_CURRENCIES.includes(parsed.currency) ? parsed.currency : 'QAR',
                 dailyGoal: [10, 15, 20, 30].includes(parsed.dailyGoal) ? parsed.dailyGoal : 15,
                 autoRead: parsed.autoRead !== false,
@@ -1638,7 +1680,7 @@
         } catch {}
         const first = createPlayer('Player 1', '🦁', 'g1', 'p_default');
         return {
-          lang: 'en', soundOn: true, schoolSystem: 'qa', currency: 'QAR', dailyGoal: 15, autoRead: true,
+          lang: 'en', soundOn: true, schoolSystem: 'qa', trimester: 'all', currency: 'QAR', dailyGoal: 15, autoRead: true,
           adaptive: false, darkMode: false, fullUnlocked: false, customQuestions: [],
           geminiKey: '', geminiModel: 'gemini-helium',
           voiceEngine: 'auto', aiVoice: 'Sulafat', aiTtsModel: 'gemini-3.8-flash-lite-tts',
@@ -1671,8 +1713,11 @@
       function activePlayer() { return store.players.find(p => p.id === store.activePlayerId) || store.players[0]; }
       function T() { return window.QUEST_I18N[store.lang] || window.QUEST_I18N.en; }
       function activeSchool() { return (window.SCHOOL_SYSTEMS && window.SCHOOL_SYSTEMS[store.schoolSystem]) || window.SCHOOL_SYSTEMS.qa; }
-      function activeRule(gradeKey) {
+      function activeRule(gradeKey, tri = (typeof state !== 'undefined' && state.trimester) || store.trimester || 'all') {
         const g = normalizeGrade(gradeKey);
+        if (typeof window.getTrimesterRule === 'function') {
+          return window.getTrimesterRule(store.schoolSystem, g, tri);
+        }
         const sch = activeSchool();
         return (sch && sch.rules && sch.rules[g]) || sch.rules.g1;
       }
@@ -1812,7 +1857,9 @@
         lbFilterAge: 'g1',
         trophyTab: 'leaderboard',
         subjectPage: 'mandatory',
+        trimester: store.trimester || 'all',
         courseSchool: store.schoolSystem,
+        courseTrimester: store.trimester || 'all',
         courseTab: 'mandatory',
         parentUnlockedInDialog: false,
         unlockPrice: (window.AndroidBridge && typeof window.AndroidBridge.getUnlockPrice === 'function' && window.AndroidBridge.getUnlockPrice()) || '$2.99',
@@ -2109,6 +2156,8 @@
         unlockBuyBtn: $('unlockBuyBtn'), unlockRestoreBtn: $('unlockRestoreBtn'), unlockLaterBtn: $('unlockLaterBtn'),
         schoolHomeLbl: $('schoolHomeLbl'), schoolParentLbl: $('schoolParentLbl'), schoolParentSelect: $('schoolParentSelect'),
         syllabusPill: $('syllabusPill'), openCourseGuideBtn: $('openCourseGuideBtn'), parentCourseGuideBtn: $('parentCourseGuideBtn'),
+        trimesterClassesWrap: $('trimesterClassesWrap'), trimesterClassesTitle: $('trimesterClassesTitle'),
+        trimesterTermNote: $('trimesterTermNote'), trimesterClassesGrid: $('trimesterClassesGrid'),
         subjectPager: $('subjectPager'), pageMandatoryBtn: $('pageMandatoryBtn'), pageOtherBtn: $('pageOtherBtn'), subjectPageHint: $('subjectPageHint'),
         courseGuideDialog: $('courseGuideDialog'), courseGuideTitle: $('courseGuideTitle'), courseGuideSub: $('courseGuideSub'),
         courseSourceBox: $('courseSourceBox'), courseSourceHeading: $('courseSourceHeading'), courseMinistryBanner: $('courseMinistryBanner'),
@@ -2808,14 +2857,30 @@
         return [...BANK_TIER_ORDER].sort((a, b) => Math.abs(BANK_TIER_ORDER.indexOf(a) - idx) - Math.abs(BANK_TIER_ORDER.indexOf(b) - idx));
       }
 
-      function sliceBankForGrade(arr, gradeKey) {
+      function sliceBankForGrade(arr, gradeKey, tri = state.trimester) {
         if (!Array.isArray(arr) || arr.length <= 2) return [arr || []];
         const sl = GRADE_META[normalizeGrade(gradeKey)].slice;
         const mid = Math.ceil(arr.length / 2);
-        if (sl === 'first') return [arr.slice(0, mid), arr.slice(mid)];
-        if (sl === 'second') return [arr.slice(mid), arr.slice(0, mid)];
-        return [arr];
+        const primary = sl === 'first' ? arr.slice(0, mid) : sl === 'second' ? arr.slice(mid) : arr;
+        const secondary = sl === 'first' ? arr.slice(mid) : sl === 'second' ? arr.slice(0, mid) : [];
+
+        if ((tri === 't1' || tri === 't2' || tri === 't3') && primary.length >= 3) {
+          const c1 = Math.ceil(primary.length / 3);
+          const c2 = Math.ceil((primary.length * 2) / 3);
+          const parts = [primary.slice(0, c1), primary.slice(c1, c2), primary.slice(c2)];
+          const idx = tri === 't1' ? 0 : tri === 't2' ? 1 : 2;
+          const ordered = [parts[idx], ...parts.filter((_, i) => i !== idx)];
+          if (secondary.length) ordered.push(secondary);
+          return ordered.filter(p => p.length > 0);
+        }
+        return secondary.length ? [primary, secondary] : [primary];
       }
+
+      const TRIMESTER_ISLAMIC_SECS = {
+        t1: ['aqidah', 'quran', 'pray'],
+        t2: ['pray', 'hadith', 'dua'],
+        t3: ['manners', 'umrah', 'hajj']
+      };
 
       function pickUnusedItem(pools, keyFn) {
         for (const pool of pools) {
@@ -2836,6 +2901,13 @@
           tiers.forEach((tier, i) => {
             const filtered = (langBank[tier] || []).filter(x => x.sec === sec);
             if (i === 0) sliceBankForGrade(filtered, g).forEach(p => pools.push(p));
+            else pools.push(filtered);
+          });
+        } else if (TRIMESTER_ISLAMIC_SECS[state.trimester]) {
+          const triSecs = new Set(TRIMESTER_ISLAMIC_SECS[state.trimester]);
+          tiers.forEach((tier, i) => {
+            const filtered = (langBank[tier] || []).filter(x => triSecs.has(x.sec));
+            if (i === 0) sliceBankForGrade(filtered, g, 'all').forEach(p => pools.push(p));
             else pools.push(filtered);
           });
         }
@@ -3108,8 +3180,58 @@
           b.setAttribute('aria-pressed', String(b.dataset.age === state.ageLevel));
           b.classList.toggle('is-pro-locked', !unlocked && PRO_GRADES.includes(b.dataset.age));
         });
-        if (els.syllabusPill && typeof window.describeGradeRule === 'function') {
-          els.syllabusPill.textContent = window.describeGradeRule(store.schoolSystem, state.ageLevel, store.lang);
+        document.querySelectorAll('[data-trimester]').forEach(b => {
+          const tri = b.dataset.trimester;
+          if (typeof window.getTermMeta === 'function') {
+            const tm = window.getTermMeta(store.schoolSystem, tri, store.lang);
+            b.textContent = `${tm.icon} ${tm.short}`;
+          }
+          b.setAttribute('aria-pressed', String(tri === state.trimester));
+        });
+        if (els.syllabusPill) {
+          if (typeof window.describeTrimesterRule === 'function') {
+            els.syllabusPill.textContent = window.describeTrimesterRule(store.schoolSystem, state.ageLevel, state.trimester, store.lang);
+          } else if (typeof window.describeGradeRule === 'function') {
+            els.syllabusPill.textContent = window.describeGradeRule(store.schoolSystem, state.ageLevel, store.lang);
+          }
+        }
+        if (els.trimesterClassesWrap && els.trimesterClassesGrid && typeof window.getTrimesterClasses === 'function') {
+          const showTriClasses = state.trimester === 't1' || state.trimester === 't2' || state.trimester === 't3';
+          els.trimesterClassesWrap.hidden = !showTriClasses;
+          if (showTriClasses) {
+            const tm = window.getTermMeta(store.schoolSystem, state.trimester, store.lang);
+            const classes = window.getTrimesterClasses(store.schoolSystem, state.ageLevel, state.trimester, store.lang);
+            els.trimesterClassesTitle.textContent = store.lang === 'ar'
+              ? `📚 حصص ${tm.short} المخصصة (${classes.length})`
+              : store.lang === 'fr'
+                ? `📚 Cours dédiés · ${tm.short} (${classes.length})`
+                : `📚 Dedicated ${tm.short} Classes (${classes.length})`;
+            els.trimesterTermNote.textContent = tm.systemNote || '';
+            els.trimesterClassesGrid.innerHTML = '';
+            classes.forEach(cls => {
+              const isSelected = state.subject === cls.subject
+                && (!cls.subFocus || (cls.subject === 'math' && state.mathSub === cls.subFocus) || (cls.subject === 'islamic' && state.islamicSub === cls.subFocus));
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = `trimester-class-card${isSelected ? ' is-selected' : ''}`;
+              btn.innerHTML = `
+                <div class="trimester-class-top"><span>${cls.icon} ${escapeHtml(cls.title)}</span><span aria-hidden="true">${isSelected ? '✓' : '▶'}</span></div>
+                <div class="trimester-class-topics">${escapeHtml(cls.topics)}</div>
+              `;
+              btn.addEventListener('click', () => {
+                SFX.tap();
+                state.subjectPage = 'mandatory';
+                state.subject = cls.subject;
+                if (cls.subject === 'math' && cls.subFocus) state.mathSub = cls.subFocus;
+                if (cls.subject === 'islamic' && cls.subFocus) state.islamicSub = cls.subFocus;
+                if (state.gameMode === 'exam' && !state.examFields.includes(cls.subject)) {
+                  state.examFields.push(cls.subject);
+                }
+                applyLanguageAndUI();
+              });
+              els.trimesterClassesGrid.appendChild(btn);
+            });
+          }
         }
         document.querySelectorAll('[data-newage]').forEach(b => {
           const g = b.dataset.newage;
@@ -3157,9 +3279,9 @@
         els.examFieldWarn.textContent = t.selectOneField;
         els.examFieldWarn.hidden = true;
 
-        const mandList = typeof window.getMandatorySubjects === 'function'
-          ? window.getMandatorySubjects(store.schoolSystem, state.ageLevel)
-          : ALL_SUBJECTS;
+        const mandList = typeof window.getTrimesterMandatorySubjects === 'function'
+          ? window.getTrimesterMandatorySubjects(store.schoolSystem, state.ageLevel, state.trimester)
+          : (typeof window.getMandatorySubjects === 'function' ? window.getMandatorySubjects(store.schoolSystem, state.ageLevel) : ALL_SUBJECTS);
         const mandSet = new Set(mandList);
         const otherList = ALL_SUBJECTS.filter(s => !mandSet.has(s));
 
@@ -3174,12 +3296,15 @@
         els.subjectPager.hidden = isExam;
         els.subjectPageHint.hidden = isExam;
         if (!isExam && t.courseGuide) {
+          const triSuffix = (state.trimester !== 'all' && typeof window.getTermMeta === 'function')
+            ? ` · ${window.getTermMeta(store.schoolSystem, state.trimester, store.lang).short}`
+            : '';
           els.pageMandatoryBtn.textContent = t.courseGuide.page1Home(mandList.length);
           els.pageOtherBtn.textContent = t.courseGuide.page2Home(otherList.length + 1);
           els.pageMandatoryBtn.setAttribute('aria-selected', String(state.subjectPage === 'mandatory'));
           els.pageOtherBtn.setAttribute('aria-selected', String(state.subjectPage === 'other'));
           els.subjectPageHint.textContent = state.subjectPage === 'mandatory'
-            ? t.courseGuide.page1HomeHint(gradeLabel(state.ageLevel), sch.name[store.lang] || sch.name.en)
+            ? t.courseGuide.page1HomeHint(gradeLabel(state.ageLevel) + triSuffix, sch.name[store.lang] || sch.name.en)
             : t.courseGuide.page2HomeHint;
         }
 
@@ -3375,6 +3500,7 @@
 
       function renderCourseGuide() {
         const sid = VALID_SCHOOLS.includes(state.courseSchool) ? state.courseSchool : store.schoolSystem;
+        const tri = ['all', 't1', 't2', 't3'].includes(state.courseTrimester) ? state.courseTrimester : 'all';
         const sch = window.SCHOOL_SYSTEMS[sid] || window.SCHOOL_SYSTEMS.qa;
         const t = T();
         const cg = t.courseGuide || {};
@@ -3385,11 +3511,20 @@
           if (sObj) btn.textContent = `${sObj.flag} ${sObj.name[store.lang] || sObj.name.en}`;
           btn.setAttribute('aria-pressed', String(btn.dataset.courseschool === sid));
         });
+        document.querySelectorAll('[data-coursetri]').forEach(btn => {
+          const k = btn.dataset.coursetri;
+          if (typeof window.getTermMeta === 'function') {
+            const tm = window.getTermMeta(sid, k, store.lang);
+            btn.textContent = `${tm.icon} ${tm.short}`;
+          }
+          btn.setAttribute('aria-pressed', String(k === tri));
+        });
 
         const srcObj = (window.SCHOOL_SOURCES && window.SCHOOL_SOURCES[sid]) || window.SCHOOL_SOURCES.qa;
         const L = (store.lang === 'ar' || store.lang === 'fr') ? store.lang : 'en';
+        const activeTermMeta = typeof window.getTermMeta === 'function' ? window.getTermMeta(sid, tri, L) : null;
         els.courseSourceHeading.textContent = cg.refHeading || '🏛️ Official Pedagogical Source';
-        els.courseMinistryBanner.textContent = `${sch.flag} ${srcObj.authority[L] || srcObj.authority.en}`;
+        els.courseMinistryBanner.textContent = `${sch.flag} ${srcObj.authority[L] || srcObj.authority.en}${activeTermMeta && activeTermMeta.systemNote ? ' · ' + activeTermMeta.systemNote : ''}`;
         els.courseSourceDoc.textContent = srcObj.document[L] || srcObj.document.en;
         els.courseSourceDomain.textContent = srcObj.domain || '';
         els.courseOpenSourceBtn.textContent = cg.openSourceBtn || '🔗 Open Ministry Portal';
@@ -3410,14 +3545,33 @@
 
         if (state.courseTab === 'mandatory') {
           GRADE_ORDER.forEach(g => {
-            const rep = window.getSchoolCourseReport(sid, g, store.lang);
-            const isCurrent = sid === store.schoolSystem && g === state.ageLevel && state.subjectPage === 'mandatory';
+            const rep = typeof window.getTrimesterCourseReport === 'function'
+              ? window.getTrimesterCourseReport(sid, g, tri, store.lang)
+              : window.getSchoolCourseReport(sid, g, store.lang);
+            const isCurrent = sid === store.schoolSystem && g === state.ageLevel && tri === state.trimester && state.subjectPage === 'mandatory';
             const isLocked = !unlocked && PRO_GRADES.includes(g);
             const card = document.createElement('div');
             card.className = `course-card${isCurrent ? ' is-current' : ''}`;
+
+            let dedicatedHtml = '';
+            if (tri !== 'all' && Array.isArray(rep.dedicatedClasses) && rep.dedicatedClasses.length > 0) {
+              const clsTitle = L === 'ar' ? `حصص ${rep.termMeta.short} المخصصة:` : L === 'fr' ? `Cours dédiés (${rep.termMeta.short}) :` : `Dedicated ${rep.termMeta.short} Classes:`;
+              dedicatedHtml = `<div class="course-row" style="margin-top:0.2rem;"><b>${escapeHtml(clsTitle)}</b></div>`
+                + rep.dedicatedClasses.map(c => `<div class="trimester-roadmap-row"><b>${c.icon} ${escapeHtml(c.title)}</b> — ${escapeHtml(c.topics)}</div>`).join('');
+            } else if (tri === 'all' && Array.isArray(rep.trimesterRoadmap)) {
+              const rmTitle = L === 'ar' ? 'تقسيم السنة حسب الثلاثيات (T1 ← T2 ← T3):' : L === 'fr' ? 'Découpage de l’année par trimestres (T1 → T2 → T3) :' : 'Year Split by Trimester (T1 → T2 → T3):';
+              dedicatedHtml = `<div class="course-row" style="margin-top:0.2rem;"><b>${escapeHtml(rmTitle)}</b></div>`
+                + rep.trimesterRoadmap.map(rm => {
+                  const cnt = rm.classes.length;
+                  const clsLbl = L === 'ar' ? `${cnt} حصص` : L === 'fr' ? `${cnt} cours` : `${cnt} classes`;
+                  return `<div class="trimester-roadmap-row"><b>${rm.meta.icon} ${escapeHtml(rm.meta.name)}</b> (${escapeHtml(clsLbl)}): ${escapeHtml(rm.summary.replace(/^[^:]+:\s*/, ''))}</div>`;
+                }).join('');
+            }
+
+            const termBadge = tri !== 'all' && rep.termMeta ? ` · ${rep.termMeta.icon} ${rep.termMeta.short}` : '';
             card.innerHTML = `
               <div class="course-card-head">
-                <span class="course-card-title">${GRADE_META[g].emoji} ${escapeHtml(rep.gradeName)} <span style="font-size:0.74rem;color:var(--ink-muted);">(${escapeHtml(rep.age)}${escapeHtml(t.ageUnit || 'y')})</span></span>
+                <span class="course-card-title">${GRADE_META[g].emoji} ${escapeHtml(rep.gradeName)}${escapeHtml(termBadge)} <span style="font-size:0.74rem;color:var(--ink-muted);">(${escapeHtml(rep.age)}${escapeHtml(t.ageUnit || 'y')})</span></span>
                 <button type="button" class="course-use-btn${isCurrent ? ' active' : ''}">${isCurrent ? escapeHtml(cg.activeBadge || 'Active ✓') : (isLocked ? '👑 ' : '') + escapeHtml(cg.useClassBtn || '✓ Use')}</button>
               </div>
               <div class="course-row"><b>${escapeHtml(cg.mandatoryChipsLbl || 'Mandatory')}:</b></div>
@@ -3426,12 +3580,14 @@
               <div class="course-row"><b>${escapeHtml(cg.mulDivLbl || '× & ÷')}:</b> ${escapeHtml(rep.mulText)} · ${escapeHtml(rep.divText)}</div>
               <div class="course-row"><b>${escapeHtml(cg.fracLbl || 'Fractions')}:</b> ${escapeHtml(rep.fracText)}</div>
               <div class="course-row"><b>${escapeHtml(cg.clockMoneyLbl || 'Time & Money')}:</b> ${escapeHtml(rep.clockText)} · ${escapeHtml(rep.moneyText)}</div>
-              <div class="course-row"><b>${escapeHtml(cg.subjectsLbl || 'Subjects')}:</b> ${escapeHtml(rep.subjectsTrack)}</div>
+              ${dedicatedHtml}
             `;
             card.querySelector('.course-use-btn').addEventListener('click', () => {
               SFX.tap();
               if (isLocked) { els.courseGuideDialog.close(); openUnlockModal(); return; }
               state.subjectPage = 'mandatory';
+              state.trimester = tri;
+              store.trimester = tri;
               setSchoolSystem(sid);
               state.ageLevel = g;
               activePlayer().ageLevel = g;
@@ -3451,7 +3607,9 @@
           els.courseClassesList.appendChild(intro);
 
           GRADE_ORDER.forEach(g => {
-            const rep = window.getSchoolCourseReport(sid, g, store.lang);
+            const rep = typeof window.getTrimesterCourseReport === 'function'
+              ? window.getTrimesterCourseReport(sid, g, tri, store.lang)
+              : window.getSchoolCourseReport(sid, g, store.lang);
             const isLocked = !unlocked && PRO_GRADES.includes(g);
             const extras = [...rep.otherSubjects, 'all'];
             const card = document.createElement('div');
@@ -3468,6 +3626,8 @@
               SFX.tap();
               if (isLocked) { els.courseGuideDialog.close(); openUnlockModal(); return; }
               state.subjectPage = 'other';
+              state.trimester = tri;
+              store.trimester = tri;
               setSchoolSystem(sid);
               state.ageLevel = g;
               activePlayer().ageLevel = g;
@@ -4164,9 +4324,12 @@
           if (p.examHistory.length > 10) p.examHistory.length = 10;
           const sch = activeSchool();
           const gradeLbl = gradeLabel(state.ageLevel);
+          const triTag = (state.trimester !== 'all' && typeof window.getTermMeta === 'function')
+            ? ` · ${window.getTermMeta(store.schoolSystem, state.trimester, store.lang).short}`
+            : '';
           state.lastCertData = {
             name: p.name, avatar: p.avatar, grade, correct: state.examCorrect, total: totalQ, pct: examPct,
-            date: todayISO(), ageLabel: `${sch.flag} ${gradeLbl}`,
+            date: todayISO(), ageLabel: `${sch.flag} ${gradeLbl}${triTag}`,
             subjectsLabel: state.examFields.map(f => t.subjects[f].name).join(', ').slice(0, 42)
           };
         }
@@ -4648,14 +4811,29 @@
       function openCourseGuideModal() {
         SFX.tap();
         state.courseSchool = store.schoolSystem;
+        state.courseTrimester = state.trimester;
         renderCourseGuide();
         els.courseGuideDialog.showModal();
       }
       els.openCourseGuideBtn.addEventListener('click', openCourseGuideModal);
       els.parentCourseGuideBtn.addEventListener('click', openCourseGuideModal);
+      document.querySelectorAll('[data-trimester]').forEach(btn => btn.addEventListener('click', () => {
+        SFX.tap();
+        const tri = btn.dataset.trimester;
+        state.trimester = ['all', 't1', 't2', 't3'].includes(tri) ? tri : 'all';
+        store.trimester = state.trimester;
+        persistStore();
+        applyLanguageAndUI();
+      }));
       document.querySelectorAll('[data-courseschool]').forEach(btn => btn.addEventListener('click', () => {
         SFX.tap();
         state.courseSchool = btn.dataset.courseschool;
+        renderCourseGuide();
+      }));
+      document.querySelectorAll('[data-coursetri]').forEach(btn => btn.addEventListener('click', () => {
+        SFX.tap();
+        const tri = btn.dataset.coursetri;
+        state.courseTrimester = ['all', 't1', 't2', 't3'].includes(tri) ? tri : 'all';
         renderCourseGuide();
       }));
       els.pageMandatoryBtn.addEventListener('click', () => {
@@ -4819,7 +4997,7 @@
         els.aiTutorBox.textContent = t.aiLoading;
         try {
           const effG = effectiveAge();
-          const pedCtx = `${activeSchool().pedagogyNote} Current grade: ${gradeLabel(effG, 'en')} (${window.describeGradeRule ? window.describeGradeRule(store.schoolSystem, effG, 'en') : ''}).`;
+          const pedCtx = `${activeSchool().pedagogyNote} Current grade & trimester: ${gradeLabel(effG, 'en')} (${window.describeTrimesterRule ? window.describeTrimesterRule(store.schoolSystem, effG, state.trimester, 'en') : ''}).`;
           const reply = await window.GeminiClient.explainQuestion(state.currentQ, store.lang, effG, store.geminiKey, store.geminiModel, pedCtx);
           els.aiTutorBox.textContent = `✨ ${reply}`;
         } catch (err) {
@@ -5059,7 +5237,7 @@
         if (!topic) { els.geminiKeyStatus.textContent = '⚠️ Enter any topic above!'; return; }
         els.geminiKeyStatus.textContent = T().aiLoading;
         try {
-          const pedCtx = `${activeSchool().pedagogyNote} Exact grade: ${gradeLabel(state.ageLevel, 'en')} (${window.describeGradeRule ? window.describeGradeRule(store.schoolSystem, state.ageLevel, 'en') : ''}).`;
+          const pedCtx = `${activeSchool().pedagogyNote} Exact grade & trimester: ${gradeLabel(state.ageLevel, 'en')} (${window.describeTrimesterRule ? window.describeTrimesterRule(store.schoolSystem, state.ageLevel, state.trimester, 'en') : ''}).`;
           const qs = await window.GeminiClient.generateTopicQuiz(topic, 5, store.lang, state.ageLevel, key, model, pedCtx);
           store.geminiKey = key; store.geminiModel = model;
           // Also save generated questions to Custom Parent Bank so they work offline later!
